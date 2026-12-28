@@ -1,0 +1,22 @@
+[package]
+name = "dtl-syntax"
+version = "7.0.0"
+edition = "2021"
+description = "Parser and validator for DTL expressions"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/ionzero/dtl"
+# The tests need files from the repository.
+exclude = ["tests"]
+
+[dependencies]
+peg = "0.8"
+# "rc" is for the text that values share with the syntax tree.
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[[bin]]
+name = "dtl-parse"
+path = "src/main.rs"

@@ -1,0 +1,37 @@
+Arithmetic is exact, and only for numbers. + never joins text.
+
+> 0.1 + 0.2
+> 7 % 3
+> 2 ^ 10
+> '5' + 1
+> 'a' + 'b'
+
+& joins text, lists and objects. The left side decides which.
+
+> 'item ' & 5
+> [1 2] & 3 & [4]
+> {('a' 1)} & {('b' 2)}
+
+Comparing turns the right side into the type of the left side.
+
+> 5 == '5'
+> 10 > 9
+> '10' > 9
+> 'a' <=> 'b'
+> 'hello' =~ /^h/
+
+|| and && give one of their two values, not only true or false.
+
+> $missing || 'default'
+> 1 && 'both'
+> !0
+
+Ranges and arrows:
+
+> 1..5
+> 10..0:5
+> 5 -> '(: $. * 2 :)'
+
+From tightest to loosest: ^  then * / %  then + -  then &  then ..  then
+comparisons and ->  then &&  then ||. Use ( ) to group.
+A sign can only be part of a number: write (0 - $a), not -$a.

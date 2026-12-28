@@ -1,0 +1,35 @@
+[package]
+name = "dtl-c"
+version = "7.0.0"
+edition = "2021"
+description = "The C interface to DTL, the Data Transformation Language"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/ionzero/dtl"
+# This is released as libdtl, and not as a Rust package.
+publish = false
+
+[lib]
+name = "dtl"
+crate-type = ["cdylib", "staticlib"]
+doc = false
+
+[features]
+# cargo-c turns this on. Nothing depends on it.
+capi = []
+
+[dependencies]
+dtl = { package = "dtl-rs", version = "7.0.0", path = "../dtl" }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+
+# How `cargo cinstall` installs this. The version of the shared library follows
+# the package: 7.x is libdtl.so.7.
+[package.metadata.capi.header]
+subdirectory = false
+generation = false
+
+[package.metadata.capi.pkgconfig]
+name = "DTL"
+filename = "dtl"
+
+[package.metadata.capi.install.include]
+asset = [{ from = "include/dtl.h", to = "" }]

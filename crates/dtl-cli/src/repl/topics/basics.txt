@@ -1,0 +1,20 @@
+DTL turns data into other data. An expression says what the result is, and
+always gives the same result for the same data. It never changes the data.
+
+data: {"name": "Ada", "price": 5, "tags": ["new", "red"]}
+> $name
+> $price * 2
+> 'Hello ' & $name
+> length($tags)
+> [$name ($price + 1)]
+> ?($price > 3 'expensive' 'cheap')
+
+$name reads a field of the input. * and & are operators. length() is a
+helper. Items are separated by spaces, or by commas if you like.
+
+An expression that makes no sense gives undefined, not an error.
+
+> $nothing.at.all
+> $name * 2
+
+Next: .help paths, .help operators, .help transforms

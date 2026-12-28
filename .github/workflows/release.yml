@@ -1,0 +1,105 @@
+# Prepares a release when a version is tagged, such as v7.0.0.
+#
+# The result is a draft on the Releases page, with the C library and the commands
+# for each platform. Nobody else sees it until somebody presses Publish, which
+# also starts publish.yml.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag is the version in the source
+        run: ./check-version.sh "$GITHUB_REF_NAME"
+
+  linux:
+    needs: [test, version]
+    strategy:
+      matrix:
+        include:
+          - { arch: x86_64, os: ubuntu-latest }
+          - { arch: aarch64, os: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.os }}
+    # An old Linux on purpose: what is built here works with glibc 2.28 (2018) and
+    # everything after it.
+    container: quay.io/pypa/manylinux_2_28_${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: |
+          curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+        with:
+          tool: cargo-c
+      - run: ./build-release.sh release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-${{ matrix.arch }}
+          path: release/*
+
+  macos:
+    needs: [test, version]
+    strategy:
+      matrix:
+        os: [macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    env:
+      # The oldest macOS that the result works on.
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@v7
+      - run: brew install pkgconf
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+        with:
+          tool: cargo-c
+      - run: ./build-release.sh release
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.os }}
+          path: release/*
+
+  # Only the commands. The scripts for the C library do not know Windows yet.
+  windows:
+    needs: [test, version]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo build --locked --release --package dtl-cli
+      - name: Pack the commands
+        run: |
+          Compress-Archive -DestinationPath "dtl-tools-$($env:GITHUB_REF_NAME.TrimStart('v'))-windows-x86_64.zip" `
+            -Path target/release/dtl.exe, target/release/dtlr.exe, LICENSE
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: dtl-tools-*.zip
+
+  draft:
+    needs: [linux, macos, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd release && sha256sum -- * > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" release/* --draft --generate-notes \
+            --title "DTL ${GITHUB_REF_NAME#v}" --repo "$GITHUB_REPOSITORY"

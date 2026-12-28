@@ -1,0 +1,1120 @@
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 248661012812000, "z": "+0530"}, "result": "Wednesday Wed October Oct 03 9849-10-03 05 05 276 03 10 AM 32 39 40 3 3 49 9849 10/03/49 05:03 05:03:32 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 221113479286000, "z": "+0530"}, "result": "Tuesday Tue October Oct 22 8976-10-22 00 12 296 24 10 AM 46 42 43 2 2 76 8976 10/22/76 00:24 00:24:46 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 39599870841000, "z": "-0330"}, "result": "Wednesday Wed November Nov 13 3224-11-13 16 04 318 37 11 PM 21 45 46 3 3 24 3224 11/13/24 16:37 16:37:21 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -7660782555000, "z": "-0330"}, "result": "Saturday Sat March Mar 29 1727-03-29 09 09 088 20 03 AM 45 12 12 6 6 27 1727 03/29/27 09:20 09:20:45 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 18612509825000, "z": "+0530"}, "result": "Monday Mon October Oct 22 2559-10-22 19 07 295 07 10 PM 05 42 43 1 1 59 2559 10/22/59 19:07 19:07:05 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 158966853428000, "z": "-0330"}, "result": "Wednesday Wed June Jun 17 7007-06-17 23 11 168 47 06 PM 08 24 24 3 3 07 7007 06/17/07 23:47 23:47:08 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -23370881354000, "z": "+0530"}, "result": "Monday Mon May May 28 1229-05-28 22 10 148 00 05 PM 46 21 22 1 1 29 1229 05/28/29 22:00 22:00:46 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 43232342629000, "z": "+0000"}, "result": "Thursday Thu December Dec 24 3339-12-24 08 08 358 03 12 AM 49 51 51 4 4 39 3339 12/24/39 08:03 08:03:49 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 181919587859000, "z": "+0530"}, "result": "Thursday Thu October Oct 21 7734-10-21 00 12 294 20 10 AM 59 42 42 4 4 34 7734 10/21/34 00:20 00:20:59 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 50992379373000, "z": "-0330"}, "result": "Tuesday Tue November Nov 19 3585-11-19 10 10 323 19 11 AM 33 46 46 2 2 85 3585 11/19/85 10:19 10:19:33 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 211846311028000, "z": "-0330"}, "result": "Wednesday Wed February Feb 21 8683-02-21 18 06 052 00 02 PM 28 07 08 3 3 83 8683 02/21/83 18:00 18:00:28 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -14205127953000, "z": "+0000"}, "result": "Monday Mon November Nov 10 1519-11-10 19 07 314 07 11 PM 27 45 45 1 1 19 1519 11/10/19 19:07 19:07:27 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 93136206992000, "z": "+0530"}, "result": "Thursday Thu May May 15 4921-05-15 14 02 135 06 05 PM 32 19 19 4 4 21 4921 05/15/21 14:06 14:06:32 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 244932611465000, "z": "+0530"}, "result": "Friday Fri August Aug 10 9731-08-10 10 10 222 01 08 AM 05 31 32 5 5 31 9731 08/10/31 10:01 10:01:05 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 80478972668000, "z": "+0000"}, "result": "Thursday Thu April Apr 11 4520-04-11 14 02 102 11 04 PM 08 14 15 4 4 20 4520 04/11/20 14:11 14:11:08 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 67809594050000, "z": "-0600"}, "result": "Thursday Thu October Oct 20 4118-10-20 00 12 293 20 10 AM 50 42 42 4 4 18 4118 10/20/18 00:20 00:20:50 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 159506874670000, "z": "+0000"}, "result": "Wednesday Wed July Jul 28 7024-07-28 09 09 210 11 07 AM 10 30 30 3 3 24 7024 07/28/24 09:11 09:11:10 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 102549838940000, "z": "+0000"}, "result": "Wednesday Wed September Sep 04 5219-09-04 10 10 247 22 09 AM 20 35 35 3 3 19 5219 09/04/19 10:22 10:22:20 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -30320608033000, "z": "+0100"}, "result": "Tuesday Tue March Mar 07 1009-03-07 01 01 066 52 03 AM 47 10 10 2 2 09 1009 03/07/09 01:52 01:52:47 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 157793063453000, "z": "+0530"}, "result": "Friday Fri April Apr 06 6970-04-06 20 08 096 00 04 PM 53 13 14 5 5 70 6970 04/06/70 20:00 20:00:53 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 249551342612000, "z": "+0530"}, "result": "Wednesday Wed December Dec 19 9877-12-19 22 10 353 53 12 PM 32 50 51 3 3 77 9877 12/19/77 22:53 22:53:32 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 88927600882000, "z": "+1245"}, "result": "Sunday Sun January Jan 03 4788-01-03 04 04 003 06 01 AM 22 01 00 0 7 88 4788 01/03/88 04:06 04:06:22 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 107878006035000, "z": "-0600"}, "result": "Monday Mon July Jul 07 5388-07-07 18 06 189 47 07 PM 15 27 27 1 1 88 5388 07/07/88 18:47 18:47:15 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 8388110157000, "z": "-0600"}, "result": "Friday Fri October Oct 23 2235-10-23 08 08 296 35 10 AM 57 42 42 5 5 35 2235 10/23/35 08:35 08:35:57 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 36580170630000, "z": "+0000"}, "result": "Thursday Thu March Mar 07 3129-03-07 14 02 066 30 03 PM 30 09 09 4 4 29 3129 03/07/29 14:30 14:30:30 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 45481369440000, "z": "+1245"}, "result": "Tuesday Tue April Apr 02 3411-04-02 06 06 092 29 04 AM 00 13 13 2 2 11 3411 04/02/11 06:29 06:29:00 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 45264775524000, "z": "+0530"}, "result": "Monday Mon May May 21 3404-05-21 02 02 142 15 05 AM 24 21 21 1 1 04 3404 05/21/04 02:15 02:15:24 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 12024548574000, "z": "+1245"}, "result": "Wednesday Wed January Jan 17 2351-01-17 13 01 017 07 01 PM 54 02 03 3 3 51 2351 01/17/51 13:07 13:07:54 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 153218132914000, "z": "+0530"}, "result": "Wednesday Wed April Apr 16 6825-04-16 05 05 106 58 04 AM 34 15 15 3 3 25 6825 04/16/25 05:58 05:58:34 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 169329148992000, "z": "+0000"}, "result": "Sunday Sun October Oct 30 7335-10-30 02 02 303 43 10 AM 12 44 43 0 7 35 7335 10/30/35 02:43 02:43:12 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 86030910606000, "z": "+0100"}, "result": "Wednesday Wed March Mar 18 4696-03-18 04 04 078 10 03 AM 06 11 11 3 3 96 4696 03/18/96 04:10 04:10:06 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 155552843783000, "z": "+0100"}, "result": "Friday Fri April Apr 10 6899-04-10 04 04 100 16 04 AM 23 14 14 5 5 99 6899 04/10/99 04:16 04:16:23 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 181434041883000, "z": "+0100"}, "result": "Friday Fri June Jun 02 7719-06-02 01 01 153 58 06 AM 03 22 22 5 5 19 7719 06/02/19 01:58 01:58:03 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 123009987412000, "z": "-0600"}, "result": "Sunday Sun January Jan 12 5868-01-12 10 10 012 56 01 AM 52 02 01 0 7 68 5868 01/12/68 10:56 10:56:52 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -19686706986000, "z": "-0600"}, "result": "Friday Fri February Feb 25 1346-02-25 08 08 056 16 02 AM 54 08 08 5 5 46 1346 02/25/46 08:16 08:16:54 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 52056200023000, "z": "+0000"}, "result": "Tuesday Tue August Aug 06 3619-08-06 07 07 218 33 08 AM 43 31 31 2 2 19 3619 08/06/19 07:33 07:33:43 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 75878108282000, "z": "-0330"}, "result": "Tuesday Tue June Jun 25 4374-06-25 16 04 176 48 06 PM 02 25 25 2 2 74 4374 06/25/74 16:48 16:48:02 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 144445957351000, "z": "+0000"}, "result": "Monday Mon April Apr 24 6547-04-24 05 05 114 02 04 AM 31 17 17 1 1 47 6547 04/24/47 05:02 05:02:31 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 191780213767000, "z": "-0600"}, "result": "Wednesday Wed April Apr 10 8047-04-10 03 03 100 36 04 AM 07 14 14 3 3 47 8047 04/10/47 03:36 03:36:07 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 15482208765000, "z": "+0100"}, "result": "Wednesday Wed August Aug 11 2460-08-11 06 06 224 32 08 AM 45 32 32 3 3 60 2460 08/11/60 06:32 06:32:45 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 108165730705000, "z": "+0530"}, "result": "Sunday Sun August Aug 20 5397-08-20 09 09 232 48 08 AM 25 34 33 0 7 97 5397 08/20/97 09:48 09:48:25 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 26714533576000, "z": "+0100"}, "result": "Wednesday Wed July Jul 20 2816-07-20 00 12 202 46 07 AM 16 29 29 3 3 16 2816 07/20/16 00:46 00:46:16 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 49753298770000, "z": "+1245"}, "result": "Thursday Thu August Aug 15 3546-08-15 21 09 227 31 08 PM 10 32 32 4 4 46 3546 08/15/46 21:31 21:31:10 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 154534199935000, "z": "+1245"}, "result": "Wednesday Wed December Dec 29 6866-12-29 19 07 363 23 12 PM 55 52 52 3 3 66 6866 12/29/66 19:23 19:23:55 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -14458167319000, "z": "+0530"}, "result": "Saturday Sat November Nov 04 1511-11-04 07 07 308 54 11 AM 41 44 44 6 6 11 1511 11/04/11 07:54 07:54:41 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -3961836954000, "z": "+0530"}, "result": "Saturday Sat June Jun 15 1844-06-15 15 03 167 14 06 PM 06 23 24 6 6 44 1844 06/15/44 15:14 15:14:06 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 219339074329000, "z": "+0000"}, "result": "Tuesday Tue July Jul 30 8920-07-30 16 04 212 38 07 PM 49 30 31 2 2 20 8920 07/30/20 16:38 16:38:49 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 157774510531000, "z": "-0600"}, "result": "Sunday Sun September Sep 03 6969-09-03 14 02 246 55 09 PM 31 36 35 0 7 69 6969 09/03/69 14:55 14:55:31 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 101022616779000, "z": "-0600"}, "result": "Monday Mon April Apr 12 5171-04-12 23 11 102 59 04 PM 39 15 15 1 1 71 5171 04/12/71 23:59 23:59:39 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 9014867941000, "z": "-0330"}, "result": "Sunday Sun September Sep 02 2255-09-02 14 02 245 29 09 PM 01 35 35 0 7 55 2255 09/02/55 14:29 14:29:01 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 247001255426000, "z": "+0100"}, "result": "Sunday Sun February Feb 26 9797-02-26 20 08 057 50 02 PM 26 09 08 0 7 97 9797 02/26/97 20:50 20:50:26 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -18706882960000, "z": "+1245"}, "result": "Saturday Sat March Mar 15 1377-03-15 16 04 074 22 03 PM 20 10 10 6 6 77 1377 03/15/77 16:22 16:22:20 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 55598820995000, "z": "-0600"}, "result": "Friday Fri November Nov 09 3731-11-09 14 02 313 56 11 PM 35 44 45 5 5 31 3731 11/09/31 14:56 14:56:35 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -25569073419000, "z": "+1245"}, "result": "Friday Fri October Oct 02 1159-10-02 04 04 275 21 10 AM 21 39 39 5 5 59 1159 10/02/59 04:21 04:21:21 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 186580199496000, "z": "-0600"}, "result": "Wednesday Wed June Jun 28 7882-06-28 19 07 179 11 06 PM 36 26 26 3 3 82 7882 06/28/82 19:11 19:11:36 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 143074479968000, "z": "+0100"}, "result": "Wednesday Wed November Nov 07 6503-11-07 16 04 311 06 11 PM 08 44 45 3 3 03 6503 11/07/03 16:06 16:06:08 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -12190234294000, "z": "-0330"}, "result": "Friday Fri September Sep 16 1583-09-16 04 04 259 18 09 AM 26 37 37 5 5 83 1583 09/16/83 04:18 04:18:26 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 17081152369000, "z": "-0600"}, "result": "Monday Mon April Apr 13 2511-04-13 06 06 103 32 04 AM 49 15 15 1 1 11 2511 04/13/11 06:32 06:32:49 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 197774892754000, "z": "-0330"}, "result": "Tuesday Tue March Mar 28 8237-03-28 02 02 087 42 03 AM 34 13 13 2 2 37 8237 03/28/37 02:42 02:42:34 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 110514367851000, "z": "-0600"}, "result": "Tuesday Tue January Jan 23 5472-01-23 05 05 023 30 01 AM 51 03 04 2 2 72 5472 01/23/72 05:30 05:30:51 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -18612902620000, "z": "+0000"}, "result": "Monday Mon March Mar 06 1380-03-06 21 09 066 16 03 PM 20 10 10 1 1 80 1380 03/06/80 21:16 21:16:20 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 113134697503000, "z": "+0530"}, "result": "Saturday Sat February Feb 05 5555-02-05 14 02 036 21 02 PM 43 05 05 6 6 55 5555 02/05/55 14:21 14:21:43 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -17053085992000, "z": "+0100"}, "result": "Tuesday Tue August Aug 11 1429-08-11 08 08 223 40 08 AM 08 32 32 2 2 29 1429 08/11/29 08:40 08:40:08 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 238298753428000, "z": "+0000"}, "result": "Sunday Sun May May 22 9521-05-22 10 10 142 10 05 AM 28 21 20 0 7 21 9521 05/22/21 10:10 10:10:28 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 134740749585000, "z": "+1245"}, "result": "Monday Mon October Oct 07 6239-10-07 22 10 280 44 10 PM 45 40 40 1 1 39 6239 10/07/39 22:44 22:44:45 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 200640717220000, "z": "+0000"}, "result": "Friday Fri January Jan 20 8328-01-20 12 12 020 33 01 PM 40 03 03 5 5 28 8328 01/20/28 12:33 12:33:40 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 149002837806000, "z": "-0330"}, "result": "Thursday Thu September Sep 17 6691-09-17 17 05 260 40 09 PM 06 37 37 4 4 91 6691 09/17/91 17:40 17:40:06 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -16740019522000, "z": "-0330"}, "result": "Saturday Sat July Jul 13 1439-07-13 15 03 194 04 07 PM 38 27 27 6 6 39 1439 07/13/39 15:04 15:04:38 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 2875762755000, "z": "+0000"}, "result": "Wednesday Wed February Feb 16 2061-02-16 06 06 047 59 02 AM 15 07 07 3 3 61 2061 02/16/61 06:59 06:59:15 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 171411943830000, "z": "-0600"}, "result": "Friday Fri October Oct 30 7401-10-30 06 06 303 50 10 AM 30 43 43 5 5 01 7401 10/30/01 06:50 06:50:30 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 151871380443000, "z": "+1245"}, "result": "Friday Fri August Aug 13 6782-08-13 03 03 225 19 08 AM 03 32 32 5 5 82 6782 08/13/82 03:19 03:19:03 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 182484214745000, "z": "+1245"}, "result": "Monday Mon September Sep 11 7752-09-11 08 08 255 24 09 AM 05 37 37 1 1 52 7752 09/11/52 08:24 08:24:05 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 239953515286000, "z": "+0530"}, "result": "Sunday Sun October Oct 28 9573-10-28 23 11 301 44 10 PM 46 43 43 0 7 73 9573 10/28/73 23:44 23:44:46 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -10172859183000, "z": "-0600"}, "result": "Tuesday Tue August Aug 20 1647-08-20 07 07 232 46 08 AM 57 33 33 2 2 47 1647 08/20/47 07:46 07:46:57 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 64649789270000, "z": "+0530"}, "result": "Sunday Sun September Sep 02 4018-09-02 16 04 245 17 09 PM 50 35 35 0 7 18 4018 09/02/18 16:17 16:17:50 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 211067776765000, "z": "+1245"}, "result": "Tuesday Tue June Jun 22 8658-06-22 14 02 173 44 06 PM 25 25 25 2 2 58 8658 06/22/58 14:44 14:44:25 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 79527584501000, "z": "-0330"}, "result": "Thursday Thu February Feb 16 4490-02-16 00 12 047 11 02 AM 41 07 07 4 4 90 4490 02/16/90 00:11 00:11:41 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 104789096266000, "z": "+0000"}, "result": "Saturday Sat August Aug 19 5290-08-19 18 06 231 17 08 PM 46 33 33 6 6 90 5290 08/19/90 18:17 18:17:46 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 224337892011000, "z": "+0100"}, "result": "Thursday Thu December Dec 26 9078-12-26 10 10 360 06 12 AM 51 51 51 4 4 78 9078 12/26/78 10:06 10:06:51 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 184513782814000, "z": "+0100"}, "result": "Saturday Sat January Jan 04 7817-01-04 05 05 004 33 01 AM 34 00 00 6 6 17 7817 01/04/17 05:33 05:33:34 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 72678956860000, "z": "+0530"}, "result": "Friday Fri February Feb 07 4273-02-07 20 08 038 37 02 PM 40 05 05 5 5 73 4273 02/07/73 20:37 20:37:40 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 48450498212000, "z": "-0600"}, "result": "Wednesday Wed May May 03 3505-05-03 09 09 123 43 05 AM 32 18 18 3 3 05 3505 05/03/05 09:43 09:43:32 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 51300732554000, "z": "+1245"}, "result": "Tuesday Tue August Aug 29 3595-08-29 00 12 241 14 08 AM 14 35 35 2 2 95 3595 08/29/95 00:14 00:14:14 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 61910149972000, "z": "+0100"}, "result": "Monday Mon November Nov 09 3931-11-09 16 04 313 52 11 PM 52 45 45 1 1 31 3931 11/09/31 16:52 16:52:52 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 115753512342000, "z": "-0330"}, "result": "Saturday Sat January Jan 30 5638-01-30 13 01 030 55 01 PM 42 04 04 6 6 38 5638 01/30/38 13:55 13:55:42 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 13599316907000, "z": "+0100"}, "result": "Monday Mon December Dec 11 2400-12-11 13 01 346 01 12 PM 47 50 50 1 1 00 2400 12/11/00 13:01 13:01:47 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 94534469581000, "z": "+0530"}, "result": "Thursday Thu September Sep 05 4965-09-05 04 04 248 23 09 AM 01 35 35 4 4 65 4965 09/05/65 04:23 04:23:01 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 185297734358000, "z": "+0100"}, "result": "Sunday Sun November Nov 07 7841-11-07 17 05 311 52 11 PM 38 45 44 0 7 41 7841 11/07/41 17:52 17:52:38 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 147936481382000, "z": "+0530"}, "result": "Thursday Thu December Dec 03 6657-12-03 00 12 337 33 12 AM 02 48 48 4 4 57 6657 12/03/57 00:33 00:33:02 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 212816216627000, "z": "+1245"}, "result": "Tuesday Tue November Nov 18 8713-11-18 04 04 322 28 11 AM 47 46 46 2 2 13 8713 11/18/13 04:28 04:28:47 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 118037034524000, "z": "+1245"}, "result": "Thursday Thu June Jun 12 5710-06-12 21 09 163 53 06 PM 44 23 23 4 4 10 5710 06/12/10 21:53 21:53:44 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 93367402019000, "z": "-0600"}, "result": "Friday Fri September Sep 10 4928-09-10 23 11 254 26 09 PM 59 36 36 5 5 28 4928 09/10/28 23:26 23:26:59 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 109025065170000, "z": "-0330"}, "result": "Saturday Sat November Nov 13 5424-11-13 00 12 318 49 11 AM 30 45 45 6 6 24 5424 11/13/24 00:49 00:49:30 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 159626937219000, "z": "+1245"}, "result": "Sunday Sun May May 18 7028-05-18 12 12 139 38 05 PM 39 20 19 0 7 28 7028 05/18/28 12:38 12:38:39 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 2831851003000, "z": "-0600"}, "result": "Friday Fri September Sep 26 2059-09-26 19 07 269 16 09 PM 43 38 38 5 5 59 2059 09/26/59 19:16 19:16:43 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 48224802049000, "z": "+0530"}, "result": "Tuesday Tue March Mar 08 3498-03-08 15 03 067 50 03 PM 49 10 10 2 2 98 3498 03/08/98 15:50 15:50:49 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 35588973488000, "z": "+0530"}, "result": "Friday Fri October Oct 08 3097-10-08 15 03 281 28 10 PM 08 40 40 5 5 97 3097 10/08/97 15:28 15:28:08 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 234085857539000, "z": "+1245"}, "result": "Tuesday Tue November Nov 20 9387-11-20 14 02 324 03 11 PM 59 46 47 2 2 87 9387 11/20/87 14:03 14:03:59 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 34644651003000, "z": "+1245"}, "result": "Wednesday Wed November Nov 06 3067-11-06 06 06 310 55 11 AM 03 44 44 3 3 67 3067 11/06/67 06:55 06:55:03 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 237837683413000, "z": "+0100"}, "result": "Friday Fri October Oct 12 9506-10-12 00 12 285 10 10 AM 13 40 41 5 5 06 9506 10/12/06 00:10 00:10:13 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 227534397293000, "z": "+1245"}, "result": "Saturday Sat April Apr 12 9180-04-12 11 11 103 59 04 AM 53 14 14 6 6 80 9180 04/12/80 11:59 11:59:53 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 29147229634000, "z": "-0330"}, "result": "Friday Fri August Aug 21 2893-08-21 01 01 233 10 08 AM 34 33 33 5 5 93 2893 08/21/93 01:10 01:10:34 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -11793618584000, "z": "+0530"}, "result": "Thursday Thu April Apr 11 1596-04-11 00 12 102 20 04 AM 16 14 15 4 4 96 1596 04/11/96 00:20 00:20:16 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 153555983841000, "z": "+0530"}, "result": "Sunday Sun December Dec 30 6835-12-30 13 01 364 27 12 PM 21 52 52 0 7 35 6835 12/30/35 13:27 13:27:21 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 191042998588000, "z": "+0100"}, "result": "Wednesday Wed November Nov 29 8023-11-29 20 08 333 36 11 PM 28 48 48 3 3 23 8023 11/29/23 20:36 20:36:28 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 194876663363000, "z": "+0530"}, "result": "Tuesday Tue May May 25 8145-05-25 03 03 145 59 05 AM 23 21 21 2 2 45 8145 05/25/45 03:59 03:59:23 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -7580377825000, "z": "-0600"}, "result": "Friday Fri October Oct 14 1729-10-14 21 09 287 29 10 PM 35 41 41 5 5 29 1729 10/14/29 21:29 21:29:35 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 56494477006000, "z": "+1245"}, "result": "Friday Fri March Mar 28 3760-03-28 19 07 088 01 03 PM 46 12 12 5 5 60 3760 03/28/60 19:01 19:01:46 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 154318798235000, "z": "+0100"}, "result": "Tuesday Tue March Mar 02 6860-03-02 05 05 062 50 03 AM 35 09 09 2 2 60 6860 03/02/60 05:50 05:50:35 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 111701447445000, "z": "+0000"}, "result": "Sunday Sun September Sep 05 5509-09-05 19 07 248 50 09 PM 45 36 35 0 7 09 5509 09/05/09 19:50 19:50:45 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 120097727343000, "z": "-0330"}, "result": "Friday Fri September Sep 29 5775-09-29 20 08 272 19 09 PM 03 39 39 5 5 75 5775 09/29/75 20:19 20:19:03 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -14882574366000, "z": "-0600"}, "result": "Sunday Sun May May 22 1498-05-22 17 05 142 33 05 PM 54 21 20 0 7 98 1498 05/22/98 17:33 17:33:54 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 126577249939000, "z": "+0000"}, "result": "Tuesday Tue January Jan 27 5981-01-27 11 11 027 12 01 AM 19 04 04 2 2 81 5981 01/27/81 11:12 11:12:19 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 207470191277000, "z": "-0330"}, "result": "Saturday Sat June Jun 20 8544-06-20 05 05 172 11 06 AM 17 24 24 6 6 44 8544 06/20/44 05:11 05:11:17 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -21914167287000, "z": "+0000"}, "result": "Friday Fri July Jul 26 1275-07-26 19 07 207 18 07 PM 33 29 29 5 5 75 1275 07/26/75 19:18 19:18:33 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 122678367850000, "z": "+0100"}, "result": "Friday Fri July Jul 10 5857-07-10 13 01 191 24 07 PM 10 27 27 5 5 57 5857 07/10/57 13:24 13:24:10 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 198301481511000, "z": "+1245"}, "result": "Sunday Sun December Dec 04 8253-12-04 13 01 338 36 12 PM 51 49 48 0 7 53 8253 12/04/53 13:36 13:36:51 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 227762052499000, "z": "+0100"}, "result": "Monday Mon June Jun 29 9187-06-29 21 09 180 48 06 PM 19 26 26 1 1 87 9187 06/29/87 21:48 21:48:19 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 214362247781000, "z": "+1245"}, "result": "Thursday Thu November Nov 15 8762-11-15 01 01 319 34 11 AM 41 45 46 4 4 62 8762 11/15/62 01:34 01:34:41 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 181469135182000, "z": "-0330"}, "result": "Friday Fri July Jul 12 7720-07-12 01 01 194 36 07 AM 22 27 28 5 5 20 7720 07/12/20 01:36 01:36:22 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 101313710179000, "z": "-0330"}, "result": "Thursday Thu July Jul 03 5180-07-03 05 05 185 46 07 AM 19 26 26 4 4 80 5180 07/03/80 05:46 05:46:19 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 224173720733000, "z": "+1245"}, "result": "Monday Mon October Oct 13 9073-10-13 18 06 286 43 10 PM 53 41 41 1 1 73 9073 10/13/73 18:43 18:43:53 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 79844010980000, "z": "-0330"}, "result": "Friday Fri February Feb 26 4500-02-26 08 08 057 26 02 AM 20 08 08 5 5 00 4500 02/26/00 08:26 08:26:20 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 149041635991000, "z": "-0600"}, "result": "Friday Fri December Dec 09 6692-12-09 16 04 344 26 12 PM 31 49 49 5 5 92 6692 12/09/92 16:26 16:26:31 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 104103139419000, "z": "-0330"}, "result": "Friday Fri November Nov 23 5268-11-23 07 07 328 13 11 AM 39 47 47 5 5 68 5268 11/23/68 07:13 07:13:39 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 240512163104000, "z": "+0100"}, "result": "Friday Fri July Jul 12 9591-07-12 15 03 193 11 07 PM 44 27 27 5 5 91 9591 07/12/91 15:11 15:11:44 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 49511562573000, "z": "-0330"}, "result": "Saturday Sat December Dec 17 3538-12-17 08 08 351 19 12 AM 33 50 50 6 6 38 3538 12/17/38 08:19 08:19:33 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 2431230925000, "z": "+0530"}, "result": "Wednesday Wed January Jan 16 2047-01-16 11 11 016 25 01 AM 25 02 02 3 3 47 2047 01/16/47 11:25 11:25:25 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 162983335815000, "z": "-0330"}, "result": "Thursday Thu September Sep 27 7134-09-27 01 01 270 20 09 AM 15 38 39 4 4 34 7134 09/27/34 01:20 01:20:15 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 6842003486000, "z": "-0330"}, "result": "Tuesday Tue October Oct 24 2186-10-24 17 05 297 01 10 PM 26 43 43 2 2 86 2186 10/24/86 17:01 17:01:26 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -24923984658000, "z": "+0530"}, "result": "Tuesday Tue March Mar 11 1180-03-11 04 04 071 25 03 AM 42 10 10 2 2 80 1180 03/11/80 04:25 04:25:42 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 165309409578000, "z": "-0330"}, "result": "Thursday Thu June Jun 12 7208-06-12 04 04 164 56 06 AM 18 23 23 4 4 08 7208 06/12/08 04:56 04:56:18 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 74300250596000, "z": "+0530"}, "result": "Wednesday Wed June Jun 25 4324-06-25 19 07 177 59 06 PM 56 25 25 3 3 24 4324 06/25/24 19:59 19:59:56 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 10837052680000, "z": "+0530"}, "result": "Sunday Sun June Jun 01 2313-06-01 01 01 152 54 06 AM 40 22 21 0 7 13 2313 06/01/13 01:54 01:54:40 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 229809501279000, "z": "-0600"}, "result": "Wednesday Wed May May 15 9252-05-15 22 10 136 34 05 PM 39 19 20 3 3 52 9252 05/15/52 22:34 22:34:39 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 43545707163000, "z": "-0600"}, "result": "Thursday Thu November Nov 27 3349-11-27 23 11 331 46 11 PM 03 47 47 4 4 49 3349 11/27/49 23:46 23:46:03 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 65222043812000, "z": "+0100"}, "result": "Monday Mon October Oct 20 4036-10-20 19 07 294 23 10 PM 32 42 42 1 1 36 4036 10/20/36 19:23 19:23:32 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 97569611364000, "z": "+0000"}, "result": "Saturday Sat November Nov 09 5061-11-09 21 09 313 49 11 PM 24 44 44 6 6 61 5061 11/09/61 21:49 21:49:24 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 136381378587000, "z": "-0600"}, "result": "Friday Fri October Oct 02 6291-10-02 22 10 275 16 10 PM 27 39 39 5 5 91 6291 10/02/91 22:16 22:16:27 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 213244815788000, "z": "+0100"}, "result": "Saturday Sat June Jun 18 8727-06-18 08 08 169 03 06 AM 08 24 24 6 6 27 8727 06/18/27 08:03 08:03:08 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 6925197006000, "z": "+0000"}, "result": "Saturday Sat June Jun 13 2189-06-13 17 05 164 50 06 PM 06 23 23 6 6 89 2189 06/13/89 17:50 17:50:06 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 80116976995000, "z": "-0330"}, "result": "Sunday Sun October Oct 21 4508-10-21 16 04 295 19 10 PM 55 43 42 0 7 08 4508 10/21/08 16:19 16:19:55 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 166057042068000, "z": "+0530"}, "result": "Friday Fri February Feb 20 7232-02-20 17 05 051 37 02 PM 48 07 07 5 5 32 7232 02/20/32 17:37 17:37:48 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 28544162680000, "z": "-0330"}, "result": "Thursday Thu July Jul 12 2874-07-12 02 02 193 34 07 AM 40 27 28 4 4 74 2874 07/12/74 02:34 02:34:40 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 234769253402000, "z": "-0330"}, "result": "Monday Mon July Jul 17 9409-07-17 14 02 198 00 07 PM 02 29 29 1 1 09 9409 07/17/09 14:00 14:00:02 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 228700588081000, "z": "+1245"}, "result": "Monday Mon March Mar 27 9217-03-27 01 01 086 53 03 AM 01 13 13 1 1 17 9217 03/27/17 01:53 01:53:01 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 240008869437000, "z": "+0100"}, "result": "Thursday Thu July Jul 31 9575-07-31 11 11 212 23 07 AM 57 30 30 4 4 75 9575 07/31/75 11:23 11:23:57 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 65140167296000, "z": "-0330"}, "result": "Friday Fri March Mar 17 4034-03-17 23 11 076 24 03 PM 56 11 11 5 5 34 4034 03/17/34 23:24 23:24:56 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 112576660724000, "z": "+1245"}, "result": "Tuesday Tue June Jun 01 5537-06-01 03 03 152 23 06 AM 44 22 22 2 2 37 5537 06/01/37 03:23 03:23:44 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 47042469069000, "z": "-0330"}, "result": "Tuesday Tue September Sep 18 3460-09-18 21 09 262 01 09 PM 09 38 38 2 2 60 3460 09/18/60 21:01 21:01:09 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 13430462201000, "z": "+0100"}, "result": "Sunday Sun August Aug 06 2395-08-06 04 04 218 56 08 AM 41 32 31 0 7 95 2395 08/06/95 04:56 04:56:41 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 82112498167000, "z": "+0100"}, "result": "Thursday Thu January Jan 16 4572-01-16 04 04 016 16 01 AM 07 02 02 4 4 72 4572 01/16/72 04:16 04:16:07 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 176639881293000, "z": "+0530"}, "result": "Saturday Sat July Jul 01 7567-07-01 07 07 182 11 07 AM 33 26 26 6 6 67 7567 07/01/67 07:11 07:11:33 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 11746737118000, "z": "+0530"}, "result": "Sunday Sun March Mar 29 2342-03-29 20 08 088 01 03 PM 58 13 12 0 7 42 2342 03/29/42 20:01 20:01:58 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -8384119505000, "z": "+0100"}, "result": "Saturday Sat April Apr 26 1704-04-26 14 02 117 54 04 PM 55 16 16 6 6 04 1704 04/26/04 14:54 14:54:55 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 1681414189000, "z": "+0100"}, "result": "Thursday Thu April Apr 13 2023-04-13 20 08 103 29 04 PM 49 15 15 4 4 23 2023 04/13/23 20:29 20:29:49 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 127939842218000, "z": "+1245"}, "result": "Tuesday Tue April Apr 02 6024-04-02 17 05 093 48 04 PM 38 13 14 2 2 24 6024 04/02/24 17:48 17:48:38 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 46656704155000, "z": "-0330"}, "result": "Thursday Thu June Jun 29 3448-06-29 00 12 181 05 06 AM 55 26 26 4 4 48 3448 06/29/48 00:05 00:05:55 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -2094934822000, "z": "+0000"}, "result": "Friday Fri August Aug 14 1903-08-14 01 01 226 39 08 AM 38 32 32 5 5 03 1903 08/14/03 01:39 01:39:38 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 204435734108000, "z": "+0000"}, "result": "Thursday Thu April Apr 23 8448-04-23 07 07 114 55 04 AM 08 16 16 4 4 48 8448 04/23/48 07:55 07:55:08 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 39598449657000, "z": "+0100"}, "result": "Monday Mon October Oct 28 3224-10-28 10 10 302 20 10 AM 57 43 44 1 1 24 3224 10/28/24 10:20 10:20:57 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 35365084558000, "z": "+0000"}, "result": "Thursday Thu September Sep 04 3090-09-04 02 02 247 35 09 AM 58 35 35 4 4 90 3090 09/04/90 02:35 02:35:58 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 98872134688000, "z": "+0100"}, "result": "Thursday Thu February Feb 19 5103-02-19 10 10 050 51 02 AM 28 07 07 4 4 03 5103 02/19/03 10:51 10:51:28 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 13280496153000, "z": "+1245"}, "result": "Sunday Sun November Nov 04 2390-11-04 23 11 308 27 11 PM 33 44 44 0 7 90 2390 11/04/90 23:27 23:27:33 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -19360715596000, "z": "+1245"}, "result": "Saturday Sat June Jun 26 1356-06-26 04 04 178 11 06 AM 44 25 25 6 6 56 1356 06/26/56 04:11 04:11:44 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 156152077239000, "z": "+0000"}, "result": "Wednesday Wed April Apr 06 6918-04-06 17 05 096 00 04 PM 39 14 14 3 3 18 6918 04/06/18 17:00 17:00:39 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 221004434751000, "z": "+0530"}, "result": "Saturday Sat May May 08 8973-05-08 22 10 128 15 05 PM 51 18 18 6 6 73 8973 05/08/73 22:15 22:15:51 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 53516334611000, "z": "-0600"}, "result": "Wednesday Wed November Nov 11 3665-11-11 18 06 315 30 11 PM 11 45 45 3 3 65 3665 11/11/65 18:30 18:30:11 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 164116844627000, "z": "+0100"}, "result": "Friday Fri August Aug 28 7170-08-28 13 01 240 23 08 PM 47 34 34 5 5 70 7170 08/28/70 13:23 13:23:47 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 160633302577000, "z": "+0530"}, "result": "Saturday Sat April Apr 07 7060-04-07 23 11 098 19 04 PM 37 14 14 6 6 60 7060 04/07/60 23:19 23:19:37 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 32792219825000, "z": "+0100"}, "result": "Wednesday Wed February Feb 22 3009-02-22 14 02 053 57 02 PM 05 08 08 3 3 09 3009 02/22/09 14:57 14:57:05 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 116159877476000, "z": "+0000"}, "result": "Saturday Sat December Dec 17 5650-12-17 00 12 351 37 12 AM 56 50 50 6 6 50 5650 12/17/50 00:37 00:37:56 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 45654499606000, "z": "+0000"}, "result": "Wednesday Wed September Sep 25 3416-09-25 13 01 269 26 09 PM 46 38 39 3 3 16 3416 09/25/16 13:26 13:26:46 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 85008381352000, "z": "-0330"}, "result": "Friday Fri October Oct 23 4663-10-23 03 03 296 45 10 AM 52 42 42 5 5 63 4663 10/23/63 03:45 03:45:52 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 4043541671000, "z": "-0600"}, "result": "Tuesday Tue February Feb 18 2098-02-18 00 12 049 01 02 AM 11 07 07 2 2 98 2098 02/18/98 00:01 00:01:11 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 163053953929000, "z": "+1245"}, "result": "Wednesday Wed December Dec 23 7136-12-23 01 01 358 43 12 AM 49 51 51 3 3 36 7136 12/23/36 01:43 01:43:49 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 124239258205000, "z": "+0100"}, "result": "Thursday Thu December Dec 27 5906-12-27 10 10 361 03 12 AM 25 51 52 4 4 06 5906 12/27/06 10:03 10:03:25 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 144847600946000, "z": "-0330"}, "result": "Monday Mon January Jan 14 6560-01-14 17 05 014 12 01 PM 26 02 02 1 1 60 6560 01/14/60 17:12 17:12:26 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 42070881936000, "z": "+0530"}, "result": "Monday Mon March Mar 05 3303-03-05 17 05 064 35 03 PM 36 09 10 1 1 03 3303 03/05/03 17:35 17:35:36 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -20551509512000, "z": "+0530"}, "result": "Saturday Sat October Oct 01 1318-10-01 12 12 274 51 10 PM 28 39 39 6 6 18 1318 10/01/18 12:51 12:51:28 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 198993783906000, "z": "-0600"}, "result": "Thursday Thu November Nov 11 8275-11-11 13 01 315 05 11 PM 06 45 45 4 4 75 8275 11/11/75 13:05 13:05:06 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 125967215010000, "z": "+0100"}, "result": "Thursday Thu September Sep 28 5961-09-28 22 10 271 03 09 PM 30 39 39 4 4 61 5961 09/28/61 22:03 22:03:30 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 161876985013000, "z": "+0100"}, "result": "Tuesday Tue September Sep 05 7099-09-05 06 06 248 10 09 AM 13 36 36 2 2 99 7099 09/05/99 06:10 06:10:13 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 232839294215000, "z": "-0330"}, "result": "Monday Mon May May 20 9348-05-20 02 02 141 13 05 AM 35 20 21 1 1 48 9348 05/20/48 02:13 02:13:35 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 220846168042000, "z": "+0000"}, "result": "Monday Mon May May 02 8968-05-02 21 09 123 47 05 PM 22 18 18 1 1 68 8968 05/02/68 21:47 21:47:22 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 58722625303000, "z": "+0530"}, "result": "Saturday Sat November Nov 06 3830-11-06 05 05 310 51 11 AM 43 44 44 6 6 30 3830 11/06/30 05:51 05:51:43 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -1522317655000, "z": "+0000"}, "result": "Wednesday Wed October Oct 05 1921-10-05 13 01 278 59 10 PM 05 40 40 3 3 21 1921 10/05/21 13:59 13:59:05 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 78456994214000, "z": "+1245"}, "result": "Wednesday Wed March Mar 15 4456-03-15 14 02 075 15 03 PM 14 11 11 3 3 56 4456 03/15/56 14:15 14:15:14 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 216602575342000, "z": "+0530"}, "result": "Friday Fri November Nov 11 8833-11-11 11 11 315 32 11 AM 22 45 45 5 5 33 8833 11/11/33 11:32 11:32:22 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 50643963582000, "z": "+0000"}, "result": "Monday Mon November Nov 04 3574-11-04 23 11 308 39 11 PM 42 44 44 1 1 74 3574 11/04/74 23:39 23:39:42 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 78549449960000, "z": "+0000"}, "result": "Tuesday Tue February Feb 18 4459-02-18 03 03 049 39 02 AM 20 07 07 2 2 59 4459 02/18/59 03:39 03:39:20 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 128573301942000, "z": "-0600"}, "result": "Thursday Thu April Apr 28 6044-04-28 16 04 119 05 04 PM 42 17 17 4 4 44 6044 04/28/44 16:05 16:05:42 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 221494250435000, "z": "-0330"}, "result": "Friday Fri November Nov 14 8988-11-14 17 05 319 10 11 PM 35 45 45 5 5 88 8988 11/14/88 17:10 17:10:35 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 227621660232000, "z": "+0530"}, "result": "Monday Mon January Jan 17 9183-01-17 04 04 017 27 01 AM 12 03 03 1 1 83 9183 01/17/83 04:27 04:27:12 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -18576523372000, "z": "-0330"}, "result": "Tuesday Tue May May 01 1381-05-01 19 07 121 07 05 PM 08 17 18 2 2 81 1381 05/01/81 19:07 19:07:08 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 150647159025000, "z": "-0330"}, "result": "Wednesday Wed October Oct 27 6743-10-27 05 05 300 33 10 AM 45 43 43 3 3 43 6743 10/27/43 05:33 05:33:45 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 199355476315000, "z": "+0100"}, "result": "Friday Fri April Apr 29 8287-04-29 02 02 119 11 04 AM 55 17 17 5 5 87 8287 04/29/87 02:11 02:11:55 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 214258024553000, "z": "+0100"}, "result": "Monday Mon July Jul 27 8759-07-27 06 06 208 55 07 AM 53 30 30 1 1 59 8759 07/27/59 06:55 06:55:53 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 172179684235000, "z": "-0330"}, "result": "Monday Mon February Feb 27 7426-02-27 06 06 058 33 02 AM 55 09 09 1 1 26 7426 02/27/26 06:33 06:33:55 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 96425732021000, "z": "+0530"}, "result": "Thursday Thu August Aug 11 5025-08-11 19 07 223 03 08 PM 41 32 32 4 4 25 5025 08/11/25 19:03 19:03:41 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 138910220017000, "z": "-0330"}, "result": "Monday Mon November Nov 22 6371-11-22 00 12 326 43 11 AM 37 47 47 1 1 71 6371 11/22/71 00:43 00:43:37 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 203220293751000, "z": "-0330"}, "result": "Saturday Sat October Oct 17 8409-10-17 14 02 290 05 10 PM 51 41 41 6 6 09 8409 10/17/09 14:05 14:05:51 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 246101270371000, "z": "+1245"}, "result": "Sunday Sun August Aug 21 9768-08-21 20 08 234 44 08 PM 31 34 33 0 7 68 9768 08/21/68 20:44 20:44:31 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 102125345828000, "z": "-0600"}, "result": "Thursday Thu March Mar 23 5206-03-23 01 01 082 37 03 AM 08 12 12 4 4 06 5206 03/23/06 01:37 01:37:08 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 164010837275000, "z": "+0000"}, "result": "Wednesday Wed April Apr 19 7167-04-19 13 01 109 54 04 PM 35 16 16 3 3 67 7167 04/19/67 13:54 13:54:35 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 157962559905000, "z": "-0600"}, "result": "Sunday Sun August Aug 20 6975-08-20 02 02 232 51 08 AM 45 34 33 0 7 75 6975 08/20/75 02:51 02:51:45 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -19974169575000, "z": "+0000"}, "result": "Wednesday Wed January Jan 16 1337-01-16 11 11 016 33 01 AM 45 02 02 3 3 37 1337 01/16/37 11:33 11:33:45 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 79490266113000, "z": "+0100"}, "result": "Saturday Sat December Dec 11 4488-12-11 06 06 346 28 12 AM 33 49 49 6 6 88 4488 12/11/88 06:28 06:28:33 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 223662978867000, "z": "+0100"}, "result": "Thursday Thu August Aug 06 9057-08-06 22 10 218 14 08 PM 27 31 31 4 4 57 9057 08/06/57 22:14 22:14:27 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 19320960798000, "z": "+0000"}, "result": "Thursday Thu April Apr 04 2582-04-04 05 05 094 33 04 AM 18 13 13 4 4 82 2582 04/04/82 05:33 05:33:18 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 190899782999000, "z": "-0330"}, "result": "Friday Fri May May 17 8019-05-17 01 01 137 59 05 AM 59 19 19 5 5 19 8019 05/17/19 01:59 01:59:59 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 133497105874000, "z": "+0000"}, "result": "Saturday Sat May May 10 6200-05-10 09 09 130 24 05 AM 34 18 18 6 6 00 6200 05/10/00 09:24 09:24:34 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 5089044540000, "z": "-0330"}, "result": "Saturday Sat April Apr 07 2131-04-07 19 07 097 59 04 PM 00 13 14 6 6 31 2131 04/07/31 19:59 19:59:00 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 14916530913000, "z": "-0600"}, "result": "Sunday Sun September Sep 07 2442-09-07 18 06 250 48 09 PM 33 36 35 0 7 42 2442 09/07/42 18:48 18:48:33 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 190898989686000, "z": "+1245"}, "result": "Wednesday Wed May May 08 8019-05-08 13 01 128 53 05 PM 06 18 18 3 3 19 8019 05/08/19 13:53 13:53:06 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 139370371062000, "z": "-0330"}, "result": "Saturday Sat June Jun 21 6386-06-21 20 08 172 27 06 PM 42 24 24 6 6 86 6386 06/21/86 20:27 20:27:42 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 17299251995000, "z": "+1245"}, "result": "Saturday Sat March Mar 12 2518-03-12 08 08 071 31 03 AM 35 10 10 6 6 18 2518 03/12/18 08:31 08:31:35 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 11873205557000, "z": "-0600"}, "result": "Monday Mon April Apr 01 2346-04-01 02 02 091 39 04 AM 17 13 13 1 1 46 2346 04/01/46 02:39 02:39:17 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 2195867466000, "z": "+0100"}, "result": "Tuesday Tue August Aug 02 2039-08-02 04 04 214 11 08 AM 06 31 31 2 2 39 2039 08/02/39 04:11 04:11:06 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 111337840213000, "z": "-0330"}, "result": "Saturday Sat February Feb 26 5498-02-26 06 06 057 20 02 AM 13 08 08 6 6 98 5498 02/26/98 06:20 06:20:13 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 91866538436000, "z": "-0330"}, "result": "Monday Mon February Feb 17 4881-02-17 23 11 048 23 02 PM 56 07 07 1 1 81 4881 02/17/81 23:23 23:23:56 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 44107585043000, "z": "-0600"}, "result": "Friday Fri September Sep 18 3367-09-18 04 04 261 57 09 AM 23 37 37 5 5 67 3367 09/18/67 04:57 04:57:23 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 173042859149000, "z": "-0600"}, "result": "Tuesday Tue July Jul 05 7453-07-05 14 02 186 52 07 PM 29 27 27 2 2 53 7453 07/05/53 14:52 14:52:29 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 237308636728000, "z": "+0000"}, "result": "Saturday Sat January Jan 04 9490-01-04 17 05 004 45 01 PM 28 00 00 6 6 90 9490 01/04/90 17:45 17:45:28 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 28803946704000, "z": "-0600"}, "result": "Sunday Sun October Oct 04 2882-10-04 18 06 277 18 10 PM 24 40 39 0 7 82 2882 10/04/82 18:18 18:18:24 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 146078930860000, "z": "-0330"}, "result": "Monday Mon January Jan 21 6599-01-21 05 05 021 17 01 AM 40 03 03 1 1 99 6599 01/21/99 05:17 05:17:40 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 135328908554000, "z": "+0530"}, "result": "Friday Fri May May 28 6258-05-28 00 12 148 59 05 AM 14 21 21 5 5 58 6258 05/28/58 00:59 00:59:14 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 126136389408000, "z": "+0100"}, "result": "Tuesday Tue February Feb 07 5967-02-07 22 10 038 56 02 PM 48 06 06 2 2 67 5967 02/07/67 22:56 22:56:48 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 16213450875000, "z": "+0530"}, "result": "Wednesday Wed October Oct 13 2483-10-13 21 09 286 51 10 PM 15 41 41 3 3 83 2483 10/13/83 21:51 21:51:15 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 7870158043000, "z": "+0000"}, "result": "Tuesday Tue May May 25 2219-05-25 19 07 145 00 05 PM 43 21 21 2 2 19 2219 05/25/19 19:00 19:00:43 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 181433703799000, "z": "+0530"}, "result": "Monday Mon May May 29 7719-05-29 08 08 149 33 05 AM 19 22 22 1 1 19 7719 05/29/19 08:33 08:33:19 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 84943639161000, "z": "+0530"}, "result": "Friday Fri October Oct 04 4661-10-04 04 04 277 49 10 AM 21 39 39 5 5 61 4661 10/04/61 04:49 04:49:21 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 25082773737000, "z": "+0530"}, "result": "Wednesday Wed November Nov 04 2764-11-04 02 02 309 38 11 AM 57 44 44 3 3 64 2764 11/04/64 02:38 02:38:57 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 118656278155000, "z": "-0600"}, "result": "Wednesday Wed January Jan 25 5730-01-25 07 07 025 15 01 AM 55 04 04 3 3 30 5730 01/25/30 07:15 07:15:55 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 42739161203000, "z": "-0600"}, "result": "Sunday Sun May May 07 3324-05-07 23 11 128 13 05 PM 23 19 18 0 7 24 3324 05/07/24 23:13 23:13:23 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 144671540078000, "z": "+0530"}, "result": "Monday Mon June Jun 17 6554-06-17 08 08 168 24 06 AM 38 24 24 1 1 54 6554 06/17/54 08:24 08:24:38 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 193819755045000, "z": "-0330"}, "result": "Friday Fri November Nov 27 8111-11-27 01 01 331 20 11 AM 45 47 47 5 5 11 8111 11/27/11 01:20 01:20:45 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 236689931074000, "z": "-0600"}, "result": "Saturday Sat May May 28 9470-05-28 13 01 148 04 05 PM 34 21 21 6 6 70 9470 05/28/70 13:04 13:04:34 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 208727376117000, "z": "+0000"}, "result": "Thursday Thu April Apr 22 8584-04-22 02 02 113 41 04 AM 57 16 16 4 4 84 8584 04/22/84 02:41 02:41:57 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 105199527562000, "z": "+1245"}, "result": "Thursday Thu August Aug 23 5303-08-23 15 03 235 44 08 PM 22 33 34 4 4 03 5303 08/23/03 15:44 15:44:22 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 107830482640000, "z": "+0000"}, "result": "Thursday Thu January Jan 04 5387-01-04 23 11 004 50 01 PM 40 00 01 4 4 87 5387 01/04/87 23:50 23:50:40 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -14457373745000, "z": "+0100"}, "result": "Monday Mon November Nov 13 1511-11-13 07 07 317 50 11 AM 55 46 46 1 1 11 1511 11/13/11 07:50 07:50:55 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 211887773203000, "z": "+1245"}, "result": "Monday Mon June Jun 16 8684-06-16 07 07 168 31 06 AM 43 24 24 1 1 84 8684 06/16/84 07:31 07:31:43 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 96027354353000, "z": "+1245"}, "result": "Sunday Sun December Dec 27 5012-12-27 05 05 362 50 12 AM 53 52 51 0 7 12 5012 12/27/12 05:50 05:50:53 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 134213063994000, "z": "+0100"}, "result": "Thursday Thu January Jan 16 6223-01-16 23 11 016 39 01 PM 54 02 02 4 4 23 6223 01/16/23 23:39 23:39:54 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 119211700681000, "z": "+1245"}, "result": "Saturday Sat September Sep 02 5747-09-02 14 02 245 03 09 PM 01 35 35 6 6 47 5747 09/02/47 14:03 14:03:01 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 8316939902000, "z": "-0600"}, "result": "Sunday Sun July Jul 21 2233-07-21 15 03 202 05 07 PM 02 29 28 0 7 33 2233 07/21/33 15:05 15:05:02 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 183564480967000, "z": "-0600"}, "result": "Monday Mon December Dec 04 7786-12-04 15 03 338 36 12 PM 07 49 49 1 1 86 7786 12/04/86 15:36 15:36:07 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 181717332129000, "z": "-0330"}, "result": "Sunday Sun May May 23 7728-05-23 17 05 144 12 05 PM 09 21 20 0 7 28 7728 05/23/28 17:12 17:12:09 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 190417056907000, "z": "-0330"}, "result": "Wednesday Wed January Jan 28 8004-01-28 23 11 028 25 01 PM 07 04 04 3 3 04 8004 01/28/04 23:25 23:25:07 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 159993436433000, "z": "-0600"}, "result": "Saturday Sat December Dec 28 7039-12-28 15 03 362 13 12 PM 53 51 51 6 6 39 7039 12/28/39 15:13 15:13:53 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 227310666512000, "z": "+1245"}, "result": "Sunday Sun March Mar 11 9173-03-11 00 12 070 33 03 AM 32 10 10 0 7 73 9173 03/11/73 00:33 00:33:32 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 137930506020000, "z": "+0100"}, "result": "Monday Mon November Nov 04 6340-11-04 22 10 309 27 11 PM 00 44 45 1 1 40 6340 11/04/40 22:27 22:27:00 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 137672078508000, "z": "-0600"}, "result": "Saturday Sat August Aug 27 6332-08-27 14 02 240 01 08 PM 48 34 34 6 6 32 6332 08/27/32 14:01 14:01:48 -0600"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 144284985631000, "z": "+1245"}, "result": "Sunday Sun March Mar 18 6542-03-18 15 03 077 25 03 PM 31 11 11 0 7 42 6542 03/18/42 15:25 15:25:31 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 23926072408000, "z": "+0530"}, "result": "Saturday Sat March Mar 10 2728-03-10 08 08 070 43 03 AM 28 10 10 6 6 28 2728 03/10/28 08:43 08:43:28 +0530"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 36906398791000, "z": "-0330"}, "result": "Sunday Sun July Jul 09 3139-07-09 05 05 190 56 07 AM 31 28 27 0 7 39 3139 07/09/39 05:56 05:56:31 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 98289785181000, "z": "+0100"}, "result": "Friday Fri September Sep 05 5084-09-05 07 07 249 06 09 AM 21 35 35 5 5 84 5084 09/05/84 07:06 07:06:21 +0100"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 224418060773000, "z": "+0000"}, "result": "Monday Mon July Jul 11 9081-07-11 06 06 192 12 07 AM 53 28 28 1 1 81 9081 07/11/81 06:12 06:12:53 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 28236459547000, "z": "+0000"}, "result": "Friday Fri October Oct 10 2864-10-10 20 08 284 59 10 PM 07 40 40 5 5 64 2864 10/10/64 20:59 20:59:07 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -23824585546000, "z": "-0330"}, "result": "Sunday Sun January Jan 11 1215-01-11 08 08 011 04 01 AM 14 02 01 0 7 15 1215 01/11/15 08:04 08:04:14 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 109852281767000, "z": "-0330"}, "result": "Thursday Thu January Jan 30 5451-01-30 07 07 030 12 01 AM 47 04 04 4 4 51 5451 01/30/51 07:12 07:12:47 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 120749601969000, "z": "-0330"}, "result": "Thursday Thu May May 26 5796-05-26 16 04 147 36 05 PM 09 21 21 4 4 96 5796 05/26/96 16:36 16:36:09 -0330"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -15702535446000, "z": "+0000"}, "result": "Tuesday Tue May May 28 1472-05-28 16 04 149 35 05 PM 54 21 22 2 2 72 1472 05/28/72 16:35 16:35:54 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": -7842441377000, "z": "+0000"}, "result": "Thursday Thu June Jun 26 1721-06-26 00 12 177 03 06 AM 43 25 25 4 4 21 1721 06/26/21 00:03 00:03:43 +0000"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 74956685485000, "z": "+1245"}, "result": "Saturday Sat April Apr 14 4345-04-14 18 06 104 16 04 PM 25 14 15 6 6 45 4345 04/14/45 18:16 18:16:25 +1245"}
+{"expression": "strftime($f $t $z)", "input": {"f": "%A %a %B %b %d %F %H %I %j %M %m %p %S %U %W %w %u %y %Y %D %R %T %z", "t": 207234797236000, "z": "+1245"}, "result": "Friday Fri January Jan 04 8537-01-04 10 10 004 12 01 AM 16 00 00 5 5 37 8537 01/04/37 10:12 10:12:16 +1245"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% +3.2e]", "v": 10000000000.0}, "result": "[+1.00e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2s]", "v": "ab"}, "result": "[ ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3x]", "v": 1}, "result": "[1  ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-03.5f]", "v": 123456.789}, "result": "[123456.78900]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+ 3.0e]", "v": 123456.789}, "result": "[+1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012.2e]", "v": 0}, "result": "[00000.00e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12e]", "v": -2.75}, "result": "[-2.750000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5d]", "v": -1234}, "result": "[-01234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3f]", "v": -2.75}, "result": "[-2.750000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0x]", "v": 255}, "result": "[          ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.0e]", "v": -3.0}, "result": "[-3e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03g]", "v": 123456.789}, "result": "[123457]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.0s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% -12.0d]", "v": 42}, "result": "[ 42         ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.0e]", "v": 100000}, "result": "[+1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2x]", "v": 1234}, "result": "[         4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0d]", "v": 1}, "result": "[1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%e]", "v": 0.000123}, "result": "[1.230000e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+12.5d]", "v": 255}, "result": "[+00255      ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% -.5f]", "v": 1.5}, "result": "[ 1.50000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 42}, "result": "[0002a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2e]", "v": -3.0}, "result": "[-3.00e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2g]", "v": 1.5}, "result": "[         1.5]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.0d]", "v": 255}, "result": "[255         ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012o]", "v": 42}, "result": "[000000000052]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5f]", "v": 0.000123}, "result": "[0.00012]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.0x]", "v": 1}, "result": "[1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012.2e]", "v": -3.0}, "result": "[-0003.00e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+.0g]", "v": 1.5}, "result": "[+2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5o]", "v": 255}, "result": "[00377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03d]", "v": 1}, "result": "[001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-012.0f]", "v": 123456.789}, "result": "[123457      ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3d]", "v": 1}, "result": "[1  ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%g]", "v": -3.0}, "result": "[-3]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5x]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+-12.5g]", "v": 10000000000.0}, "result": "[+1e+10      ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.5x]", "v": 255}, "result": "[000ff       ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12e]", "v": 10000000000.0}, "result": "[+1.000000e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2o]", "v": 42}, "result": "[ 52]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5f]", "v": 100000}, "result": "[100000.00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .0e]", "v": 100000}, "result": "[ 1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0x]", "v": 255}, "result": "[ ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+-.0g]", "v": 1234567}, "result": "[+1e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5o]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12x]", "v": 1}, "result": "[           1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2x]", "v": 1}, "result": "[          01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 1}, "result": "[01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12g]", "v": 0}, "result": "[           0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.0e]", "v": -3.0}, "result": "[      -3e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-0.5g]", "v": 0}, "result": "[0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5d]", "v": -1234}, "result": "[      -01234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.0e]", "v": 123456.789}, "result": "[+1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12o]", "v": 255}, "result": "[377         ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5x]", "v": 0}, "result": "[00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5s]", "v": ""}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12x]", "v": 1}, "result": "[           1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+.2d]", "v": -1}, "result": "[-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-0.5f]", "v": 100000}, "result": "[100000.00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3x]", "v": 1}, "result": "[1  ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3.0d]", "v": 255}, "result": "[ 255]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 03.0f]", "v": -3.0}, "result": "[-03]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.0d]", "v": -1234}, "result": "[-1234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.0o]", "v": 1}, "result": "[1  ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0d]", "v": 42}, "result": "[ 42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2d]", "v": 42}, "result": "[42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3.5f]", "v": 0.1}, "result": "[ 0.10000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2s]", "v": "añb"}, "result": "[añ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.0x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%o]", "v": 0}, "result": "[0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5o]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03f]", "v": 123456.789}, "result": "[123456.789000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.0e]", "v": -2.75}, "result": "[-3e+00      ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": ""}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.0e]", "v": -2.75}, "result": "[-3e+00      ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+0g]", "v": 1.5}, "result": "[+1.5]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12d]", "v": -1234}, "result": "[-1234       ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5s]", "v": "añb"}, "result": "[añb]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2s]", "v": "ab"}, "result": "[ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0d]", "v": -1234}, "result": "[-1234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5d]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2e]", "v": 0.1}, "result": "[    1.00e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2x]", "v": 255}, "result": "[          ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 42}, "result": "[2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5x]", "v": 1}, "result": "[       00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0s]", "v": "añb"}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12x]", "v": 42}, "result": "[          2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+ e]", "v": -3.0}, "result": "[-3.000000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": "añb"}, "result": "[          añ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2f]", "v": -2.75}, "result": "[-2.75]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.2g]", "v": 0.1}, "result": "[0.1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12f]", "v": 0.1}, "result": "[   +0.100000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.5x]", "v": 255}, "result": "[000ff       ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0g]", "v": 100000}, "result": "[1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0o]", "v": 255}, "result": "[377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03x]", "v": 1}, "result": "[001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.0e]", "v": 0.000123}, "result": "[1e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+.0g]", "v": 1234567}, "result": "[+1e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%- 3.0g]", "v": -3.0}, "result": "[-3 ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5s]", "v": "ab"}, "result": "[ ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2f]", "v": -2.75}, "result": "[-2.75]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+0.5f]", "v": 1234567}, "result": "[+1234567.00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3.5g]", "v": -2.75}, "result": "[-2.75]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.5g]", "v": 1.5}, "result": "[        +1.5]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2e]", "v": 0.000123}, "result": "[    1.23e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.2x]", "v": 42}, "result": "[2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+.2d]", "v": 1}, "result": "[+01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% -d]", "v": -1}, "result": "[-1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.5e]", "v": 0.000123}, "result": "[1.23000e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+3.0g]", "v": 0}, "result": "[+0 ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0d]", "v": 1}, "result": "[1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5x]", "v": 255}, "result": "[000ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2e]", "v": 0.1}, "result": "[    1.00e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.2x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2e]", "v": 10000000000.0}, "result": "[1.00e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-o]", "v": 255}, "result": "[377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.2o]", "v": 255}, "result": "[377         ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 0}, "result": "[00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.2d]", "v": 42}, "result": "[         +42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5d]", "v": 42}, "result": "[00042]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5o]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5f]", "v": 0.1}, "result": "[0.10000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .5d]", "v": -1}, "result": "[-00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2d]", "v": 42}, "result": "[ 42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3.2e]", "v": 1.5}, "result": "[ 1.50e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2e]", "v": 10000000000.0}, "result": "[1.00e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0o]", "v": 42}, "result": "[          52]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3x]", "v": 255}, "result": "[ ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 1234}, "result": "[4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2d]", "v": 42}, "result": "[42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3s]", "v": "ab"}, "result": "[ ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% +3.2g]", "v": 0}, "result": "[ +0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0e]", "v": 123456.789}, "result": "[       1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 42}, "result": "[2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5s]", "v": "añb"}, "result": "[añb]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%- 12.2e]", "v": 10000000000.0}, "result": "[ 1.00e+10   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2s]", "v": "añb"}, "result": "[añ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5o]", "v": 1}, "result": "[       00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0e]", "v": 1234567}, "result": "[1e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0 3.2g]", "v": 0.000123}, "result": "[ 0.00012]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.0e]", "v": 10000000000.0}, "result": "[1e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2d]", "v": 42}, "result": "[          42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.5s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2g]", "v": 100000}, "result": "[1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0+12.2e]", "v": 10000000000.0}, "result": "[+0001.00e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0s]", "v": "añb"}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5o]", "v": 255}, "result": "[       00377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 255}, "result": "[000ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.0d]", "v": 42}, "result": "[         +42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+012.2g]", "v": 0.000123}, "result": "[+00000.00012]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.0d]", "v": 1}, "result": "[          +1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-0.2e]", "v": 100000}, "result": "[1.00e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2d]", "v": -1234}, "result": "[-1234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3e]", "v": 0.1}, "result": "[+1.000000e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.5s]", "v": "ab"}, "result": "[ab ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0x]", "v": 1}, "result": "[           1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0s]", "v": "ab"}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% +3f]", "v": 10000000000.0}, "result": "[+10000000000.000000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0e]", "v": -3.0}, "result": "[-3e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% g]", "v": 123456.789}, "result": "[ 123457]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12f]", "v": 1.5}, "result": "[    1.500000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3d]", "v": 1}, "result": "[  1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.2s]", "v": "añb"}, "result": "[añ ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.2e]", "v": 123456.789}, "result": "[1.23e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3f]", "v": 0}, "result": "[+0.000000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12o]", "v": 0}, "result": "[           0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .2d]", "v": -1234}, "result": "[-1234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-e]", "v": 0}, "result": "[0.000000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% -12.5g]", "v": 0.000123}, "result": "[ 0.000123   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+3.5e]", "v": 1234567}, "result": "[+1.23457e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0f]", "v": 10000000000.0}, "result": "[10000000000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": ""}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.2d]", "v": 255}, "result": "[+255]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.2f]", "v": -2.75}, "result": "[-2.75]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0x]", "v": 1}, "result": "[1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+-3f]", "v": -2.75}, "result": "[-2.750000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .5d]", "v": 0}, "result": "[ 00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3e]", "v": 100000}, "result": "[1.000000e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0e]", "v": 1.5}, "result": "[2e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%- 3.5g]", "v": 123456.789}, "result": "[ 1.2346e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0s]", "v": ""}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5e]", "v": -2.75}, "result": "[-2.75000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.5o]", "v": 0}, "result": "[00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2g]", "v": -3.0}, "result": "[          -3]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-012.5g]", "v": 0.1}, "result": "[0.1         ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012.0g]", "v": 1234567}, "result": "[00000001e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%- .5g]", "v": 0.000123}, "result": "[ 0.000123]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%- .2f]", "v": 100000}, "result": "[ 100000.00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3.2f]", "v": 0.1}, "result": "[ 0.10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.5d]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0s]", "v": "ab"}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2e]", "v": 1.5}, "result": "[    1.50e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2e]", "v": 100000}, "result": "[1.00e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2o]", "v": 1}, "result": "[ 01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5s]", "v": "ab"}, "result": "[ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.0d]", "v": -1}, "result": "[-1 ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0x]", "v": 42}, "result": "[ 2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5g]", "v": 1.5}, "result": "[         1.5]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0x]", "v": 255}, "result": "[          ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.5g]", "v": 0}, "result": "[          +0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2o]", "v": 1234}, "result": "[        2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0f]", "v": -2.75}, "result": "[          -3]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5d]", "v": 1}, "result": "[       00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.2x]", "v": 1234}, "result": "[4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% d]", "v": 255}, "result": "[ 255]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2s]", "v": ""}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%o]", "v": 1}, "result": "[1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12.5e]", "v": 0.1}, "result": "[ 1.00000e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12d]", "v": -1}, "result": "[          -1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0-3e]", "v": 1.5}, "result": "[1.500000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.5f]", "v": 0.1}, "result": "[0.10000     ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5x]", "v": 1}, "result": "[       00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.5e]", "v": 0.000123}, "result": "[1.23000e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2o]", "v": 255}, "result": "[377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0d]", "v": 42}, "result": "[          42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.2g]", "v": -3.0}, "result": "[          -3]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0d]", "v": -1}, "result": "[ -1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% -12.0g]", "v": 1.5}, "result": "[ 2          ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.2g]", "v": 1234567}, "result": "[+1.2e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12d]", "v": 0}, "result": "[          +0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0x]", "v": 1234}, "result": "[         4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2s]", "v": "ab"}, "result": "[ ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0-12d]", "v": 1}, "result": "[1           ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0e]", "v": 10000000000.0}, "result": "[1.000000e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2g]", "v": 100000}, "result": "[1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-03d]", "v": -1234}, "result": "[-1234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 1234}, "result": "[4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3.0f]", "v": 1234567}, "result": "[ 1234567]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0x]", "v": 42}, "result": "[2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12g]", "v": -2.75}, "result": "[       -2.75]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0f]", "v": 1234567}, "result": "[     1234567]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+012g]", "v": 0}, "result": "[+00000000000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%o]", "v": 255}, "result": "[377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0-3g]", "v": 1.5}, "result": "[1.5]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12g]", "v": -3.0}, "result": "[          -3]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.2x]", "v": 0}, "result": "[00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12g]", "v": 0.000123}, "result": "[    0.000123]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .2d]", "v": 42}, "result": "[ 42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03.5e]", "v": 0.1}, "result": "[1.00000e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2s]", "v": "añb"}, "result": "[añ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5x]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12o]", "v": 1}, "result": "[           1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2g]", "v": 123456.789}, "result": "[1.2e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0 .2g]", "v": 1234567}, "result": "[ 1.2e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2f]", "v": 10000000000.0}, "result": "[10000000000.00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% +e]", "v": -2.75}, "result": "[-2.750000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.2d]", "v": 0}, "result": "[00          ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5f]", "v": 0.000123}, "result": "[0.00012]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.0s]", "v": "ab"}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .5d]", "v": 42}, "result": "[ 00042]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.2o]", "v": 255}, "result": "[377]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0x]", "v": 1234}, "result": "[         4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5g]", "v": 10000000000.0}, "result": "[       1e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.5o]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12g]", "v": 0.000123}, "result": "[0.000123    ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-0.5e]", "v": 100000}, "result": "[1.00000e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.5g]", "v": 123456.789}, "result": "[1.2346e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5x]", "v": 42}, "result": "[0002a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0s]", "v": "añb"}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2s]", "v": "ab"}, "result": "[ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% +12.5g]", "v": 1234567}, "result": "[ +1.2346e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0+12.0g]", "v": -3.0}, "result": "[-00000000003]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.5f]", "v": 0.000123}, "result": "[0.00012     ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012e]", "v": 1.5}, "result": "[1.500000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.0g]", "v": 1234567}, "result": "[1e+06]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0g]", "v": 100000}, "result": "[       1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%03f]", "v": -2.75}, "result": "[-2.750000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%- 3.0d]", "v": 255}, "result": "[ 255]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.5e]", "v": 0.1}, "result": "[+1.00000e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0f]", "v": 123456.789}, "result": "[123457]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.0x]", "v": 1}, "result": "[1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3s]", "v": "añb"}, "result": "[añb]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% .0e]", "v": 0}, "result": "[ 0e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2o]", "v": 1}, "result": "[          01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12.0e]", "v": 0.1}, "result": "[       1e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3e]", "v": 0.000123}, "result": "[1.230000e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+ 12.2e]", "v": 0}, "result": "[   +0.00e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12.0g]", "v": 0.1}, "result": "[         0.1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0o]", "v": 1234}, "result": "[        2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 0}, "result": "[0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-x]", "v": 0}, "result": "[0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2e]", "v": -2.75}, "result": "[-2.75e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12f]", "v": 0}, "result": "[    0.000000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12g]", "v": 100000}, "result": "[     +100000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.2x]", "v": 42}, "result": "[2a          ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12g]", "v": -2.75}, "result": "[       -2.75]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+.5d]", "v": -1234}, "result": "[-01234]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-03.2e]", "v": 123456.789}, "result": "[1.23e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.0s]", "v": ""}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5s]", "v": "añb"}, "result": "[         añb]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2d]", "v": 42}, "result": "[ 42]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3s]", "v": "ab"}, "result": "[ab ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.2e]", "v": 123456.789}, "result": "[+1.23e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0.0e]", "v": 0}, "result": "[0e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2x]", "v": 255}, "result": "[          ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012.0g]", "v": -2.75}, "result": "[-00000000003]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0e]", "v": 0.1}, "result": "[1e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+3.0f]", "v": 1234567}, "result": "[+1234567]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12f]", "v": 0.000123}, "result": "[    0.000123]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2x]", "v": 1}, "result": "[01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0g]", "v": 123456.789}, "result": "[       1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0e]", "v": 10000000000.0}, "result": "[1e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5f]", "v": -3.0}, "result": "[-3.00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+0.5e]", "v": 100000}, "result": "[+1.00000e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+g]", "v": 0}, "result": "[+0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.0f]", "v": 1.5}, "result": "[2  ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5f]", "v": 10000000000.0}, "result": "[10000000000.00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0s]", "v": "añb"}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.0f]", "v": 123456.789}, "result": "[123457]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0+3e]", "v": -2.75}, "result": "[-2.750000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 0}, "result": "[00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2f]", "v": 1234567}, "result": "[1234567.00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5s]", "v": "añb"}, "result": "[añb]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.5s]", "v": "añb"}, "result": "[añb]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 12.5g]", "v": 0}, "result": "[           0]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5o]", "v": 0}, "result": "[00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%012e]", "v": -2.75}, "result": "[-2.750000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5o]", "v": 1}, "result": "[00001]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0g]", "v": 0.1}, "result": "[0.1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+.0e]", "v": 0}, "result": "[+0e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3e]", "v": 0.000123}, "result": "[1.230000e-04]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2x]", "v": 255}, "result": "[ ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0x]", "v": 1234}, "result": "[4d2]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0+12.5e]", "v": 10000000000.0}, "result": "[+1.00000e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.0g]", "v": 100000}, "result": "[      +1e+05]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% -12.2f]", "v": 100000}, "result": "[ 100000.00  ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0-12.2e]", "v": 1.5}, "result": "[1.50e+00    ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-+3g]", "v": 100000}, "result": "[+100000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0 .5g]", "v": 0.000123}, "result": "[ 0.000123]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%0e]", "v": 0.1}, "result": "[1.000000e-01]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.0d]", "v": -1}, "result": "[-1          ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-.2s]", "v": "ab"}, "result": "[ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5s]", "v": "ab"}, "result": "[          ab]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12g]", "v": 10000000000.0}, "result": "[      +1e+10]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-03.5f]", "v": 0.000123}, "result": "[0.00012]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.0o]", "v": 42}, "result": "[52]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0s]", "v": "añb"}, "result": "[            ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%s]", "v": ""}, "result": "[]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%x]", "v": 255}, "result": "[ff]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.5o]", "v": 0}, "result": "[       00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.2s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.2o]", "v": 1234}, "result": "[2322]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+ 12g]", "v": -3.0}, "result": "[          -3]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-12.2g]", "v": 0.1}, "result": "[0.1         ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2d]", "v": 0}, "result": "[ 00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0f]", "v": 1234567}, "result": "[1234567]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.0x]", "v": 42}, "result": "[          2a]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0d]", "v": 255}, "result": "[255]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.2d]", "v": 0}, "result": "[00 ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[% 3e]", "v": 1.5}, "result": "[ 1.500000e+00]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%+12.5d]", "v": 0}, "result": "[      +00000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12g]", "v": 100000}, "result": "[      100000]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.0x]", "v": 1}, "result": "[  1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%3.2g]", "v": 1.5}, "result": "[1.5]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.2x]", "v": 255}, "result": "[ff ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%-3.0s]", "v": ""}, "result": "[   ]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%.5g]", "v": 0.1}, "result": "[0.1]"}
+{"expression": "sprintf($f $v)", "input": {"f": "[%12.2x]", "v": 1234}, "result": "[         4d2]"}
+{"expression": "hash($m $s)", "input": {"m": "md5", "s": ""}, "result": "d41d8cd98f00b204e9800998ecf8427e"}
+{"expression": "hash($m $s)", "input": {"m": "sha1", "s": ""}, "result": "da39a3ee5e6b4b0d3255bfef95601890afd80709"}
+{"expression": "hash($m $s)", "input": {"m": "sha256", "s": ""}, "result": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}
+{"expression": "hash($m $s)", "input": {"m": "sha512", "s": ""}, "result": "cf83e1357eefb8bdf1542850d66d8007d620e4050b5715dc83f4a921d36ce9ce47d0d13c5d85f2b0ff8318d2877eec2f63b931bd47417a81a538327af927da3e"}
+{"expression": "to_base64($s)", "input": {"s": ""}, "result": ""}
+{"expression": "to_hex(to_bytes($s))", "input": {"s": ""}, "result": ""}
+{"expression": "url_encode($s)", "input": {"s": " /?&=~*'()"}, "result": "%20%2F%3F%26%3D~*'()"}
+{"expression": "url_decode(url_encode($s))", "input": {"s": "%+ "}, "result": "%+ "}
+{"expression": "hash($m $s)", "input": {"m": "md5", "s": "abc"}, "result": "900150983cd24fb0d6963f7d28e17f72"}
+{"expression": "hash($m $s)", "input": {"m": "sha1", "s": "abc"}, "result": "a9993e364706816aba3e25717850c26c9cd0d89d"}
+{"expression": "hash($m $s)", "input": {"m": "sha256", "s": "abc"}, "result": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}
+{"expression": "hash($m $s)", "input": {"m": "sha512", "s": "abc"}, "result": "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f"}
+{"expression": "to_base64($s)", "input": {"s": "abc"}, "result": "YWJj"}
+{"expression": "to_hex(to_bytes($s))", "input": {"s": "abc"}, "result": "616263"}
+{"expression": "url_encode($s)", "input": {"s": "abc /?&=~*'()"}, "result": "abc%20%2F%3F%26%3D~*'()"}
+{"expression": "url_decode(url_encode($s))", "input": {"s": "abc%+ "}, "result": "abc%+ "}
+{"expression": "hash($m $s)", "input": {"m": "md5", "s": "añ😀"}, "result": "fd8a56b12d75d507feada3d49facf0ee"}
+{"expression": "hash($m $s)", "input": {"m": "sha1", "s": "añ😀"}, "result": "9277d4f24820d47923449f6ac1f3b503d2baf100"}
+{"expression": "hash($m $s)", "input": {"m": "sha256", "s": "añ😀"}, "result": "5e3ed9736d20f12ac48e76d3d4e687806906975bcd71d681a1084451f697760e"}
+{"expression": "hash($m $s)", "input": {"m": "sha512", "s": "añ😀"}, "result": "c02e1c402884667009e2e6cad911de493a293acc79bdfd853d4dc61b63c465b583666c89e52bea007045cf2aa5c3c5ef7102fdb50dfacfa383ba5f6ab82d1024"}
+{"expression": "to_base64($s)", "input": {"s": "añ😀"}, "result": "YcOx8J+YgA=="}
+{"expression": "to_hex(to_bytes($s))", "input": {"s": "añ😀"}, "result": "61c3b1f09f9880"}
+{"expression": "url_encode($s)", "input": {"s": "añ😀 /?&=~*'()"}, "result": "a%C3%B1%F0%9F%98%80%20%2F%3F%26%3D~*'()"}
+{"expression": "url_decode(url_encode($s))", "input": {"s": "añ😀%+ "}, "result": "añ😀%+ "}
+{"expression": "hash($m $s)", "input": {"m": "md5", "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "result": "398533d48111e9f664b1f64cb10c4b63"}
+{"expression": "hash($m $s)", "input": {"m": "sha1", "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "result": "c3efa690fa3fdd2e2526853eed670538ea127638"}
+{"expression": "hash($m $s)", "input": {"m": "sha256", "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "result": "44f8354494a5ba03ba1792a8d3e9c534c47a9181980fde7a3f44b06ef2ae7c7f"}
+{"expression": "hash($m $s)", "input": {"m": "sha512", "s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "result": "ae13575c5d98bfa689617bb19f0f55efdd52b39397fd620bcd1fbc03fda979e6b69bfba24698176eafe766d31c48b70273b03198064323082e04cc4eb9126310"}
+{"expression": "to_base64($s)", "input": {"s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "result": "eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eA=="}
+{"expression": "to_hex(to_bytes($s))", "input": {"s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "result": "78787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878"}
+{"expression": "url_encode($s)", "input": {"s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx /?&=~*'()"}, "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%20%2F%3F%26%3D~*'()"}
+{"expression": "url_decode(url_encode($s))", "input": {"s": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%+ "}, "result": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx%+ "}
+{"expression": "uuid(3 $n $ns)", "input": {"n": "bob", "ns": "12345678-90ab-cdef-1234-567890abcdef"}, "result": "ddb22187-7edb-344c-89cd-013e00f2d744"}
+{"expression": "uuid(5 $n $ns)", "input": {"n": "bob", "ns": "12345678-90ab-cdef-1234-567890abcdef"}, "result": "33e9c371-9516-5901-8b90-5d7073143fc8"}
+{"expression": "uuid(3 $n $ns)", "input": {"n": "añ", "ns": "12345678-90ab-cdef-1234-567890abcdef"}, "result": "1885be85-400c-3d07-afe7-f7557b7e302d"}
+{"expression": "uuid(5 $n $ns)", "input": {"n": "añ", "ns": "12345678-90ab-cdef-1234-567890abcdef"}, "result": "4ac3162b-7385-5081-9ed2-7fd6c1291f3f"}
+{"expression": "uuid(3 $n $ns)", "input": {"n": "", "ns": "12345678-90ab-cdef-1234-567890abcdef"}, "result": "e0fcae48-f6de-366c-aed9-8300fad93cdd"}
+{"expression": "uuid(5 $n $ns)", "input": {"n": "", "ns": "12345678-90ab-cdef-1234-567890abcdef"}, "result": "620a3115-699a-522b-9874-de31d3e6911c"}
+{"expression": "scrypt('pw' 'salt' 32 {('N' 1024) ('r' 8) ('p' 2)})", "input": {}, "result": "4f2c2a6104b12e0c6e8c68f18654c503092d880124c2c3430a48c183e0b52abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "-"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "[$&]"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "$1$2|"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "$$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "<$1>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "$<n>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "$9"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "$01"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "a$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/a/"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "-"}, "result": "-bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "[$&]"}, "result": "[a]bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "$1$2|"}, "result": "$1$2|bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "$$"}, "result": "$bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "<$1>"}, "result": "<$1>bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "$<n>"}, "result": "$<n>bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "$9"}, "result": "$9bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "$01"}, "result": "$01bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "a$"}, "result": "a$bcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/", "r": "$`$'"}, "result": "bcabcbcabc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/a/"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "-"}, "result": "-ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "[$&]"}, "result": "[a]ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "$1$2|"}, "result": "$1$2|ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "$$"}, "result": "$ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "<$1>"}, "result": "<$1>ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "$<n>"}, "result": "$<n>ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "$9"}, "result": "$9ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "$01"}, "result": "$01ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "a$"}, "result": "a$ab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/", "r": "$`$'"}, "result": "ab12ab12"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/a/"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "-"}, "result": "x-xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "[$&]"}, "result": "x[a]xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "$1$2|"}, "result": "x$1$2|xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "$$"}, "result": "x$xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "<$1>"}, "result": "x<$1>xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "$<n>"}, "result": "x$<n>xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "$9"}, "result": "x$9xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "$01"}, "result": "x$01xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "a$"}, "result": "xa$xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/", "r": "$`$'"}, "result": "xxxbxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/a/"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "-"}, "result": "é -😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "[$&]"}, "result": "é [a]😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "$1$2|"}, "result": "é $1$2|😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "$$"}, "result": "é $😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "<$1>"}, "result": "é <$1>😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "$<n>"}, "result": "é $<n>😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "$9"}, "result": "é $9😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "$01"}, "result": "é $01😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "a$"}, "result": "é a$😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/", "r": "$`$'"}, "result": "é é 😀b😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/a/"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "-"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "[$&]"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "$1$2|"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "$$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "<$1>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "$<n>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "$9"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "$01"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "a$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/a/g", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/a/g"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "-"}, "result": "-bc-bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "[$&]"}, "result": "[a]bc[a]bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "$1$2|"}, "result": "$1$2|bc$1$2|bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "$$"}, "result": "$bc$bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "<$1>"}, "result": "<$1>bc<$1>bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "$<n>"}, "result": "$<n>bc$<n>bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "$9"}, "result": "$9bc$9bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "$01"}, "result": "$01bc$01bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "a$"}, "result": "a$bca$bc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/a/g", "r": "$`$'"}, "result": "bcabcbcabcbcbc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/a/g"}, "result": ["a", "a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "-"}, "result": "--b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "[$&]"}, "result": "[a][a]b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "$1$2|"}, "result": "$1$2|$1$2|b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "$$"}, "result": "$$b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "<$1>"}, "result": "<$1><$1>b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "$<n>"}, "result": "$<n>$<n>b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "$9"}, "result": "$9$9b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "$01"}, "result": "$01$01b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "a$"}, "result": "a$a$b12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/a/g", "r": "$`$'"}, "result": "ab12ab12b12"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/a/g"}, "result": ["a", "a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "-"}, "result": "x-xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "[$&]"}, "result": "x[a]xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "$1$2|"}, "result": "x$1$2|xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "$$"}, "result": "x$xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "<$1>"}, "result": "x<$1>xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "$<n>"}, "result": "x$<n>xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "$9"}, "result": "x$9xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "$01"}, "result": "x$01xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "a$"}, "result": "xa$xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/a/g", "r": "$`$'"}, "result": "xxxbxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/a/g"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "-"}, "result": "é -😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "[$&]"}, "result": "é [a]😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "$1$2|"}, "result": "é $1$2|😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "$$"}, "result": "é $😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "<$1>"}, "result": "é <$1>😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "$<n>"}, "result": "é $<n>😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "$9"}, "result": "é $9😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "$01"}, "result": "é $01😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "a$"}, "result": "é a$😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/a/g", "r": "$`$'"}, "result": "é é 😀b😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/a/g"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "-"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "[$&]"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "$1$2|"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "$$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "<$1>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "$<n>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "$9"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "$01"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "a$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(a)(b)?/g", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/(a)(b)?/g"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "-"}, "result": "-c-c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "[$&]"}, "result": "[ab]c[ab]c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "$1$2|"}, "result": "ab|cab|c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "$$"}, "result": "$c$c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "<$1>"}, "result": "<a>c<a>c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "$<n>"}, "result": "$<n>c$<n>c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "$9"}, "result": "$9c$9c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "$01"}, "result": "acac"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "a$"}, "result": "a$ca$c"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(a)(b)?/g", "r": "$`$'"}, "result": "cabccabccc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/(a)(b)?/g"}, "result": ["ab", "ab"]}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "-"}, "result": "--12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "[$&]"}, "result": "[a][ab]12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "$1$2|"}, "result": "a|ab|12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "$$"}, "result": "$$12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "<$1>"}, "result": "<a><a>12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "$<n>"}, "result": "$<n>$<n>12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "$9"}, "result": "$9$912"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "$01"}, "result": "aa12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "a$"}, "result": "a$a$12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(a)(b)?/g", "r": "$`$'"}, "result": "ab12a1212"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/(a)(b)?/g"}, "result": ["a", "ab"]}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "-"}, "result": "x-xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "[$&]"}, "result": "x[a]xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "$1$2|"}, "result": "xa|xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "$$"}, "result": "x$xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "<$1>"}, "result": "x<a>xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "$<n>"}, "result": "x$<n>xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "$9"}, "result": "x$9xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "$01"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "a$"}, "result": "xa$xb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(a)(b)?/g", "r": "$`$'"}, "result": "xxxbxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/(a)(b)?/g"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "-"}, "result": "é -😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "[$&]"}, "result": "é [a]😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "$1$2|"}, "result": "é a|😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "$$"}, "result": "é $😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "<$1>"}, "result": "é <a>😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "$<n>"}, "result": "é $<n>😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "$9"}, "result": "é $9😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "$01"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "a$"}, "result": "é a$😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g", "r": "$`$'"}, "result": "é é 😀b😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/(a)(b)?/g"}, "result": ["a"]}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "-"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "[$&]"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "$1$2|"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "$$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "<$1>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "$<n>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "$9"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "$01"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "a$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/(?<n>b)c/", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/(?<n>b)c/"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "-"}, "result": "a-abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "[$&]"}, "result": "a[bc]abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "$1$2|"}, "result": "ab$2|abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "$$"}, "result": "a$abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "<$1>"}, "result": "a<b>abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "$<n>"}, "result": "ababc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "$9"}, "result": "a$9abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "$01"}, "result": "ababc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "a$"}, "result": "aa$abc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/(?<n>b)c/", "r": "$`$'"}, "result": "aaabcabc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/(?<n>b)c/"}, "result": ["bc", "b"]}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "-"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "[$&]"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "$1$2|"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "$$"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "<$1>"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "$<n>"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "$9"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "$01"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "a$"}, "result": "aab12"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/(?<n>b)c/", "r": "$`$'"}, "result": "aab12"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/(?<n>b)c/"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "-"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "[$&]"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "$1$2|"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "$$"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "<$1>"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "$<n>"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "$9"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "$01"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "a$"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/(?<n>b)c/", "r": "$`$'"}, "result": "xaxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/(?<n>b)c/"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "-"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "[$&]"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "$1$2|"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "$$"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "<$1>"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "$<n>"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "$9"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "$01"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "a$"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/", "r": "$`$'"}, "result": "é a😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/(?<n>b)c/"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "-"}, "result": "-"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "[$&]"}, "result": "[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "$1$2|"}, "result": "$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "$$"}, "result": "$"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "<$1>"}, "result": "<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "$<n>"}, "result": "$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "$9"}, "result": "$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "$01"}, "result": "$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "a$"}, "result": "a$"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/x*/g", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/x*/g"}, "result": [""]}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "-"}, "result": "-a-b-c-a-b-c-"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "[$&]"}, "result": "[]a[]b[]c[]a[]b[]c[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "$1$2|"}, "result": "$1$2|a$1$2|b$1$2|c$1$2|a$1$2|b$1$2|c$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "$$"}, "result": "$a$b$c$a$b$c$"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "<$1>"}, "result": "<$1>a<$1>b<$1>c<$1>a<$1>b<$1>c<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "$<n>"}, "result": "$<n>a$<n>b$<n>c$<n>a$<n>b$<n>c$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "$9"}, "result": "$9a$9b$9c$9a$9b$9c$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "$01"}, "result": "$01a$01b$01c$01a$01b$01c$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "a$"}, "result": "a$aa$ba$ca$aa$ba$ca$"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/x*/g", "r": "$`$'"}, "result": "abcabcaabcabcbabcabccabcabcaabcabcbabcabccabcabc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/x*/g"}, "result": ["", "", "", "", "", "", ""]}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "-"}, "result": "-a-a-b-1-2-"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "[$&]"}, "result": "[]a[]a[]b[]1[]2[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "$1$2|"}, "result": "$1$2|a$1$2|a$1$2|b$1$2|1$1$2|2$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "$$"}, "result": "$a$a$b$1$2$"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "<$1>"}, "result": "<$1>a<$1>a<$1>b<$1>1<$1>2<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "$<n>"}, "result": "$<n>a$<n>a$<n>b$<n>1$<n>2$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "$9"}, "result": "$9a$9a$9b$91$92$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "$01"}, "result": "$01a$01a$01b$011$012$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "a$"}, "result": "a$aa$aa$ba$1a$2a$"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/x*/g", "r": "$`$'"}, "result": "aab12aaab12aaab12baab121aab122aab12"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/x*/g"}, "result": ["", "", "", "", "", ""]}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "-"}, "result": "--a--b-"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "[$&]"}, "result": "[x][]a[x][]b[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "$1$2|"}, "result": "$1$2|$1$2|a$1$2|$1$2|b$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "$$"}, "result": "$$a$$b$"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "<$1>"}, "result": "<$1><$1>a<$1><$1>b<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "$<n>"}, "result": "$<n>$<n>a$<n>$<n>b$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "$9"}, "result": "$9$9a$9$9b$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "$01"}, "result": "$01$01a$01$01b$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "a$"}, "result": "a$a$aa$a$ba$"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/x*/g", "r": "$`$'"}, "result": "axbxaxbaxabxaxbbxaxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/x*/g"}, "result": ["x", "", "x", "", ""]}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "-"}, "result": "-é- -a-😀-b-"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "[$&]"}, "result": "[]é[] []a[]😀[]b[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "$1$2|"}, "result": "$1$2|é$1$2| $1$2|a$1$2|😀$1$2|b$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "$$"}, "result": "$é$ $a$😀$b$"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "<$1>"}, "result": "<$1>é<$1> <$1>a<$1>😀<$1>b<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "$<n>"}, "result": "$<n>é$<n> $<n>a$<n>😀$<n>b$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "$9"}, "result": "$9é$9 $9a$9😀$9b$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "$01"}, "result": "$01é$01 $01a$01😀$01b$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "a$"}, "result": "a$éa$ a$aa$😀a$ba$"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/x*/g", "r": "$`$'"}, "result": "é a😀béé a😀b é a😀baé a😀b😀é a😀bbé a😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/x*/g"}, "result": ["", "", "", "", "", ""]}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "-"}, "result": "-"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "[$&]"}, "result": "[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "$1$2|"}, "result": "$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "$$"}, "result": "$"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "<$1>"}, "result": "<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "$<n>"}, "result": "$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "$9"}, "result": "$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "$01"}, "result": "$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "a$"}, "result": "a$"}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/$/", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/$/"}, "result": [""]}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "-"}, "result": "abcabc-"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "[$&]"}, "result": "abcabc[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "$1$2|"}, "result": "abcabc$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "$$"}, "result": "abcabc$"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "<$1>"}, "result": "abcabc<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "$<n>"}, "result": "abcabc$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "$9"}, "result": "abcabc$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "$01"}, "result": "abcabc$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "a$"}, "result": "abcabca$"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/$/", "r": "$`$'"}, "result": "abcabcabcabc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/$/"}, "result": [""]}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "-"}, "result": "aab12-"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "[$&]"}, "result": "aab12[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "$1$2|"}, "result": "aab12$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "$$"}, "result": "aab12$"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "<$1>"}, "result": "aab12<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "$<n>"}, "result": "aab12$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "$9"}, "result": "aab12$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "$01"}, "result": "aab12$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "a$"}, "result": "aab12a$"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/$/", "r": "$`$'"}, "result": "aab12aab12"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/$/"}, "result": [""]}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "-"}, "result": "xaxb-"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "[$&]"}, "result": "xaxb[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "$1$2|"}, "result": "xaxb$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "$$"}, "result": "xaxb$"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "<$1>"}, "result": "xaxb<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "$<n>"}, "result": "xaxb$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "$9"}, "result": "xaxb$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "$01"}, "result": "xaxb$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "a$"}, "result": "xaxba$"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/$/", "r": "$`$'"}, "result": "xaxbxaxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/$/"}, "result": [""]}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "-"}, "result": "é a😀b-"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "[$&]"}, "result": "é a😀b[]"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "$1$2|"}, "result": "é a😀b$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "$$"}, "result": "é a😀b$"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "<$1>"}, "result": "é a😀b<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "$<n>"}, "result": "é a😀b$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "$9"}, "result": "é a😀b$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "$01"}, "result": "é a😀b$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "a$"}, "result": "é a😀ba$"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/$/", "r": "$`$'"}, "result": "é a😀bé a😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/$/"}, "result": [""]}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "-"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "[$&]"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "$1$2|"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "$$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "<$1>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "$<n>"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "$9"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "$01"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "a$"}, "result": ""}
+{"expression": "replace($t $p $r)", "input": {"t": "", "p": "/\\d+/g", "r": "$`$'"}, "result": ""}
+{"expression": "match($t $p)", "input": {"t": "", "p": "/\\d+/g"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "-"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "[$&]"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "$1$2|"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "$$"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "<$1>"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "$<n>"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "$9"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "$01"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "a$"}, "result": "abcabc"}
+{"expression": "replace($t $p $r)", "input": {"t": "abcabc", "p": "/\\d+/g", "r": "$`$'"}, "result": "abcabc"}
+{"expression": "match($t $p)", "input": {"t": "abcabc", "p": "/\\d+/g"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "-"}, "result": "aab-"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "[$&]"}, "result": "aab[12]"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "$1$2|"}, "result": "aab$1$2|"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "$$"}, "result": "aab$"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "<$1>"}, "result": "aab<$1>"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "$<n>"}, "result": "aab$<n>"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "$9"}, "result": "aab$9"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "$01"}, "result": "aab$01"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "a$"}, "result": "aaba$"}
+{"expression": "replace($t $p $r)", "input": {"t": "aab12", "p": "/\\d+/g", "r": "$`$'"}, "result": "aabaab"}
+{"expression": "match($t $p)", "input": {"t": "aab12", "p": "/\\d+/g"}, "result": ["12"]}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "-"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "[$&]"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "$1$2|"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "$$"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "<$1>"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "$<n>"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "$9"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "$01"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "a$"}, "result": "xaxb"}
+{"expression": "replace($t $p $r)", "input": {"t": "xaxb", "p": "/\\d+/g", "r": "$`$'"}, "result": "xaxb"}
+{"expression": "match($t $p)", "input": {"t": "xaxb", "p": "/\\d+/g"}, "result": []}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "-"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "[$&]"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "$1$2|"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "$$"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "<$1>"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "$<n>"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "$9"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "$01"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "a$"}, "result": "é a😀b"}
+{"expression": "replace($t $p $r)", "input": {"t": "é a😀b", "p": "/\\d+/g", "r": "$`$'"}, "result": "é a😀b"}
+{"expression": "match($t $p)", "input": {"t": "é a😀b", "p": "/\\d+/g"}, "result": []}
+{"expression": "split($t $p)", "input": {"t": "", "p": ","}, "result": [""]}
+{"expression": "split($t $p)", "input": {"t": "", "p": ""}, "result": []}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/\\d+/"}, "result": [""]}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/,/"}, "result": [""]}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/(\\d)/"}, "result": [""]}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/(\\d)|(b)/"}, "result": [""]}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/\\d*/"}, "result": []}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/$/"}, "result": []}
+{"expression": "split($t $p)", "input": {"t": "", "p": "/(?:)/"}, "result": []}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": ","}, "result": ["a", "b", "", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": ""}, "result": ["a", ",", "b", ",", ",", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/\\d+/"}, "result": ["a,b,,c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/,/"}, "result": ["a", "b", "", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/(\\d)/"}, "result": ["a,b,,c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/(\\d)|(b)/"}, "result": ["a,", null, "b", ",,c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/\\d*/"}, "result": ["a", ",", "b", ",", ",", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/$/"}, "result": ["a,b,,c"]}
+{"expression": "split($t $p)", "input": {"t": "a,b,,c", "p": "/(?:)/"}, "result": ["a", ",", "b", ",", ",", "c"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": ","}, "result": ["abc"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": ""}, "result": ["a", "b", "c"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/\\d+/"}, "result": ["abc"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/,/"}, "result": ["abc"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/(\\d)/"}, "result": ["abc"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/(\\d)|(b)/"}, "result": ["a", null, "b", "c"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/\\d*/"}, "result": ["a", "b", "c"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/$/"}, "result": ["abc"]}
+{"expression": "split($t $p)", "input": {"t": "abc", "p": "/(?:)/"}, "result": ["a", "b", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": ","}, "result": ["a1b22c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": ""}, "result": ["a", "1", "b", "2", "2", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/\\d+/"}, "result": ["a", "b", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/,/"}, "result": ["a1b22c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/(\\d)/"}, "result": ["a", "1", "b", "2", "", "2", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/(\\d)|(b)/"}, "result": ["a", "1", null, "", null, "b", "", "2", null, "", "2", null, "c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/\\d*/"}, "result": ["a", "b", "c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/$/"}, "result": ["a1b22c"]}
+{"expression": "split($t $p)", "input": {"t": "a1b22c", "p": "/(?:)/"}, "result": ["a", "1", "b", "2", "2", "c"]}

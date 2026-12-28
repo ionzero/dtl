@@ -1,0 +1,23 @@
+Missing data is undefined. It is normal, and does not stop anything.
+
+> $nothing
+> 5 + $nothing
+> 'a' & $nothing & 'b'
+> 5 * $nothing
+
+These count as false: false, 0, empty text, and anything missing. Everything
+else is true, also '0' and an empty list.
+
+> ?(0 'yes' 'no')
+> ?('0' 'yes' 'no')
+> ?([] 'yes' 'no')
+
+To test, or to have something to fall back on:
+
+> exists($nothing)
+> empty([])
+> $nothing || 'fallback'
+> 0 || 'fallback'
+> fne(0 'fallback')
+
+fne() gives the first thing that is not empty. Unlike ||, it keeps a 0.

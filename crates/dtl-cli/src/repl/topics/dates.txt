@@ -1,0 +1,23 @@
+A time is a number of milliseconds since 1970. strftime() writes one, and
+can also read ISO dates, lists and objects.
+
+> strftime('%F %T' 0 '+0000')
+> strftime('%A, %e %B %Y' [2026 7 4])
+> now()
+
+%F is the date, %T the time, %H:%M hours and minutes, %A the weekday, %B the
+month, %s seconds since 1970 and %z the zone.
+
+Without a zone, times are shown in the default one:
+
+> @timezone
+
+For another, give an offset. tz_offset() knows the zones, and needs the same
+time, because the offset changes during the year:
+
+> tz_offset('America/Denver' '2026-01-01T12:00:00Z')
+> tz_offset('America/Denver' '2026-07-01T12:00:00Z')
+
+An unknown zone gives undefined. fne() chooses what to use then:
+
+> fne(tz_offset('No/Such/Place') 0)

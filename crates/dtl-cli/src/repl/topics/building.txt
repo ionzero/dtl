@@ -1,0 +1,17 @@
+data: {"name": "Ada", "year": 1815, "tags": ["math", "poetry"]}
+> [$name $year]
+> [1, 2, 3]
+> 1..4
+> {('who' $name) ('age' (2026 - $year))}
+
+An object is made from (key value) pairs. A list of pairs works too, so
+this makes an object from a list:
+
+> { map($tags '(: [$item, length($item)] :)') }
+
+A transform can also be written as JSON, with expressions inside it. Each
+field is filled in. Everything else stays as it is:
+
+  { "who": "(: $name :)", "kind": "person", "tags": ["(: $tags.0 :)"] }
+
+Type or paste one here, or use .edit to write it in your editor.

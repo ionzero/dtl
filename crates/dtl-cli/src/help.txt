@@ -1,0 +1,64 @@
+Usage: dtl [options] inputfile
+
+  -e --execute '$.'     - provide transform on command line
+  -f --transform-file   - Load transform from file
+  -n --transform        - name of transform to use (default to "out")
+  -a --apply_to_array   - Apply transform directly to each item in input
+                           (rather than input as a whole)
+
+  -p --pretty [n]       - Produce pretty json output (indented by n spaces)
+  -c --condensed        - Produce condensed json output
+  -N --preserve-undefined - Preserve undefined as null in json output
+
+  -m --read-mode <mode> - read mode
+     - line             - process line-by-line (default for csv)
+     - all              - process data as one large data struct
+
+  -d --delim <char>     - Output delimiter character (for csv and unix)
+  -id --idelim <char>   - Input delimiter character (for csv and unix)
+
+  -o --output-file <file> - place output into file instead of stdout
+  -I --input-type       - input file type
+     - auto             - try to auto-determine file type (default)
+     - csv              - input file is csv
+     - csv-objects      - input is csv with column headers, turn each row
+                          into an object
+     - json             - input file is json
+     - json-lines       - input file is multiple json records, one to a line.
+     - yaml             - input file is yaml
+     - unix             - input data is whitespace separated plaintext
+                          like standard unix cli tools
+
+  -O --output-type     - type of output to produce
+     - auto            - default - decide by the name of the output file, and
+                         otherwise produce json (unix if the input is unix
+                         text on stdin)
+     - csv             - produce csv data - expects result of transform to be
+                         an array of objects or an array of arrays
+     - csv-objects     - the same as csv
+     - json            - produce json
+     - json-lines      - produce multiple json, one to a line
+     - yaml            - produce yaml
+     - unix            - produce space separated values
+
+  -u --unix            - take unix-style plaintext as input, produce plaintext
+                         unix mode is the default if taking input on stdin
+
+  -C --csv-columns     - When producing CSV data, use the provided columns and
+                         order to produce the CSV. Will output a header with
+                         comma-separated columns provided. If the results are
+                         objects, the columns will be filled with data from the
+                         matching keys in the output objects. If the results
+                         are arrays, the columns are assumed to be correct and
+                         this serves only to create the header line.
+
+  -S --skipheader      - When outputting CSV, do not output a header line
+
+  -s --strict-json     - When reading JSON files, be strict. By default dtl
+                         parses JSON files with JSON5. This flag forces parsing
+                         with vanilla JSON.
+
+     --validate <file> - Check a transform file without running it
+
+  -V --version         - Show DTL version and exit
+  -h --help            - Show this help and exit

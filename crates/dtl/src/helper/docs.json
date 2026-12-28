@@ -1,0 +1,850 @@
+{
+  "&": {
+    "syntax": "&( $item1 $item2 [ ... ] )",
+    "returns": "The items appended together",
+    "description": "Does the same as the & operator. The first item decides the type of the result.",
+    "examples": [
+      "&('a' 1 'b')",
+      "&([1 2] 3 [4 5])"
+    ]
+  },
+  "?": {
+    "syntax": "?( condition trueexpression falseexpression )",
+    "returns": "One of the two expressions",
+    "description": "Evaluates only the expression that the condition selects.",
+    "examples": [
+      "?(2 > 1 'yes' 'no')",
+      "?($missing 'yes' 'no')"
+    ]
+  },
+  "bignumber_clean": {
+    "syntax": "bignumber_clean( $data [ $as_text ] )",
+    "returns": "The data",
+    "description": "Kept for transforms written for DTL 6.0, where it removed arbitrary-precision numbers. Returns the data unchanged, or with every number as text if $as_text is true.",
+    "examples": [
+      "bignumber_clean([1 2.5] true)"
+    ]
+  },
+  "bit_group": {
+    "syntax": "bit_group( $input, $group_length )",
+    "returns": "An array of numbers where each item represents the bits in order from the input grouped by the specified length.",
+    "description": "Reads the bytes of $input as one run of bits, and divides it into numbers of $group_length bits, from 1 to 32. The last is filled up with zeros.",
+    "examples": [
+      "bit_group('A' 4)"
+    ]
+  },
+  "capitalize": {
+    "syntax": "capitalize( $string )",
+    "returns": "A new string consisting of the characters in the passed string, with the first character converted to uppercase.",
+    "description": "The `capitalize()` helper returns a new string containing the characters from the provided `$string` with the first character converted to it's uppercase equivalent.",
+    "examples": [
+      "capitalize('hello world')"
+    ]
+  },
+  "chain": {
+    "syntax": "chain( $data $transform_chain)",
+    "returns": "An array of items transformed using the transform chain",
+    "description": "Chain processes the provided data through the transform_chain provided. A transform chain is simply an array of transforms. The data is provided to the first transform, and the output of that transform becomes the input to the next, and so on. This allows you to describe complex data transformations in a concise way. Even when the transformation requires multiple steps to complete.",
+    "examples": [
+      "chain(5 ['(: $. + 1 :)' '(: $. * 10 :)'])"
+    ]
+  },
+  "debug": {
+    "syntax": "debug( [$label] $data_item )",
+    "returns": "Passed value",
+    "description": "Debug, causes the value of the item to be output to the debug console. If `$label` is provided the value will be prefixed by label in the output. Has no effect on the value and simply returns what is passed unchanged. This is useful to see the values of something while it is being processed.",
+    "examples": [
+      "debug('here' 42)"
+    ]
+  },
+  "derive": {
+    "syntax": "derive( $data $action_map )",
+    "returns": "Resulting data from the $action_map provided, or undefined if no matching rule was found.",
+    "description": "Derive processes the provided data through the action_map given. An action map is an array of transformation pairs, where the first item in the pair is the test to perform on the data, and the second item is a transform which returns the data if the test is successful. During processing of the data, the first test which produces a true result will be used, and no further checks will be done. See the wiki (or the unit tests) for more details and examples.",
+    "examples": [
+      "derive(15 [['(: $. < 13 :)' '(: `child` :)'] ['(: $. < 20 :)' '(: `teen` :)']])"
+    ]
+  },
+  "difference": {
+    "syntax": "difference( $list_a $list_b)",
+    "returns": "A new list containing the items in $list_b that are not on $list_a",
+    "description": "The `difference()` helper examines $list_a and $list_b and returns the set difference, or a new list containing all the items in $list_b that are not in $list_a. Currently only works on simple data types such as strings or numbers.",
+    "examples": [
+      "difference([1 2 3] [2])"
+    ]
+  },
+  "empty": {
+    "syntax": "empty( $value )",
+    "returns": "A boolean",
+    "description": "True for a missing value, and for text, lists and objects with nothing in them.",
+    "examples": [
+      "empty('')",
+      "empty([])",
+      "empty(0)"
+    ]
+  },
+  "escape": {
+    "syntax": "escape( $string [ $characters ] )",
+    "returns": "The $string provided, with any occurances of special characters prefixed with a \\",
+    "description": "Puts a backslash before special characters, so that a key containing them can be used in a path. The special character is '.' unless $characters lists others, as text or as a regex.",
+    "examples": [
+      "escape('a.b')"
+    ]
+  },
+  "exists": {
+    "syntax": "exists( $value )",
+    "returns": "A boolean",
+    "description": "Whether there is a value at all.",
+    "examples": [
+      "exists($missing)",
+      "exists(0)"
+    ]
+  },
+  "explode": {
+    "syntax": "explode( $string )",
+    "returns": "An array of single characters representing the contents of the string provided",
+    "description": "Returns the string as an array of single characters .",
+    "examples": [
+      "explode('abc')"
+    ]
+  },
+  "extract": {
+    "syntax": "extract( $input_data [ keys to extract ] )",
+    "returns": "An array or object containing only the indexes / keys given in the extract list",
+    "description": "The `extract()` helper retrieves the values in the $input_data that correspond to the keys provided. If $input_data is an object, returns a new object containing only the elements indicated. If $input_data is an array, returns a new array containing only the items corresponding to the indexes provided in the order provided.",
+    "examples": [
+      "extract(['a' 'b' 'c'] 0 -1)",
+      "extract({('a' 1) ('b' 2)} 'b')"
+    ]
+  },
+  "first": {
+    "syntax": "first( $array [ $transform ] )",
+    "returns": "The first item in the array that matches the condition",
+    "description": "Returns the first item in the provided array that $transform returns true for. The default for $transform is \"(: !empty($item) :)\" - so by default first() returns the first non-empty item in the provided array.",
+    "examples": [
+      "first([1 5 9] '(: $item > 3 :)')"
+    ]
+  },
+  "flatten": {
+    "syntax": "flatten( $array [ $depth ] ) or flatten( $object [ $separator ] [ $prefix ] )",
+    "returns": "A structure representing the given nested structure flattened into a single-level structure",
+    "description": "The `flatten()` helper takes either an array or an object. If given an array, the `flatten()` helper will descend into any nested arrays and return a single array composed of all of the values found. This array is constructed in depth-first order. When given an object, the `flatten()` helper creates a new object created by descending into all sub-objects and arrays in the provided object. Each value found in a sub-object is added to the new object using the full key path encoded using dot-notation (by default, if `$separator` is provided, the given separator is used in place of `.` ) This creates a single layer object while still encapsulating the original structure within the key. If provided, $prefix is added to the beginning of each top-level key. This process can be reversed for objects using the `unflatten()` helper.",
+    "examples": [
+      "flatten([1 [2 [3]]])",
+      "flatten({('a' {('b' 1) ('c' 2)})})"
+    ]
+  },
+  "fne": {
+    "syntax": "fne( $item1 $item2 $item3 ...)",
+    "returns": "The first non-empty item in the provided arguments",
+    "description": "The fne (First Non Empty) helper returns the first non-empty item in the provided arguments. This is a useful way to obtain a piece of data from one of several places. It is especially useful when you would like to use a piece of provided input data, or use an item can be defined, but still be empty, this is much safer to use than a standard \"if exists\" type construct. The method for determining empty is exactly the same as the empty() helper. In the case where all arguments are empty, fne returns `undefined`",
+    "examples": [
+      "fne('' $missing 'found')"
+    ]
+  },
+  "from_base64": {
+    "syntax": "from_base64( $base64string )",
+    "returns": "A bytes value, or undefined if the string is not valid base64",
+    "description": "The `from_base64()` helper decodes the given `$base64string` and returns the bytes value.",
+    "examples": [
+      "from_bytes(from_base64('aGVsbG8='))"
+    ]
+  },
+  "from_bytes": {
+    "syntax": "from_bytes( $bytes [ $encoding ] )",
+    "returns": "Text, or undefined",
+    "description": "Converts bytes to text. Encodings: utf8, hex, base64, base64url, latin1.",
+    "examples": [
+      "from_bytes(to_bytes('hi'))",
+      "from_bytes(to_bytes('hi') 'hex')"
+    ]
+  },
+  "from_json": {
+    "syntax": "from_json( $json_string )",
+    "returns": "The data, or undefined if the text is not valid JSON",
+    "description": "The `from_json()` helper parses the string provided as JSON and returns the value or object described by the JSON string",
+    "examples": [
+      "from_json('[1, 2]')"
+    ]
+  },
+  "grep": {
+    "syntax": "grep( $array_or_object $search_transform [ $value_transform ] [ $extra ] )",
+    "returns": "An array containing all the items that match $search_transform",
+    "description": "Returns an array or object containing all the items in $array_or_object that match the $search_transform. The $search_transform receives each $item in turn and should return true or false on whether the item should be included in the result. If true, by default the item is placed into the resulting array. If, however, a $value_transform is provided, the $item is provided to the $value_transform and the value returned from $value_transform is placed into the results instead. The $extra data, if provided, is also available in the transform as $extra.",
+    "examples": [
+      "grep([1 5 9] '(: $item > 3 :)')",
+      "grep([1 5 9] '(: $item > 3 :)' '(: $item * 2 :)')"
+    ]
+  },
+  "group": {
+    "syntax": "group( $items $bucket_name_transform [ $value_transform ] )",
+    "returns": "An object containing groups of values, grouped by the results of $bucket_name_transform",
+    "description": "Returns an object containing the values provided grouped into named buckets. The bucket an item goes into is based on the $bucket_name_transform provided. The $bucket_name_transform receives each item in turn and should return the name of the bucket that item belongs to. The $value_transform argument is optional and when provided will allow you to put a calculated value into the resulting group, rather than the input value. The $value_transform receives the item and should return the value to be stored.",
+    "examples": [
+      "group([1 2 3 4] '(: ?($item % 2 `odd` `even`) :)')"
+    ]
+  },
+  "hash": {
+    "syntax": "hash( $method $data )",
+    "returns": "Text, or undefined",
+    "description": "Returns a hash of the data as hexadecimal text. The methods are md5, sha1, sha256 and sha512. An unknown method gives undefined.",
+    "examples": [
+      "hash('sha256' 'hello')"
+    ]
+  },
+  "head": {
+    "syntax": "head( $array $n )",
+    "returns": "An array containing the first $n items in the given array.",
+    "description": "The `head()` helper returns the first $n items in the given array",
+    "examples": [
+      "head([1 2 3 4] 2)"
+    ]
+  },
+  "inject": {
+    "syntax": "inject( $object $flattened_object)",
+    "returns": "A new object with $flattened_object merged into $object",
+    "description": "Merges $flattened_object into $object, returning a new object. `inject()` is designed to merge data into a deeply nested object. flattened object can be the result of calling `flatten()` on an existing object, or it can be created on the spot. The keys in the object are expected to key-paths indicating where the data is to be placed in the new object. If the provided object does not already contain the nested structure required, it will be created, replacing existing attributes if there is conflict. Handling Arrays: when a numeric key is specified in the keypath for a value and the corresponding object does not exist, an array will be created in that position. Additionally, using a `+` in a keypath where an array exists signals that the item should be appended to the existing array.",
+    "examples": [
+      "inject({('a' 1)} {('b.c' 2)})"
+    ]
+  },
+  "intersection": {
+    "syntax": "intersection( $list_a $list_b)",
+    "returns": "The items that are on both $list_a and $list_b",
+    "description": "The `intersection()` helper examines $list_a and $list_b and returns the set intersection, or the items that appear on both lists. Currently only works on simple data types such as strings or numbers.",
+    "examples": [
+      "intersection([1 2 3] [2 3 4])"
+    ]
+  },
+  "join": {
+    "syntax": "join( $array $separator )",
+    "returns": "A string containing the elements of the array joined with `$separator`.",
+    "description": "Joins the items into one text, with the separator between them. The separator is a comma if none is given. Missing items are empty, and an item that cannot be text makes the result undefined.",
+    "examples": [
+      "join(['a' 'b' 'c'] '-')"
+    ]
+  },
+  "keys": {
+    "syntax": "keys( $object )",
+    "returns": "The keys in the $object provided",
+    "description": "The keys() helper retrieves the keys present in the given object. If given an array, the indexes present will be returned.",
+    "examples": [
+      "keys({('a' 1) ('b' 2)})",
+      "keys(['x' 'y'])"
+    ]
+  },
+  "lc": {
+    "syntax": "lc( $string )",
+    "returns": "A new string consisting of the characters in the passed string converted to lowercase.",
+    "description": "The `lc()` helper returns a new string containing the characters from the provided `$string` converted to their lowercase equivalents.",
+    "examples": [
+      "lc('HeLLo')"
+    ]
+  },
+  "length": {
+    "syntax": "length( $value )",
+    "returns": "A number",
+    "description": "Counts characters, bytes, items or keys. A missing value counts 0, and others 1.",
+    "examples": [
+      "length('hello')",
+      "length([1 2 3])"
+    ]
+  },
+  "map": {
+    "syntax": "map( $input_data $transform [ $extra ])",
+    "returns": "An array containing the results of applying $transform to each $item in $input_data.",
+    "description": "The `map()` helper applies the given $transform to each item in $input_data and returns the result. The $transform argument may be an inline transform in DTL tags, such as `(: $item :)` or may be the quoted name of another transform in the transform object currently being processed. The transform is provided the current item, the current index from the input data, and the complete input_data as $item, @index and @all respectively. The $extra data, if provided, is also available in the transform as $extra. The result of map is an array containing the result of applying the transform to each item in the input.",
+    "examples": [
+      "map([1 2 3] '(: $item * 10 :)')",
+      "map({('a' 1) ('b' 2)} '(: $index & `=` & $item :)')"
+    ]
+  },
+  "match": {
+    "syntax": "match( $string $search )",
+    "returns": "An array of the matches within the string",
+    "description": "The match() helper tests the provided `$string` against the provided `$search` regular expression. It then returns an array containing the matched portions of the string. The first item in the array is the matching string, and the remaining elements contain the results of any captures in the regex. Returns an empty array if the string did not match.",
+    "examples": [
+      "match('order 42' /(\\w+)\\s(\\d+)/)"
+    ]
+  },
+  "math.E": {
+    "syntax": "math.E()",
+    "returns": "Eulers number, e, the base of natural logarithms",
+    "description": "Returns Eulers number, e, the base of natural logarithms"
+  },
+  "math.LN10": {
+    "syntax": "math.LN10()",
+    "returns": "The natural logarithm of 10",
+    "description": "Returns the natural logarithm of 10."
+  },
+  "math.LN2": {
+    "syntax": "math.LN2()",
+    "returns": "The natural logarithm of 2",
+    "description": "Returns the natural logarithm of 2."
+  },
+  "math.LOG10E": {
+    "syntax": "math.LOG10E()",
+    "returns": "The base 10 logarithm of e",
+    "description": "Returns the base 10 logarithm of e"
+  },
+  "math.LOG2E": {
+    "syntax": "math.LOG2E()",
+    "returns": "The base 2 logarithm of e",
+    "description": "Returns the base 2 logarithm of e."
+  },
+  "math.PI": {
+    "syntax": "math.PI()",
+    "returns": "PI, the ratio of the circumference of a circle to its diameter",
+    "description": "Returns PI, the ratio of the circumference of a circle to its diameter",
+    "examples": [
+      "math.PI()"
+    ]
+  },
+  "math.SQRT1_2": {
+    "syntax": "math.SQRT1_2()",
+    "returns": "The square root of 1/2",
+    "description": "Returns the square root of 1/2"
+  },
+  "math.SQRT2": {
+    "syntax": "math.SQRT2()",
+    "returns": "The square root of 2",
+    "description": "Returns the square root of 2"
+  },
+  "math.abs": {
+    "syntax": "math.abs($number)",
+    "returns": "The absolute value of the number provided.",
+    "description": "Returns the the absolute value of the number provided.",
+    "examples": [
+      "math.abs(-4)"
+    ]
+  },
+  "math.acos": {
+    "syntax": "math.acos($number)",
+    "returns": "The inverse cosine (in radians) of the provided number",
+    "description": "Returns The inverse cosine (in radians) of the provided number."
+  },
+  "math.acosh": {
+    "syntax": "math.acosh($number)",
+    "returns": "The inverse hyperbolic cosine of the provided number",
+    "description": "Returns the inverse hyperbolic cosine of the provided number."
+  },
+  "math.asin": {
+    "syntax": "math.asin($number)",
+    "returns": "The inverse sine (in radians) of the provided number.",
+    "description": "Returns the inverse sine (in radians) of the provided number."
+  },
+  "math.asinh": {
+    "syntax": "math.asinh($number)",
+    "returns": "The inverse hyperbolic sine of the provided number.",
+    "description": "Returns the inverse hyperbolic sine of the provided number."
+  },
+  "math.atan": {
+    "syntax": "math.atan($number)",
+    "returns": "The inverse tangent (in radians) of the provided number.",
+    "description": "Returns the inverse tangent (in radians) of the provided number."
+  },
+  "math.atan2": {
+    "syntax": "math.atan2( $x $y )",
+    "returns": "The angle in the plane (in radians) between the positive x-axis and the ray from (0, 0) to the point (x, y)",
+    "description": "Returns the angle in the plane (in radians) between the positive x-axis and the ray from (0, 0) to the point (x, y)"
+  },
+  "math.atanh": {
+    "syntax": "math.atanh($number)",
+    "returns": "The inverse hyberbolic tangent (in radians) of the provided number.",
+    "description": "Returns the inverse hyberbolic tangent (in radians) of the provided number."
+  },
+  "math.cbrt": {
+    "syntax": "math.cbrt($number)",
+    "returns": "The cube root of the provided number.",
+    "description": "Returns the cube root of the provided number."
+  },
+  "math.ceil": {
+    "syntax": "math.ceil($number)",
+    "returns": "The ceiling, the smallest integer value not less than argument.",
+    "description": "Returns the ceiling, the smallest integer value not less than argument."
+  },
+  "math.clz32": {
+    "syntax": "math.clz32($number)",
+    "returns": "The number of leading zero bits in the 32-bit binary representation of the provided number",
+    "description": "Returns the number of leading zero bits in the 32-bit binary representation of the provided number."
+  },
+  "math.cos": {
+    "syntax": "math.cos($number)",
+    "returns": "The cosine of the provided number in radians",
+    "description": "Returns the cosine of the provided number in radians."
+  },
+  "math.cosh": {
+    "syntax": "math.cosh($number)",
+    "returns": "The hyperbolic cosine of the provided number in radians",
+    "description": "Returns the hyperbolic cosine of the provided number in radians."
+  },
+  "math.exp": {
+    "syntax": "math.exp($number)",
+    "returns": "The value of e raised to the power of the provided number",
+    "description": "Returns the value of e raised to the power of the provided number"
+  },
+  "math.expm1": {
+    "syntax": "math.expm1($number)",
+    "returns": "The value of e raised to the power of the provided number, subtracted by 1",
+    "description": "Returns the value of e raised to the power of the provided number, subtracted by 1."
+  },
+  "math.floor": {
+    "syntax": "math.floor($number)",
+    "returns": "The largest integer value not greater than provided number",
+    "description": "Returns the largest integer value not greater than provided number.",
+    "examples": [
+      "math.floor(2.7)"
+    ]
+  },
+  "math.fround": {
+    "syntax": "math.fround($number)",
+    "returns": "The nearest 32-bit single precision float representation of the provided number",
+    "description": "Returns the nearest 32-bit single precision float representation of the provided number."
+  },
+  "math.hypot": {
+    "syntax": "math.hypot( $number [$number...] )",
+    "returns": "The square root of the sum of the squares of the provided numbers",
+    "description": "Returns the square root of the sum of the squares of the provided numbers."
+  },
+  "math.imul": {
+    "syntax": "math.imul( $a $b )",
+    "returns": "The result of multiplying the provided numbers as 32 bit signed integers",
+    "description": "Returns the result of multiplying the provided numbers as 32 bit signed integers."
+  },
+  "math.log": {
+    "syntax": "math.log($number)",
+    "returns": "The natural logarithm (base e) of the number provided",
+    "description": "Returns the natural logarithm (base e) of the number provided."
+  },
+  "math.log10": {
+    "syntax": "math.log10($number)",
+    "returns": "The base-10 logarithm of the number provided",
+    "description": "Returns the base-10 logarithm of the number provided."
+  },
+  "math.log1p": {
+    "syntax": "math.log1p($number)",
+    "returns": "The natural logarithm (base e) of 1 plus the number provided",
+    "description": "Returns the natural logarithm (base e) of 1 plus the number provided."
+  },
+  "math.log2": {
+    "syntax": "math.log2($number)",
+    "returns": "The base-2 logarithm of the number provided",
+    "description": "Returns the base-2 logarithm of the number provided."
+  },
+  "math.max": {
+    "syntax": "math.max($array_of_numbers)",
+    "returns": "The largest of the numbers provided",
+    "description": "Returns the largest of the numbers, given as arguments or as a list. Missing values are skipped.",
+    "examples": [
+      "math.max(3 9 4)"
+    ]
+  },
+  "math.min": {
+    "syntax": "math.min($array_of_numbers)",
+    "returns": "The smallest of the numbers provided",
+    "description": "Returns the smallest of the numbers, given as arguments or as a list. Missing values are skipped.",
+    "examples": [
+      "math.min([3 9 4])"
+    ]
+  },
+  "math.pow": {
+    "syntax": "math.pow( $x $y )",
+    "returns": "The result of raising x to the power of y",
+    "description": "Returns the result of raising x to the power of y.",
+    "examples": [
+      "math.pow(2 10)"
+    ]
+  },
+  "math.round": {
+    "syntax": "math.round($number)",
+    "returns": "The value of the number provided rounded to the nearest integer",
+    "description": "Returns the nearest whole number. A half rounds away from zero.",
+    "examples": [
+      "math.round(2.5)"
+    ]
+  },
+  "math.sign": {
+    "syntax": "math.sign($number)",
+    "returns": "The value 1 if the number provided is positive, -1 if it is negative, or 0 if the number is 0",
+    "description": "Returns the value 1 if the number provided is positive, -1 if it is negative, or 0 if the number is 0."
+  },
+  "math.sin": {
+    "syntax": "math.sin($number)",
+    "returns": "The sine of the provided number in radians",
+    "description": "Returns the sine of the provided number in radians."
+  },
+  "math.sinh": {
+    "syntax": "math.sinh($number)",
+    "returns": "The hyperbolic sine of the provided number in radians",
+    "description": "Returns the hyperbolic sine of the provided number in radians."
+  },
+  "math.sqrt": {
+    "syntax": "math.sqrt($number)",
+    "returns": "The square root of the the provided number",
+    "description": "Returns the square root of the the provided number",
+    "examples": [
+      "math.sqrt(2)"
+    ]
+  },
+  "math.tan": {
+    "syntax": "math.tan($number)",
+    "returns": "The tangent of the provided number in radians",
+    "description": "Returns the tangent of the provided number in radians."
+  },
+  "math.tanh": {
+    "syntax": "math.tanh($number)",
+    "returns": "The hyperbolic tangent of the provided number in radians",
+    "description": "Returns the hyperbolic tangent of the provided number in radians."
+  },
+  "math.trunc": {
+    "syntax": "math.trunc($number)",
+    "returns": "The integer portion of the provided number by removing any fractional portion",
+    "description": "Returns the integer portion of the provided number by removing any fractional portion."
+  },
+  "member": {
+    "syntax": "member( $list $item)",
+    "returns": "True if $item is a member of $list",
+    "description": "Returns true if $item equals an item of the list, as the == operator decides.",
+    "examples": [
+      "member([1 2 3] 2)"
+    ]
+  },
+  "now": {
+    "syntax": "now( $seconds_only )",
+    "returns": "The current time in milliseconds since epoch",
+    "description": "now() returns the current time in milliseconds since epoch. If $seconds_only is passed and is true, the return value will be seconds since epoch and any milliseconds will be discarded.",
+    "examples": [
+      "now()",
+      "now(true)"
+    ]
+  },
+  "num": {
+    "syntax": "num( $value )",
+    "returns": "A number, or undefined",
+    "description": "Reads any number written as text. The whole text must be a number.",
+    "examples": [
+      "num('1e3')",
+      "num('0xff')",
+      "num('12abc') || 'not a number'"
+    ]
+  },
+  "pairs": {
+    "syntax": "pairs( $object )",
+    "returns": "An array of arrays containing the key/value pairs for all elements in the object provided.",
+    "description": "The `pairs()` helper extracts the keys and values in the given object and returns an array of key / value pairs. These pairs can be manipulated and an object can be reconstructed using the `{}` object creation operator. See also `flatten()`",
+    "examples": [
+      "pairs({('a' 1) ('b' 2)})"
+    ]
+  },
+  "rand": {
+    "syntax": "rand( $max )",
+    "returns": "A cryptographically strong random integer between 0 and max",
+    "description": "Returns a cryptographically strong random integer between 0 and max, exclusive.",
+    "examples": [
+      "rand(6)"
+    ]
+  },
+  "random": {
+    "syntax": "random()",
+    "returns": "A cryptographically strong floating-point random number between 0 and 1.",
+    "description": "Returns a cryptographically strong floating-point random number between 0 and 1.",
+    "examples": [
+      "random()"
+    ]
+  },
+  "random_bytes": {
+    "syntax": "random_bytes( $length )",
+    "returns": "An array of bytes randomly generated using cryptographically strong random number generator.",
+    "description": "Returns an array of length $length containing bytes randomly generated using cryptographically strong random number generator.",
+    "examples": [
+      "random_bytes(4)"
+    ]
+  },
+  "random_string": {
+    "syntax": "random_string( $template [ $charmap ] )",
+    "returns": "random string created using the mask and charmap given",
+    "description": "The random_string() helper produces a random set of characters based on the template provided. The $charmap is an object where each key is a single character, and the associated value is a string containing all the charcters that can be cnosen for that key character. Each character in the $template is looked up in the charmap and a random character from the charmap is chosen. The default charmap (which is used when none is provided provides the following values: \"a\": lowercase alphabetical characters, \"A\": uppercase alphabetical characters, \"b\": lowercase consonants, \"B\": uppercase consonants, \"e\": lowercase vowels, \"E\": uppercase consonants, \"#\": Digits 0-9, \"F\": hexadecimal digit (0-f), \"!\": punctuation mark or \".\": any printable character (ASCII set). Other languages / methods are supported by providing your own character map.",
+    "examples": [
+      "random_string('aaa-###')"
+    ]
+  },
+  "reduce": {
+    "syntax": "reduce( $input_data $transform [$memo])",
+    "returns": "The result of applying $transform to each item in $input_data.",
+    "description": "The `reduce()` helper applies the given $transform to each item in $input_data and returns the result. The $transform argument may be an inline transform in DTL tags, such as `(: $item :)` or may be the name of another transform in the transform object currently being processed. The transform is provided the current item, the current index from the input data, and the complete input_data as $item, @index and @all respectively. It is also provided $memo, which is the result of the previous transform application. The first time through, $memo will contain the value provided to the helper as $memo (or undefined if none is provided). The result of reduce is the value returned by the final application of the transform.",
+    "examples": [
+      "reduce([1 2 3] '(: $memo + $item :)' 0)"
+    ]
+  },
+  "regex": {
+    "syntax": "regex( $pattern [ $flags ] )",
+    "returns": "A regex, or undefined",
+    "description": "Makes a regex from text. The syntax is that of PCRE2. The flags are g, i, m, s, u and y. An invalid pattern gives undefined.",
+    "examples": [
+      "'Hello' =~ regex('h' 'i')"
+    ]
+  },
+  "remap": {
+    "syntax": "remap( $string_or_array $alphabet_or_transform ] )",
+    "returns": "A list, or text if $input is text",
+    "description": "Replaces each item by looking it up in $alphabet, which can be a list, an object, text whose characters are the replacements, or a transform. Text and bytes are looked up one byte at a time.",
+    "examples": [
+      "remap([0 2] ['a' 'b' 'c'])"
+    ]
+  },
+  "repeat": {
+    "syntax": "repeat( $count $input $transform [ $break_transform ] )",
+    "returns": "The result of the final iteration through main_transform",
+    "description": "Runs $transform on $input, then on its own result, $count times. @iteration is the number of runs so far. If $break_transform is given, it is run on each result, and a true value stops the repetition.",
+    "examples": [
+      "repeat(3 1 '(: $. * 2 :)')"
+    ]
+  },
+  "replace": {
+    "syntax": "replace( $string $search $replacement )",
+    "returns": "The $string provided, with occurances of $search replaced with $replacement",
+    "description": "The replace() helper searches in $string for any occurrences of $search. The $search can be a string or a regex. To use a regex, use slashes around the search term. If a string is provided, only the first occurrance of the string will be replaced. If you wish to replace all occurrances of a string, use the regex form, providing the `g` flag. For example, to replace all occurrances of `a`, use `/a/g` as the search parameter.",
+    "examples": [
+      "replace('a-b-c' '-' '+')",
+      "replace('a-b-c' /-/g '+')",
+      "replace('Ada Lovelace' /(\\w+)\\s(\\w+)/ '$2, $1')"
+    ]
+  },
+  "reverse": {
+    "syntax": "reverse( $array_or_string )",
+    "returns": "A new array consisting of the elements of the array or string provided in reversed order",
+    "description": "The `reverse()` helper takes an array or string, and reverses it, returning a new array or string with the elements in reversed order from the original.",
+    "examples": [
+      "reverse([1 2 3])",
+      "reverse('abc')"
+    ]
+  },
+  "scrypt": {
+    "syntax": "scrypt( $password $salt [$keylen] [$options] )",
+    "returns": "Text, or undefined",
+    "description": "Derives a key from a password, as hexadecimal text. The key is 64 bytes unless $keylen says otherwise. The options are N, r, p and maxmem; N is 32768 and maxmem is 64 MB by default. Settings that are invalid or need more than 256 MB give undefined.",
+    "examples": [
+      "scrypt('password' 'salt' 16 {('N' 1024)})"
+    ]
+  },
+  "segment": {
+    "syntax": "segment( $array [$group_size $start $end ] )",
+    "returns": "An array of arrays, grouping $array's values into sub-arrays of length $group_size.",
+    "description": "The `segment()` helper breaks the array given into sub-arrays of maximum $group_size length. If $start and $end are provided, only the elements between $start and $end in the original array are part of the resulting segments. Each sub-array will have at most $group_size elements, however, the final sub-array may have less than $group_size elements as it will contain the remainder of the elements if the $array is not evenly divisible by $group_size.",
+    "examples": [
+      "segment([1 2 3 4 5] 2)"
+    ]
+  },
+  "slice": {
+    "syntax": "slice( $array_or_bytes $begin [ $end ] )",
+    "returns": "A new array or bytes value containing the items from $begin to $end.",
+    "description": "The `slice()` helper returns items from `$begin` up to but not including `$end`. Negative indexes count from the end. The result has the same array or bytes type as the input.",
+    "examples": [
+      "slice([1 2 3 4] 1 3)",
+      "slice([1 2 3 4], -2)"
+    ]
+  },
+  "sort": {
+    "syntax": "sort( $array $comparison )",
+    "returns": "A new array containing elements from the input array sorted according to the comparison expression provided.",
+    "description": "The `sort()` helper takes an array and sorts it according to the results of `$comparison` which can be a DTL expression or transform. The comparison is provided an object containing an `$a` item and a `$b` item and should evaluate to a positive value if `$a` should be sorted after `$b`, a negative value if `$a` should be sorted before `$b` or 0 if `$a` and `$b` are equal for the purposes of sorting. Note that the `$comparison` may be arbitrarily complex and may compare multiple elements to arrive at the result.",
+    "examples": [
+      "sort([3 1 'b' 2 'a'])",
+      "sort([3 1 2] '(: $b <=> $a :)')"
+    ]
+  },
+  "sort_by": {
+    "syntax": "sort_by( $array $extractor )",
+    "returns": "A new array containing elements from the input array sorted according to the value returned by $extractor.",
+    "description": "The `sort_by()` helper takes an array and sorts it according to the results of `$extractor` which can be a DTL expression or transform. The `$extractor` transform is given each value from the array in turn, and should result in the value to be used when sorting the array. This is especially useful in sorting arrays of objects by a certain field in the object. The `$extractor` should simply evaluate to the value to sort by.",
+    "examples": [
+      "sort_by([{('n' 2)} {('n' 1)}] '(: $n :)')"
+    ]
+  },
+  "split": {
+    "syntax": "split( $string $separator )",
+    "returns": "An array containing the elements of the string split according to `$regexp`",
+    "description": "Divides text wherever the separator is found. The separator is text or a regex. Empty text as a separator divides the text into characters. Captures in a regex are included between the pieces.",
+    "examples": [
+      "split('a,b,c' ',')",
+      "split('a1b22c' /\\d+/)"
+    ]
+  },
+  "sprintf": {
+    "syntax": "sprintf( $formatstring [$args...] )",
+    "returns": "Returns a string formatted according to the format string provided",
+    "description": "The `sprintf()` helper returns a new string formatted according to the format string provided, using the standard conventions of the `sprintf` function from the standard C library.",
+    "examples": [
+      "sprintf('%05.2f|%-6s|%x' 3.14159 'ab' 255)"
+    ]
+  },
+  "strftime": {
+    "syntax": "strftime( $format $time [ $offset ] )",
+    "returns": "Text, or undefined",
+    "description": "Writes a time using the formats of the C function strftime(). The time can be milliseconds since 1970, 'now', an ISO 8601 date, a list such as [2012 7 1 2 30], or an object with year, month, day, hour, minutes, seconds and milliseconds. The offset is a number of minutes ahead of UTC, or text such as '+0200'. Without it, the default time zone is used, which is @timezone. If the offset is missing or cannot be used, or the time cannot be read, the result is undefined. For another zone, use tz_offset() with the same time, and fne() to choose what happens if the zone is unknown: strftime('%F %T' $time fne(tz_offset('America/Denver' $time) 0)). A list or object is in the default time zone, or in UTC if an offset is given.",
+    "examples": [
+      "strftime('%F %T' now())",
+      "strftime('%A' '2026-07-04T12:00:00Z' tz_offset('America/Denver' '2026-07-04T12:00:00Z'))"
+    ]
+  },
+  "subset": {
+    "syntax": "subset( $list_a $list_b)",
+    "returns": "True if $list_b is a subset of $list_a",
+    "description": "The `subset()` helper examines $list_a $list_b and returns true if $list_b is a subset of $list_a, in other words if every element of $list_b is also on $list_a. Currently only works on simple data types such as strings or numbers.",
+    "examples": [
+      "subset([1 2 3] [1 3])"
+    ]
+  },
+  "substr": {
+    "syntax": "substr( $string $start [ $end ] )",
+    "returns": "A string containing the characters of the original string beginning at `$start` offset and ending at `$end` offset.",
+    "description": "Returns the characters from $start up to but not including $end. Negative positions count from the end, and a missing $end means the end of the text.",
+    "examples": [
+      "substr('hello' 1 3)",
+      "substr('hello', -3)"
+    ]
+  },
+  "tail": {
+    "syntax": "tail( $array $n )",
+    "returns": "An array containing the the last $n items in the given array.",
+    "description": "The `tail()` helper returns the last $n items in the given array",
+    "examples": [
+      "tail([1 2 3 4] 2)"
+    ]
+  },
+  "template": {
+    "syntax": "template( $input_data $template_string [ $braces ] )",
+    "returns": "The filled-in text",
+    "description": "Replaces each {expression} in the template with its result, evaluated on $input_data. $braces is a list of two other characters to use instead of { and }. A backslash before the opening one makes it plain text.",
+    "examples": [
+      "template({('name' 'Ada')} 'Dear {$name},')"
+    ]
+  },
+  "to_base64": {
+    "syntax": "to_base64( $string_or_bytes )",
+    "returns": "The result of base64 encoding the provided string or bytes value",
+    "description": "The `to_base64()` helper encodes a string or bytes value and returns the encoded base64 string.",
+    "examples": [
+      "to_base64('hello')"
+    ]
+  },
+  "to_bytes": {
+    "syntax": "to_bytes( $value [ $encoding ] )",
+    "returns": "A bytes value, or undefined",
+    "description": "Converts text or a list of numbers. Encodings: utf8, hex, base64, base64url, latin1.",
+    "examples": [
+      "length(to_bytes('é'))"
+    ]
+  },
+  "to_hex": {
+    "syntax": "to_hex( $num_or_array )",
+    "returns": "A string containing the number or array represented as a hexadecimal string.",
+    "description": "Returns a string containing the number or array represented as a hexadecimal string. strong random number generator.",
+    "examples": [
+      "to_hex(255)",
+      "to_hex(to_bytes('hi'))"
+    ]
+  },
+  "to_json": {
+    "syntax": "to_json( $data [ $pretty ] [ $keep_undefined ] [ $numbers_as_text ] )",
+    "returns": "Text containing JSON",
+    "description": "Writes data as JSON. $pretty can be true, 'pretty', a number of spaces, or the text to indent with. Fields that are undefined are left out unless $keep_undefined is true, which writes them as null. Bytes are written as base64. $numbers_as_text writes numbers in quotes.",
+    "examples": [
+      "to_json({('a' [1 2])})"
+    ]
+  },
+  "tofixed": {
+    "syntax": "tofixed( $number $places [ $as_text ] )",
+    "returns": "A number, or text if $as_text is true",
+    "description": "Rounds to a number of decimal places. A half rounds away from zero. As text, the result always has that many places.",
+    "examples": [
+      "tofixed(3.14159 2)",
+      "tofixed(2 2 true)"
+    ]
+  },
+  "transform": {
+    "syntax": "transform( $input $transform [ $name ] )",
+    "returns": "The result of the transform",
+    "description": "Runs an expression, a named transform or a transform object on the input.",
+    "examples": [
+      "transform(5 '(: $. * 2 :)')"
+    ]
+  },
+  "typeof": {
+    "syntax": "typeof( $value )",
+    "returns": "The name of a type",
+    "description": "One of undefined, boolean, number, string, bytes, array, object or regex.",
+    "examples": [
+      "typeof([])",
+      "typeof('a')",
+      "typeof($missing)"
+    ]
+  },
+  "tz_offset": {
+    "syntax": "tz_offset( $zone [ $time ] )",
+    "returns": "A number of minutes, or undefined",
+    "description": "Returns how many minutes ahead of UTC a time zone is, such as -420 for America/Denver in winter. The offset can change during the year, so give the $time it is for; without one, it is for now. The $time is anything that strftime() can read. A zone that is not known gives undefined. UTC is always known. To use another value then, use fne() and not ||, because 0 is a valid offset and counts as false. Put a comma before a negative number: fne(tz_offset($zone $time), -420). The names come from the time zone files of the machine. An application whose machine has none can register its own tz_offset().",
+    "examples": [
+      "tz_offset('America/Denver')",
+      "tz_offset('America/Denver' '2026-07-04T12:00:00Z')",
+      "fne(tz_offset('No/Such/Place'), -420)"
+    ]
+  },
+  "uc": {
+    "syntax": "uc( $string )",
+    "returns": "A new string consisting of the characters in the passed string converted to uppercase.",
+    "description": "The `uc()` helper returns a new string containing the characters from the provided `$string` converted to their uppercase equivalents.",
+    "examples": [
+      "uc('hello')"
+    ]
+  },
+  "unflatten": {
+    "syntax": "unflatten( $object [ $separator ])",
+    "returns": "A nested structure created by interpreting the keys of `$object` as dot-notation nested keys.",
+    "description": "The `unflatten()` helper takes an object containing a single layer of key / value pairs and interprets the keys using dot-notation. It creates a new object using the nested structure encoded in the keys. If `$separator` is provided, it is used in place of `.` for the purposes of decoding the keys. This effectively reverses the result of calling `flatten()` on an object.",
+    "examples": [
+      "unflatten({('a.b' 1) ('a.c' 2)})"
+    ]
+  },
+  "union": {
+    "syntax": "union( $list_a $list_b)",
+    "returns": "A new list containing the items from both $list_a and $list_b",
+    "description": "The `union()` helper examines $list_a and $list_b and returns the set union, or a new list containing all the items from both lists. Note that a the resulting list will have had any duplicate values removed. Currently only works on simple data types such as strings or numbers.",
+    "examples": [
+      "union([1 2] [2 3])"
+    ]
+  },
+  "url_decode": {
+    "syntax": "url_decode( $encoded_string )",
+    "returns": "The results of decoding $encoded_string using Percent Encoding.",
+    "description": "The url_decode() helper returns the string decoded using Percent Encoding. Undoes url_encode().",
+    "examples": [
+      "url_decode('a%20b')"
+    ]
+  },
+  "url_encode": {
+    "syntax": "url_encode( $string )",
+    "returns": "The string provided encoded using Percent Encoding.",
+    "description": "The url_encode() helper returns the string represented using Percent Encoding",
+    "examples": [
+      "url_encode('a b&c')"
+    ]
+  },
+  "uuid": {
+    "syntax": "uuid([ $version ] [ $name ] [ $namespace ])",
+    "returns": "A UUID string",
+    "description": "Makes a UUID, of version 4 unless told otherwise. Versions 1 and 4 are new each time. Versions 3 and 5 are made from a $name and a $namespace, which must itself be a UUID; without both, the result is undefined.",
+    "examples": [
+      "uuid()",
+      "uuid(5 'example' '6ba7b810-9dad-11d1-80b4-00c04fd430c8')"
+    ]
+  },
+  "values": {
+    "syntax": "values( $object )",
+    "returns": "An array containing the values extracted from the passed `$object`",
+    "description": "The `values()` helper obtains the values from the given $object and returns them in an array. If an array is provided instead of an object, the array is returned, as it is already a list of values. If you provide a scalar value (something not an array or an object) `values()` will return an array containing the single value passed in. Note that in all cases, there is no guaranteed ordering in the provided results.",
+    "examples": [
+      "values({('a' 1) ('b' 2)})"
+    ]
+  }
+}

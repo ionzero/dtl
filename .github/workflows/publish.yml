@@ -1,0 +1,22 @@
+# Puts the Rust packages on crates.io when a release is published. This cannot be
+# undone: a version on crates.io stays there.
+#
+# It needs a secret called CARGO_REGISTRY_TOKEN, in an environment called crates-io.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  crates-io:
+    runs-on: ubuntu-latest
+    environment: crates-io
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo publish --locked --workspace --exclude dtl-c
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

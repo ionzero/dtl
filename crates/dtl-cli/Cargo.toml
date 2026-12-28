@@ -1,0 +1,19 @@
+[package]
+name = "dtl-cli"
+version = "7.0.0"
+edition = "2021"
+description = "The dtl and dtlr commands: transform and explore data with DTL"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/ionzero/dtl"
+# The tests need files from the repository.
+exclude = ["tests"]
+
+[lib]
+name = "dtl_cli"
+
+[dependencies]
+ctrlc = "3"
+dtl = { package = "dtl-rs", version = "7.0.0", path = "../dtl" }
+rustyline = { version = "19", features = ["derive"] }
+saphyr-parser = "0.4"
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }

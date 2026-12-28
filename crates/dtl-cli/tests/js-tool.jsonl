@@ -1,0 +1,71 @@
+{"args": ["a.json"], "output": "[{\"id\":1,\"name\":\"Ann, \\\"A\\\"\",\"tags\":[\"x\",\"y\"],\"ok\":true,\"n\":null,\"addr\":{\"city\":\"Rome\"}},{\"id\":2.5,\"name\":\" Bob\",\"ok\":false,\"extra\":\"line\\nbreak\"}]\n", "fails": false}
+{"args": ["-p", "2", "a.json"], "output": "[\n  {\n    \"id\": 1,\n    \"name\": \"Ann, \\\"A\\\"\",\n    \"tags\": [\n      \"x\",\n      \"y\"\n    ],\n    \"ok\": true,\n    \"n\": null,\n    \"addr\": {\n      \"city\": \"Rome\"\n    }\n  },\n  {\n    \"id\": 2.5,\n    \"name\": \" Bob\",\n    \"ok\": false,\n    \"extra\": \"line\\nbreak\"\n  }\n]\n", "fails": false}
+{"args": ["-c", "a.json"], "output": "[{\"id\":1,\"name\":\"Ann, \\\"A\\\"\",\"tags\":[\"x\",\"y\"],\"ok\":true,\"n\":null,\"addr\":{\"city\":\"Rome\"}},{\"id\":2.5,\"name\":\" Bob\",\"ok\":false,\"extra\":\"line\\nbreak\"}]\n", "fails": false}
+{"args": ["-s", "o.json"], "output": "", "fails": true}
+{"args": ["-e", "$a", "o.json"], "output": "[1,2,{\"c\":null}]\n", "fails": false}
+{"args": ["-e", "$big*$big*$big", "o.json"], "output": "undefined\n", "fails": false}
+{"args": ["-e", "$zz", "o.json"], "output": "undefined\n", "fails": false}
+{"args": ["-N", "-e", "$zz", "o.json"], "output": "null\n", "fails": false}
+{"args": ["-N", "-e", "[$zz]", "o.json"], "output": "[null]\n", "fails": false}
+{"args": ["-e", "[$zz]", "o.json"], "output": "[null]\n", "fails": false}
+{"args": ["-e", "$n[0]", "o.json"], "output": "undefined\n", "fails": false}
+{"args": ["-e", "(:$b:)", "o.json"], "output": "1\n", "fails": false}
+{"args": ["-e", "{\"out\":\"(:$b:)\",\"z\":1}", "o.json"], "output": "1\n", "fails": false}
+{"args": ["-e", "{\"x\":\"(:$b:)\"}", "-n", "x", "o.json"], "output": "1\n", "fails": false}
+{"args": ["-e", "$b", "-n", "x", "o.json"], "output": "", "fails": true}
+{"args": ["-f", "t.dtl", "a.json"], "output": "[{\"i\":2,\"u\":\"ANN, \\\"A\\\"\"},{\"i\":5,\"u\":\" BOB\"}]\n", "fails": false}
+{"args": ["-f", "t.dtl", "-n", "one", "-a", "a.json"], "output": "[1,2.5]\n", "fails": false}
+{"args": ["-a", "-e", "$id", "a.json"], "output": "[1,2.5]\n", "fails": false}
+{"args": ["-m", "line", "-e", "$id", "a.json"], "output": "[1,2.5]\n", "fails": false}
+{"args": ["-m", "all", "a.csv"], "output": "[{\"id\":\"1\",\"name\":\"Ann, A\",\"v\":\"3\"},{\"id\":\"2\",\"name\":\"q\\\"q\",\"v\":\"\"}]\n", "fails": false}
+{"args": ["a.csv"], "output": "[{\"id\":\"1\",\"name\":\"Ann, A\",\"v\":\"3\"},{\"id\":\"2\",\"name\":\"q\\\"q\",\"v\":\"\"}]\n", "fails": false}
+{"args": ["one.csv"], "output": "{\"id\":\"1\",\"name\":\"Ann\"}\n", "fails": false}
+{"args": ["-I", "csv", "a.csv"], "output": "[[\"id\",\"name\",\"v\"],[\"1\",\"Ann, A\",\"3\"],[\"2\",\"q\\\"q\",\"\"]]\n", "fails": false}
+{"args": ["-m", "all", "-I", "csv", "a.csv"], "output": "[[\"id\",\"name\",\"v\"],[\"1\",\"Ann, A\",\"3\"],[\"2\",\"q\\\"q\",\"\"]]\n", "fails": false}
+{"args": ["-m", "all", "-e", "length($.)", "a.csv"], "output": "2\n", "fails": false}
+{"args": ["a.tsv"], "output": "[{\"a\":\"1\",\"b\":\"2\"},{\"a\":\"3\",\"b\":\"4\"}]\n", "fails": false}
+{"args": ["-e", "$id&'-'", "a.csv"], "output": "", "fails": true}
+{"args": ["a.jsonl"], "output": "[{\"a\":1},{\"a\":[2,3]},{\"a\":null}]\n", "fails": false}
+{"args": ["-e", "$a", "a.jsonl"], "output": "[1,[2,3],null]\n", "fails": false}
+{"args": ["-O", "json-lines", "a.json"], "output": "[{\"id\":1,\"name\":\"Ann, \\\"A\\\"\",\"tags\":[\"x\",\"y\"],\"ok\":true,\"n\":null,\"addr\":{\"city\":\"Rome\"}},{\"id\":2.5,\"name\":\" Bob\",\"ok\":false,\"extra\":\"line\\nbreak\"}]\n", "fails": false}
+{"args": ["-m", "line", "-O", "json-lines", "a.json"], "output": "{\"id\":1,\"name\":\"Ann, \\\"A\\\"\",\"tags\":[\"x\",\"y\"],\"ok\":true,\"n\":null,\"addr\":{\"city\":\"Rome\"}}\n{\"id\":2.5,\"name\":\" Bob\",\"ok\":false,\"extra\":\"line\\nbreak\"}\n", "fails": false}
+{"args": ["-O", "json-lines", "a.csv"], "output": "{\"id\":\"1\",\"name\":\"Ann, A\",\"v\":\"3\"}\n{\"id\":\"2\",\"name\":\"q\\\"q\",\"v\":\"\"}\n", "fails": false}
+{"args": ["a.yaml"], "output": "{\"x\":1,\"list\":[\"a\",\"yes\",12,1.5,null],\"m\":{\"k\":\"v\"}}\n", "fails": false}
+{"args": ["-O", "yaml", "a.json"], "output": "- id: 1\n  name: Ann, \"A\"\n  tags:\n    - x\n    - y\n  ok: true\n  n: null\n  addr:\n    city: Rome\n- id: 2.5\n  name: \" Bob\"\n  ok: false\n  extra: |-\n    line\n    break\n\n", "fails": false}
+{"args": ["-O", "yaml", "a.csv"], "output": "- id: \"1\"\n  name: Ann, A\n  v: \"3\"\n- id: \"2\"\n  name: q\"q\n  v: \"\"\n\n", "fails": false}
+{"args": ["-O", "yaml", "a.yaml"], "output": "x: 1\nlist:\n  - a\n  - yes\n  - 12\n  - 1.5\n  - null\nm:\n  k: v\n\n", "fails": false}
+{"args": ["-O", "csv", "-C", "id,name,addr.city,tags", "-m", "line", "a.json"], "output": "id,name,addr.city,tags\n1,\"Ann, \"\"A\"\"\",Rome,\"[\"\"x\"\",\"\"y\"\"]\"\n2.5, Bob,,\n", "fails": false}
+{"args": ["-S", "-O", "csv", "-C", "id,name", "-m", "line", "a.json"], "output": "1,\"Ann, \"\"A\"\"\"\n2.5, Bob\n", "fails": false}
+{"args": ["-O", "csv", "-C", "name,id", "a.csv"], "output": "name,id\n\"Ann, A\",1\n\"q\"\"q\",2\n", "fails": false}
+{"args": ["-O", "csv", "a.csv"], "output": "id,name,v\n1,\"Ann, A\",3\n2,\"q\"\"q\",\n", "fails": false}
+{"args": ["-O", "csv", "-d", ";", "a.csv"], "output": "id;name;v\n1;Ann, A;3\n2;\"q\"\"q\";\n", "fails": false}
+{"args": ["-O", "csv", "-C", "x,y", "-m", "line", "-e", "[$id,$name]", "a.json"], "output": "x,y\n1,\"Ann, \"\"A\"\"\"\n2.5, Bob\n", "fails": false}
+{"args": ["-O", "unix", "a.json"], "output": "addr.city:Rome id:1 n: name:Ann, \"A\" ok:true tags.0:x tags.1:y\nextra:line\nbreak id:2.5 name: Bob ok:false\n", "fails": false}
+{"args": ["-O", "unix", "a.csv"], "output": "id:1 name:Ann, A v:3\nid:2 name:q\"q v:\n", "fails": false}
+{"args": ["-O", "unix", "-m", "all", "a.json"], "output": "addr.city:Rome id:1 n: name:Ann, \"A\" ok:true tags.0:x tags.1:y\nextra:line\nbreak id:2.5 name: Bob ok:false\n", "fails": false}
+{"args": ["-O", "unix", "-e", "$id", "a.csv"], "output": "1\n2\n", "fails": false}
+{"args": ["-I", "unix", "a.txt"], "output": "[[\"one two  three\",\"one\",\"two\",\"three\"],[\"  lead 2\",\"\",\"lead\",\"2\"],[\"\",\"\"],[\"end 9\",\"end\",\"9\"]]\n", "fails": false}
+{"args": ["-I", "unix", "-O", "json", "a.txt"], "output": "[[\"one two  three\",\"one\",\"two\",\"three\"],[\"  lead 2\",\"\",\"lead\",\"2\"],[\"\",\"\"],[\"end 9\",\"end\",\"9\"]]\n", "fails": false}
+{"args": ["-u", "a.txt"], "output": "one two  three\n  lead 2\n\nend 9\n", "fails": false}
+{"args": ["-u", "-e", "$1", "a.txt"], "output": "one\n\n\nend\n", "fails": false}
+{"args": ["-u", "-e", "[$1,$2]", "a.txt"], "output": "one two\n lead\n \nend 9\n", "fails": false}
+{"args": ["-u", "-e", "$2", "a.txt"], "output": "two\nlead\nundefined\n9\n", "fails": false}
+{"args": ["-u", "-d", ",", "-e", "[$1,$2]", "a.txt"], "output": "one,two\n,lead\n,\nend,9\n", "fails": false}
+{"args": ["-u", "-id", "e", "a.txt"], "output": "one two  three\n  lead 2\n\nend 9\n", "fails": false}
+{"args": ["-u", "-m", "all", "-e", "[$1,$2]", "a.txt"], "output": "one\ntwo\n\nlead\n\nundefined\nend\n9\n", "fails": false}
+{"args": ["-O", "unix", "-e", "[1,[2,3],true,$zz,{('a',1)}]", "o.json"], "output": "", "fails": true}
+{"args": ["-O", "unix", "-e", "{('b',[1,2]),('a',$zz)}", "o.json"], "output": "", "fails": true}
+{"args": ["-O", "unix", "-e", "true", "o.json"], "output": "true\n", "fails": false}
+{"args": ["e.json"], "output": "[]\n", "fails": false}
+{"args": ["-O", "yaml", "e.json"], "output": "[]\n\n", "fails": false}
+{"args": ["-O", "unix", "e.json"], "output": "", "fails": false}
+{"args": ["empty.json"], "output": "", "fails": true}
+{"args": ["empty.csv"], "output": "[]\n", "fails": false}
+{"args": ["-e", "$x", "a.csv"], "output": "[null,null]\n", "fails": false}
+{"args": ["nope.json"], "output": "", "fails": true}
+{"args": ["a.txt"], "output": "", "fails": true}
+{"args": ["-I", "bogus", "a.json"], "output": "", "fails": true}
+{"args": ["-e", "1+", "o.json"], "output": "", "fails": true}
+{"args": ["-e", "nope()", "o.json"], "output": "", "fails": true}
+{"args": ["-e", "false", "o.json"], "output": "false\n", "fails": false}
+{"args": ["-O", "yaml", "-e", "a:b", "o.json"], "output": "", "fails": true}

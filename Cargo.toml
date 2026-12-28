@@ -1,0 +1,8 @@
+[workspace]
+resolver = "2"
+members = ["crates/dtl-syntax", "crates/dtl-values", "crates/dtl", "crates/dtl-c", "crates/dtl-cli"]
+
+# Unoptimized parser frames are about six times larger, and would overflow a
+# 2 MB thread stack before reaching the nesting limit.
+[profile.dev]
+opt-level = 1

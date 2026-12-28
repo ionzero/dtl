@@ -1,0 +1,19 @@
+data: {"people": [{"name": "Ada", "born": 1815}, {"name": "Alan"}], "a.b": 1}
+> $people.0.name
+> $people[1].name
+> $people[-1].name
+> $.['a.b']
+> $people[0]['born']
+> $people.1.born
+
+$. is the whole input. A number is a position in a list, from 0. Brackets
+can hold any expression, so $data[$key] reads the field that $key names.
+
+> $people[length($people) - 1].name
+
+A path can also follow a helper, or anything in parentheses.
+
+> first($people '(: $item.born > 1800 :)').name
+
+A path that leads nowhere gives undefined.
+Press Tab after $ or . to see what is there, and use .shape for an overview.

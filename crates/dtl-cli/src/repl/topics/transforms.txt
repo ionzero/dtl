@@ -1,0 +1,23 @@
+Some helpers run an expression on every item of a list. It goes in quotes,
+between (: and :). It sees $item, $index and $all.
+
+data: {"people": [{"name": "Ada", "age": 36}, {"name": "Alan", "age": 41}]}
+> map($people '(: $item.name :)')
+> map($people '(: $index & `: ` & $item.name :)')
+> grep($people '(: $item.age > 40 :)')
+> reduce($people '(: $memo + $item.age :)' 0)
+
+Inside the quotes, use another kind of quote for text.
+
+In sort_by() and after -> the expression sees the item itself, as $.
+
+> sort_by($people '(: $name :)') -> '(: $0.name :)'
+> $people.0 -> '(: $name & ` is ` & $age :)'
+
+A transform can have a name. Put several in a file:
+
+  { "out": "(: map($people 'person') :)",
+    "person": { "label": "(: uc($item.name) :)" } }
+
+The one called out runs first. After .import, every expression here can use
+the names too, as in map($people 'person') or $people.0 -> 'person'.

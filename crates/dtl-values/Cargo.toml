@@ -1,0 +1,16 @@
+[package]
+name = "dtl-values"
+version = "7.0.0"
+edition = "2021"
+description = "DTL's types, numbers, coercion and comparison"
+license = "LGPL-2.1-or-later"
+repository = "https://github.com/ionzero/dtl"
+# The tests need files from the repository.
+exclude = ["tests"]
+
+[dependencies]
+base64 = "0.23"
+# Without num-order, which is not used here and has a license of its own.
+dashu-float = { version = "0.6", default-features = false, features = ["std"] }
+dashu-int = { version = "0.6", default-features = false, features = ["std"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }

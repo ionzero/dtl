@@ -1,0 +1,80 @@
+# Tests every change, on each platform that DTL is released for.
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  # release.yml runs these tests too.
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- --deny warnings
+
+  core:
+    name: core on ${{ matrix.os }}
+    strategy:
+      # One platform that fails should not hide what happens on the others.
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --locked --release
+
+  # Finds out here, and not after a release, that a change breaks the packages for
+  # other languages.
+  languages:
+    runs-on: ubuntu-latest
+    steps:
+      # test-languages.sh wants the repositories next to each other.
+      - uses: actions/checkout@v7
+        with:
+          path: dtl
+      - uses: actions/checkout@v7
+        with:
+          repository: ionzero/dtl-go
+          path: dtl-go
+      - uses: actions/checkout@v7
+        with:
+          repository: ionzero/dtl-py
+          path: dtl-py
+      - uses: actions/checkout@v7
+        with:
+          repository: ionzero/dtl-js
+          path: dtl-js
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: rustup target add wasm32-wasip1
+      - run: dtl-js/.github/install-wasi-sdk.sh "$RUNNER_TEMP/wasi-sdk"
+      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
+        with:
+          tool: cargo-c
+      # maturin installs the package into a virtual environment, and wants one.
+      - name: Test the packages with this core
+        env:
+          WASI_SDK: ${{ runner.temp }}/wasi-sdk
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          . "$RUNNER_TEMP/venv/bin/activate"
+          pip install maturin pytest
+          dtl/test-languages.sh

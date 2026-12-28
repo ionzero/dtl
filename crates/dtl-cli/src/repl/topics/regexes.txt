@@ -1,0 +1,20 @@
+A regex goes between slashes. The patterns are those of PCRE2, as in Perl.
+
+> 'order 42' =~ /\d+/
+> match('order 42' /(\w+)\s(\d+)/)
+> replace('a-b-c' /-/g '+')
+> replace('Ada Lovelace' /(\w+)\s(\w+)/ '$2, $1')
+> split('a1b22c' /\d+/)
+
+After the last slash: g for every match, i to ignore case, m to make ^ and $
+match at every line, s to let . match the end of a line.
+
+> match('one two three' /\w+/g)
+> 'HELLO' =~ /hello/i
+
+Write a space inside slashes as \s or "\ ". To make a regex from text, use
+regex(pattern flags).
+
+> 'Hello' =~ regex('^h' 'i')
+
+One match can take up to 100 ms. A pattern that takes longer is an error.
