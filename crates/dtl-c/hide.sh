@@ -24,10 +24,30 @@ hide_on_linux() {
     "${OBJCOPY:-objcopy}" --strip-debug --keep-global-symbols="$work/names" "$work/dtl.o"
 }
 
+# rust_eh_personality is what Rust runs when a panic goes through a function. On macOS it
+# cannot be local: the linker then looks for a global one, and finds none, or takes that
+# of another library. So it stays global, and gets a name that is only ours.
+#
+# macOS has no command that renames a symbol. The new name is as long as the old one, so
+# that it can replace it in the file, where each name is between two zero bytes.
 hide_on_macos() {
-    "${CC:-cc}" -r -nostdlib -Wl,-all_load -Wl,-exported_symbols_list,"$work/names" \
+    { cat "$work/names" && echo _rust_eh_personality; } > "$work/kept"
+    # -S leaves out the debug information. The strip command would link again, and make
+    # the same mistake with local functions.
+    "${CC:-cc}" -r -nostdlib -Wl,-all_load -Wl,-S -Wl,-exported_symbols_list,"$work/kept" \
         -o "$work/dtl.o" "$library"
-    strip -S "$work/dtl.o"
+    python3 - "$work/dtl.o" << 'END'
+import sys
+from pathlib import Path
+
+file = Path(sys.argv[1])
+content = file.read_bytes()
+old = b"\0_rust_eh_personality\0"
+new = b"\0_rust_eh_persona_dtl\0"
+if content.count(old) != 1:
+    sys.exit(f"hide.sh: expected _rust_eh_personality once, and not {content.count(old)} times")
+file.write_bytes(content.replace(old, new))
+END
 }
 
 case "$(uname)" in

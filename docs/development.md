@@ -61,13 +61,15 @@ npm, PyPI and crates.io.
 All packages have the version of the DTL that is in them. Release them together:
 
 1. Change the version in `crates/*/Cargo.toml` and in `crates/dtl-c/include/dtl.h`.
-2. Commit the change, and tag the commit, for example `v7.0.0`.
-3. Wait until there is a draft on the Releases page. It has the C library and the commands
+2. Commit the change, and push it. Then start *Release* with *Run workflow* on the Actions
+   page. This is a rehearsal: it builds and tests all the files, and does not make a release.
+3. If the rehearsal has no errors, tag the commit, for example `v7.0.0`.
+4. Wait until there is a draft on the Releases page. It has the C library and the commands
    for each platform.
-4. Examine the draft, and publish it. This also puts the Rust packages on crates.io. You
+5. Examine the draft, and publish it. This also puts the Rust packages on crates.io. You
    cannot replace a version there.
-5. In `dtl-go`, start *Update DTL* on the Actions page. Merge its pull request, and tag it.
-6. In `dtl-py` and `dtl-js`, obey the instructions in `docs/development.md`.
+6. In `dtl-go`, start *Update DTL* on the Actions page. Merge its pull request, and tag it.
+7. In `dtl-py` and `dtl-js`, obey the instructions in `docs/development.md`.
 
 If only one package has a problem, release only that package. Increase the last number of its
 version. The first two numbers must stay the same as those of DTL.

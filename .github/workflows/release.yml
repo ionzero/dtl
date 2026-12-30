@@ -3,11 +3,15 @@
 # The result is a draft on the Releases page, with the C library and the commands
 # for each platform. Nobody else sees it until somebody presses Publish, which
 # also starts publish.yml.
+#
+# "Run workflow" on the Actions page is a rehearsal: it builds and tests the same files,
+# which are then below the summary of the run, and makes no draft.
 name: Release
 
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -21,11 +25,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Check that the tag is the version in the source
+        if: github.ref_type == 'tag'
         run: ./check-version.sh "$GITHUB_REF_NAME"
 
   linux:
     needs: [test, version]
     strategy:
+      # One platform that fails should not hide what happens on the others.
+      fail-fast: false
       matrix:
         include:
           - { arch: x86_64, os: ubuntu-latest }
@@ -52,6 +59,8 @@ jobs:
   macos:
     needs: [test, version]
     strategy:
+      # One platform that fails should not hide what happens on the others.
+      fail-fast: false
       matrix:
         os: [macos-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
@@ -87,6 +96,7 @@ jobs:
           path: dtl-tools-*.zip
 
   draft:
+    if: github.ref_type == 'tag'
     needs: [linux, macos, windows]
     runs-on: ubuntu-latest
     permissions:
