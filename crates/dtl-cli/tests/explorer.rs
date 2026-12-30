@@ -155,6 +155,8 @@ fn loads_databases() {
     connection
         .execute_batch("CREATE TABLE a (n); INSERT INTO a VALUES (1), (2); CREATE TABLE b (t)")
         .unwrap();
+    // Windows cannot remove a file that is open.
+    drop(connection);
     let file = file.to_str().unwrap();
     let all = "Input data: object with 2 fields";
     says(&[file], &["length($a)", "length($b)"], &format!("{all}\n2\n0"));
