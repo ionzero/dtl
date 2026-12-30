@@ -15,20 +15,30 @@ pub struct Args {
     pub input_type: Option<String>,
     pub output_type: Option<String>,
     pub unix: bool,
+    pub table: Option<String>,
+    pub query: Option<String>,
+    pub output_table: Option<String>,
     pub pretty: Option<usize>,
     pub condensed: bool,
     pub apply_to_array: bool,
     pub strict_json: bool,
     pub skip_header: bool,
+    /// How many threads, and how many records each of them gets at a time.
+    pub threads: Option<usize>,
+    pub batch_size: Option<usize>,
     pub validate: Option<String>,
     pub version: bool,
     pub help: bool,
     pub input: Option<String>,
 }
 
-const TYPES: [&str; 7] = ["auto", "csv", "csv-objects", "json", "json-lines", "yaml", "unix"];
+const TYPES: [&str; 8] =
+    ["auto", "csv", "csv-objects", "json", "json-lines", "yaml", "unix", "sqlite"];
 const READ_MODES: [&str; 2] = ["line", "all"];
 const DEFAULT_INDENT: usize = 4;
+
+/// More than this is a mistake, and not a large computer.
+const MAX_THREADS: usize = 1_000;
 
 /// The most that JavaScript's JSON.stringify() indents.
 const MAX_INDENT: usize = 10;
@@ -73,6 +83,11 @@ pub fn parse(words: impl IntoIterator<Item = String>) -> Result<Args, String> {
             "-id" | "--idelim" => args.input_delimiter = Some(value()?),
             "-I" | "--input-type" => args.input_type = Some(one_of(&TYPES, name, value()?)?),
             "-O" | "--output-type" => args.output_type = Some(one_of(&TYPES, name, value()?)?),
+            "-t" | "--table" => args.table = Some(value()?),
+            "-q" | "--query" => args.query = Some(value()?),
+            "-T" | "--output-table" => args.output_table = Some(value()?),
+            "-j" | "--threads" => args.threads = Some(threads(name, &value()?)?),
+            "--batch-size" => args.batch_size = Some(count(name, &value()?)?),
             "--validate" => args.validate = Some(value()?),
             flag if has_value => return Err(format!("{flag} does not take a value")),
             "-N" | "--preserve-undefined" => args.preserve_undefined = true,
@@ -92,7 +107,25 @@ pub fn parse(words: impl IntoIterator<Item = String>) -> Result<Args, String> {
             unknown => return Err(format!("unknown option {unknown}")),
         }
     }
+    if args.batch_size.is_some() && args.threads.is_none() {
+        return Err("--batch-size is for threads: say how many with --threads".into());
+    }
     Ok(args)
+}
+
+fn threads(name: &str, value: &str) -> Result<usize, String> {
+    if value == "auto" {
+        return Ok(crate::threads::available());
+    }
+    match count(name, value) {
+        Ok(count) if count <= MAX_THREADS => Ok(count),
+        _ => Err(format!("{name} can be auto, or a number from 1 to {MAX_THREADS}, not {value}")),
+    }
+}
+
+fn count(name: &str, value: &str) -> Result<usize, String> {
+    let count = value.parse().ok().filter(|count| *count > 0);
+    count.ok_or_else(|| format!("{name} needs a number that is 1 or more, not {value}"))
 }
 
 fn one_of(choices: &[&str], name: &str, value: String) -> Result<String, String> {

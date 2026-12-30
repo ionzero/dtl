@@ -1,0 +1,888 @@
+.\" The manual of dtl. Read it with: man ./dtl.1
+.\"
+.\" The test tests/manual.rs runs each example that starts with "$ ", and compares the
+.\" output. In examples, write \(aq \(ga \- \(ha \(ti for ' ` - ^ ~, and \e for a
+.\" backslash. If not, man shows characters that look the same, and do not work in a shell.
+.Dd December 30, 2026
+.Dt DTL 1
+.Os DTL
+.Sh NAME
+.Nm dtl
+.Nd convert and transform JSON, CSV, YAML, SQLite and plain text
+.Sh SYNOPSIS
+.Nm
+.Op Fl aNSsu
+.Op Fl e Ar expression | Fl f Ar file
+.Op Fl n Ar name
+.Op Fl I Ar format
+.Op Fl O Ar format
+.Op Fl m Cm line | all
+.Op Fl t Ar table | Fl q Ar query
+.Op Fl T Ar table
+.Op Fl j Ar threads Op Fl Fl batch-size Ar number
+.Op Fl id Ar delimiter
+.Op Fl d Ar delimiter
+.Op Fl C Ar columns
+.Op Fl c | Fl p Op Ar size
+.Op Fl o Ar output
+.Op Ar input
+.Nm
+.Fl Fl validate Ar file
+.Nm
+.Fl h | V
+.Sh DESCRIPTION
+.Nm
+reads data, applies a transform to it, and writes the result.
+Use it for:
+.Bl -bullet
+.It
+.Sy Format conversion :
+change data from one format to another.
+The formats are JSON, JSON lines, YAML, CSV, SQLite and plain text.
+.It
+.Sy Bulk transformation :
+apply the same transform to each record of a large file, on one thread or on
+many.
+.It
+.Sy ETL
+(extract, transform, load): get data from a file, a pipe or an SQLite database,
+change it,
+and add it to an SQLite database.
+.El
+.Pp
+The transform is written in DTL, the Data Transformation Language.
+It is an expression on the command line
+.Pq Fl e ,
+or comes from a file
+.Pq Fl f .
+Without a transform,
+.Nm
+writes the data as it is, which converts it from one format to another:
+.Bd -literal -offset indent
+dtl \-o movies.yaml movies.json
+.Ed
+.Pp
+.Ar input
+is the file to read.
+If there is none, or if it is
+.Sq - ,
+.Nm
+reads standard input.
+.Pp
+The names of the files select the formats.
+.Sy Standard input has no name, so dtl reads it as plain text .
+To read something else from a pipe, use
+.Fl I :
+.Bd -literal -offset indent
+curl \-s https://example.com/data.json | dtl \-I json \-e \(aq$items.0\(aq
+.Ed
+.Pp
+Put the expression in single quotation marks, so that the shell does not replace
+.Ql $items .
+.Pp
+To look at data and to try expressions, use
+.Xr dtlr 1 .
+.Sh OPTIONS
+A long option can have its value after a space or after
+.Sq = :
+.Fl Fl transform Ar name
+or
+.Fl Fl transform Ns = Ns Ar name .
+Short options cannot be put together: write
+.Fl a c
+as
+.Fl a Fl c .
+.Ss The transform
+.Bl -tag -width Ds
+.It Fl e Ar expression , Fl Fl execute Ar expression
+Use this transform.
+It is an expression, with or without the tags
+.Ql (:
+and
+.Ql :) ,
+or an object in JSON with one or more transforms.
+.It Fl f Ar file , Fl Fl transform-file Ar file
+Read the transforms from
+.Ar file ,
+which is JSON or JSON5.
+If there is also an
+.Fl e ,
+.Nm
+ignores the
+.Fl e .
+.It Fl n Ar name , Fl Fl transform Ar name
+Start with the transform that has this name.
+The default is
+.Ql out .
+.It Fl a , Fl Fl apply_to_array
+Apply the transform to each item of the list in the input, and not to the list.
+Use this with JSON and YAML.
+The other formats already run the transform for each record, and there
+.Fl a
+goes into the values of one record.
+Refer to
+.Sx RECORDS .
+.It Fl Fl validate Ar file
+Check the transforms in
+.Ar file ,
+and do not run them.
+.Nm
+writes a report in JSON.
+The use of
+.Ql $index
+or
+.Ql $all
+is a warning.
+A helper that
+.Nm
+does not know is also a warning and not an error, because a program that uses
+DTL
+can add its own.
+.El
+.Ss The input
+.Bl -tag -width Ds
+.It Fl I Ar format , Fl Fl input-type Ar format
+Read the input as this format, whatever its name is.
+Refer to
+.Sx FORMATS .
+.It Fl m Cm line | all , Fl Fl read-mode Cm line | all
+Run the transform for each record
+.Pq Cm line ,
+or one time for all the data
+.Pq Cm all .
+Refer to
+.Sx RECORDS .
+.It Fl id Ar delimiter , Fl Fl idelim Ar delimiter
+The text between the values of CSV or plain text.
+The default is a comma for CSV and white space for plain text.
+If the name
+.Pa .tsv
+selects the format, the default is a tab.
+.It Fl s , Fl Fl strict-json
+Accept only correct JSON.
+Usually, JSON input can also be JSON5: it can have comments, keys without
+quotation marks, and
+a comma after the last item.
+.It Fl u , Fl Fl unix
+Read and write plain text.
+This is the same as
+.Fl I Cm unix Fl O Cm unix .
+.El
+.Ss SQLite
+.Bl -tag -width Ds
+.It Fl t Ar table , Fl Fl table Ar table
+Read this table, or this view.
+If the database has only one table, this is not necessary.
+.It Fl q Ar query , Fl Fl query Ar query
+Read the result of this query.
+The database is open only for reading, so a query cannot change it.
+.It Fl T Ar table , Fl Fl output-table Ar table
+Add the results to this table of the database that
+.Fl o
+names.
+Refer to
+.Sx SQLITE .
+.El
+.Ss Threads
+.Bl -tag -width Ds
+.It Fl j Ar threads , Fl Fl threads Ar threads
+Use this number of threads at the same time, from 1 to 1000.
+.Cm auto
+is one less than the number of processors that
+.Nm
+can use, and one or more.
+Without this option,
+.Nm
+uses one thread.
+Refer to
+.Sx THREADS .
+.It Fl Fl batch-size Ar number
+The number of records or items that a thread does at a time.
+The default is 1000.
+.El
+.Ss The output
+.Bl -tag -width Ds
+.It Fl O Ar format , Fl Fl output-type Ar format
+Write this format.
+Refer to
+.Sx FORMATS .
+.It Fl o Ar output , Fl Fl output-file Ar output
+Write to this file, and not to standard output.
+If there is no
+.Fl O ,
+its name selects the format.
+.Nm
+does not touch the file until there is something to write.
+Thus an incorrect transform does not empty it.
+.It Fl p Oo Ar size Oc , Fl Fl pretty Op Ar size
+Write JSON on many lines, with
+.Ar size
+spaces for each level.
+The default is 4, and the maximum is 10.
+This is what
+.Nm
+does on a terminal.
+.It Fl c , Fl Fl condensed
+Write JSON on one line and without color, also if there is a
+.Fl p .
+This is what
+.Nm
+does when the output is not a terminal.
+.It Fl N , Fl Fl preserve-undefined
+Write a field that is undefined as
+.Ql null .
+Usually,
+.Nm
+leaves out the field.
+.It Fl d Ar delimiter , Fl Fl delim Ar delimiter
+The text to put between the values of CSV or plain text.
+The default is a comma for CSV and a space for plain text.
+If the name
+.Pa .tsv
+selects the format, the default is a tab.
+.It Fl C Ar columns , Fl Fl csv-columns Ar columns
+Write these columns of CSV, in this sequence.
+Put commas between the names.
+A name can be a path into the data, for example
+.Ql address.city .
+If the results are lists, this gives only the names for the first line.
+For SQLite, these are the columns to fill.
+.Pp
+Without
+.Fl C ,
+CSV has a column for each field in the results, in alphabetical order.
+.Nm
+must then keep all the results until the end.
+.It Fl S , Fl Fl skipheader
+Do not write the line with the names of the columns.
+.El
+.Ss Other options
+.Bl -tag -width Ds
+.It Fl h , Fl Fl help
+Show a summary of the options.
+.It Fl V , Fl Fl version
+Show the version.
+.It Fl v , Fl Fl verbose
+Does nothing.
+Old scripts can use it.
+.It Fl \&-
+The next word is a file, also if it starts with
+.Sq - .
+.El
+.Sh FORMATS
+.Bl -column "csv-objects" ".db .sqlite .sqlite3" "Rows of CSV, as objects"
+.It Sy Format Ta Sy File name Ta Sy Data
+.It Cm json Ta Pa .json Ta "JSON or JSON5"
+.It Cm json-lines Ta Pa .jsonl .jsonlines Ta "One JSON value on each line"
+.It Cm yaml Ta Pa .yaml .yml Ta "One YAML document"
+.It Cm csv-objects Ta Pa .csv .tsv Ta "CSV, with rows as objects"
+.It Cm csv Ta Ta "CSV, with rows as lists"
+.It Cm unix Ta Pa .unix Ta "Plain text, with lines as lists"
+.It Cm sqlite Ta Pa .db .sqlite .sqlite3 Ta "Rows of a table, as objects"
+.It Cm auto Ta Ta "What the name selects"
+.El
+.Pp
+If the name does not select a format,
+.Nm
+reads and writes JSON.
+There is one exception: standard input is plain text.
+If you do not give its format with
+.Fl I ,
+the output is also plain text.
+.Bl -tag -width Ds
+.It Sy Plain text
+.Ql $0
+is the full line,
+.Ql $1
+is the first word, and
+.Ql $2
+is the second, as in
+.Xr awk 1 .
+.Pp
+Each result is one line of output.
+A list becomes its values with a space between them, and an object becomes
+.Ql name:value
+pairs.
+A result that is undefined gives a line with
+.Ql undefined .
+.It Sy CSV input
+.Cm csv-objects
+uses the first row as the names of the fields.
+.Cm csv
+has no names: the values are
+.Ql $0 ,
+.Ql $1
+and so on, and the first row is data.
+.Pp
+All the values are text.
+Refer to
+.Sx CAVEATS .
+.It Sy CSV output
+The result must be an object or a list for each row.
+.Cm csv
+and
+.Cm csv-objects
+are the same here.
+Data in other data gets a name with dots, for example
+.Ql address.city
+or
+.Ql tags.0 .
+.El
+.Sh RECORDS
+The format of the input controls how many times the transform runs, and what it
+gets as
+.Ql $.\& :
+.Bl -tag -width "json-lines, unix"
+.It Cm json , yaml
+The transform runs one time and gets all the data.
+With
+.Fl m Cm line ,
+a list in JSON gives one run for each item.
+.It Cm csv , csv-objects , sqlite
+The transform runs for each row.
+With
+.Fl m Cm all ,
+it runs one time and gets a list of all the rows.
+.It Cm json-lines , unix
+The transform always runs for each line.
+.El
+.Pp
+To count, sort, group or add rows, the transform must see all of them.
+Thus use
+.Fl m Cm all
+with CSV and SQLite.
+.Pp
+.Nm
+writes the results of
+.Cm json-lines
+and
+.Cm unix
+immediately, and also those of
+.Cm csv
+if there is a
+.Fl C .
+With an input that it reads line by line,
+.Nm
+can thus use files that are larger than the memory, and streams that do not end.
+For the other formats,
+.Nm
+collects the results, and writes them at the end: one result as it is, and more
+than one as a list.
+.Sh SQLITE
+.Nm
+reads and writes the files of
+.Xr sqlite3 1 .
+It has SQLite in it, so no other software is necessary.
+.Ss Read
+Each row is an object.
+A
+.Dv NULL
+is
+.Ql null ,
+and a blob is a bytes value, which is base64 in the output.
+.Ss Write
+Each result is one row, and a list of objects is many rows.
+A result that is undefined adds no row, so a transform can select rows.
+.Bl -bullet
+.It
+.Nm
+only adds rows.
+It does not change or remove the rows that are there.
+.It
+All the rows are added, or none.
+If there is an error, the database stays as it was.
+Other programs see the new rows when
+.Nm
+stops.
+.It
+If the table is not there,
+.Nm
+makes it, with a column for each field in the results.
+It must then keep all the results until the end.
+With
+.Fl C ,
+or if the table is already there, it does not.
+.It
+In a table that is already there, a field that is undefined gets the default
+value of its
+column.
+A field without a column is an error.
+.It
+Numbers keep their value, and text stays text.
+SQLite cannot keep all the digits of some numbers.
+.Nm
+writes these as text.
+.Ql true
+and
+.Ql false
+become 1 and 0.
+Lists and objects become JSON text.
+.El
+.Pp
+The input and the output can be the same database.
+.Sh THREADS
+With
+.Fl j ,
+.Nm
+divides the work into batches, and gives them to the threads.
+The output is always the same as with one thread, and in the same sequence.
+It divides:
+.Bl -bullet
+.It
+the records.
+.It
+each list in a record that is longer than one batch, when
+.Ql map() ,
+.Ql grep() ,
+.Ql group()
+or
+.Ql sort_by()
+processes it.
+Thus four records with 10000 items each use all the threads, and so does one
+large
+JSON file.
+.El
+.Pp
+All of this together uses the number of threads that you specify, and not more.
+One more thread reads the input, and one writes the output.
+.Pp
+Threads are useful when there is much data, or when each item needs much work.
+If each item needs much work, use a smaller
+.Fl Fl batch-size .
+A list that is not longer than one batch is not divided.
+.Pp
+If the input is a stream,
+.Nm
+writes the results of a batch only when it has all the records of the batch.
+A smaller batch gives the first results earlier.
+.Pp
+Some things to know:
+.Bl -bullet
+.It
+.Ql reduce()
+cannot use threads, because each step needs the result of the step before it.
+.It
+A transform that uses
+.Ql @all
+works, but can be slower with threads.
+If it needs only a part of the list, divide the list with
+.Ql segment() .
+.It
+.Ql debug()
+can write its values in a different sequence.
+.El
+.Sh EXPRESSIONS
+This is a short summary.
+The command
+.Xr dtlr 1
+has the full documentation in it:
+.Ql .help
+shows the subjects, and
+.Ql .helpers
+shows more than 100 helpers.
+.Bl -tag -width Ds
+.It Sy Data
+.Bl -tag -width "$people[-1]" -compact
+.It Li $.
+All of the input
+.It Li $name
+A field
+.It Li $user.address.city
+A field in other data
+.It Li $items.0
+The first item of a list
+.It Li $items[\-1]
+The last item
+.It Li $row[\(aqfirst name\(aq]
+A field with a name that has a space in it
+.El
+.Pp
+Data that is not there gives
+.Ql undefined ,
+and is not an error.
+.It Sy Operators
+.Bl -tag -width "== != < > <= >=" -compact
+.It Li + \- * / % \(ha
+Calculate.
+.Ql +
+always adds numbers
+.It Li &
+Put text, lists or objects together
+.It Li == != < > <= >=
+Compare
+.It Li && || \&!
+And, or, not
+.It Li =\(ti
+Find a pattern:
+.Ql $name =\(ti /\(haA/
+.It Li 1..5
+A list of numbers
+.It Li $data \-> \(aqname\(aq
+Send data to a different transform
+.El
+.Pp
+Put a space on each side of an operator, because
+.Ql $price*2
+is the name of a field.
+.It Sy Lists and objects
+.Ql [$a $b]
+makes a list, and
+.Ql {(\(aqname\(aq $a) (\(aqsize\(aq $b)}
+makes an object.
+A comma is the same as a space.
+.It Sy Conditions
+.Ql ?($condition $yes $no)
+gives one of two values.
+.Ql fne($a $b \(aqnone\(aq)
+gives the first that is not empty.
+.It Sy Each item of a list
+Some helpers use an expression for each item.
+Put it in quotation marks, with its tags.
+In it, the item is
+.Ql $item
+and its position is
+.Ql @index .
+.Ql @all
+is the full list.
+The old names
+.Ql $index
+and
+.Ql $all
+still work, but give a warning, because a later version will not have them.
+.Pp
+.Bl -tag -width Ds -compact
+.It Li map($. \(aq(: $item.name :)\(aq)
+The name of each item
+.It Li grep($. \(aq(: $item.age >= 18 :)\(aq)
+The items for which the expression is true
+.It Li sort_by($. \(aq(: $age :)\(aq)
+The items in sequence.
+Here, the item itself is
+.Ql $.\&
+.It Li reduce($. \(aq(: $memo + $item.total :)\(aq 0)
+The sum of all the totals
+.El
+.It Sy Quotation marks
+DTL has three types:
+.Li \(aq ,
+.Li \(dq
+and
+.Li \(ga .
+In a shell, use
+.Li \(aq
+around the full expression,
+.Li \(dq
+in it, and
+.Li \(ga
+in that.
+If you must use more, put the transform in a file.
+.It Sy Helpers
+These are frequently useful:
+.Pp
+.Bl -tag -width "Choices" -compact
+.It Choices
+.Li ? fne empty exists typeof
+.It Items
+.Li map grep first reduce group sort sort_by
+.It Lists
+.Li length head tail slice reverse join member union
+.It Objects
+.Li keys values pairs flatten unflatten
+.It Text
+.Li uc lc split join replace match substr sprintf
+.It Numbers
+.Li num tofixed math.round math.min math.max
+.It Dates
+.Li now strftime
+.El
+.It Sy Problems
+.Ql debug(\(aqlabel\(aq $value)
+writes a value to standard error, and gives the same value as its result.
+.El
+.Ss Transform files
+A file is an object with named transforms, and the shape of a transform is the
+shape of its
+output.
+There is one in
+.Sx EXAMPLES .
+It is JSON5, so it can have comments.
+.Pp
+The tags must be the first and the last characters of a text.
+Other text goes to the output without a change.
+.Sh ENVIRONMENT
+.Bl -tag -width Ds
+.It Ev TZ
+The time zone for dates that do not have one, for example
+.Ql America/Denver .
+The default is the time zone of the computer.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width Ds -compact
+.It 0
+There was no error.
+.It 1
+The options or the transform are incorrect, or the transform stopped with an
+error.
+.Fl Fl validate
+gives this if the transform has an error.
+.It 2
+.Nm
+cannot read the input or write the output.
+.El
+.Pp
+Data that is not there is not an error, and does not change the exit status.
+If the input has an error,
+.Nm
+has possibly written the results of the records before it.
+.Sh EXAMPLES
+These examples use two files:
+.Bd -literal -offset indent
+$ cat orders.csv
+id,customer,price,quantity
+1,Ada,2.50,4
+2,Grace,120,1
+3,Ada,9,10
+$ cat people.json
+{"people": [
+    {"name": "Ada", "born": 1815, "tags": ["math"]},
+    {"name": "Grace", "born": 1906, "tags": ["navy", "cobol"]}
+]}
+.Ed
+.Ss Get data
+Get one value, and get it without the quotation marks of JSON:
+.Bd -literal -offset indent
+$ dtl \-e \(aq$people.0.name\(aq people.json
+"Ada"
+$ dtl \-O unix \-e \(aq$people.0.name\(aq people.json
+Ada
+.Ed
+.Pp
+Get one field of each item:
+.Bd -literal -offset indent
+$ dtl \-e \(aqmap($people "(: $item.name :)")\(aq people.json
+["Ada","Grace"]
+.Ed
+.Pp
+Get the people who have a specified tag:
+.Bd -literal -offset indent
+$ dtl \-e \(aqgrep($people "(: member($item.tags \(ganavy\(ga) :)")\(aq people.json
+[{"name":"Grace","born":1906,"tags":["navy","cobol"]}]
+.Ed
+.Ss Convert data
+From CSV to JSON lines, and from JSON to CSV with specified columns:
+.Bd -literal -offset indent
+$ dtl \-O json\-lines orders.csv
+{"id":"1","customer":"Ada","price":"2.50","quantity":"4"}
+{"id":"2","customer":"Grace","price":"120","quantity":"1"}
+{"id":"3","customer":"Ada","price":"9","quantity":"10"}
+$ dtl \-O csv \-C name,tags.0 \-e \(aq$people\(aq people.json
+name,tags.0
+Ada,math
+Grace,navy
+.Ed
+.Pp
+Change commas to tabs:
+.Bd -literal -offset indent
+dtl \-o orders.tsv orders.csv
+.Ed
+.Ss Calculate with CSV
+For each row:
+.Bd -literal -offset indent
+$ dtl \-O unix \-e \(aq$customer & ": " & ($price * $quantity)\(aq orders.csv
+Ada: 10
+Grace: 120
+Ada: 90
+.Ed
+.Pp
+For all the rows together:
+.Bd -literal -offset indent
+$ dtl \-m all \-e \(aqreduce($. "(: $memo + $item.price * $item.quantity :)" 0)\(aq \e
+    orders.csv
+220
+.Ed
+.Pp
+Select rows.
+.Ql num()
+makes a number from the text of the CSV file:
+.Bd -literal -offset indent
+$ dtl \-m all \-O csv \-C id,price \-e \(aqgrep($. "(: num($item.price) > 5 :)")\(aq \e
+    orders.csv
+id,price
+2,120
+3,9
+.Ed
+.Ss Move data to and from SQLite
+Add the rows of a CSV file to a table.
+.Nm
+makes the database and the table if they are not there:
+.Bd -literal -offset indent
+$ dtl \-o shop.db \-T orders orders.csv
+.Ed
+.Pp
+Change the data on its way in.
+Here,
+.Ql num()
+makes numbers from the text of the CSV file:
+.Bd -literal -offset indent
+$ cat load.dtl
+{
+    "out": {
+        "id": "(: num($id) :)",
+        "customer": "(: uc($customer) :)",
+        "total": "(: $price * $quantity :)"
+    }
+}
+$ dtl \-f load.dtl \-o shop.db \-T totals orders.csv
+$ dtl \-t totals \-O csv \-C id,customer,total shop.db
+id,customer,total
+1,ADA,10
+2,GRACE,120
+3,ADA,90
+.Ed
+.Pp
+Use a query, and write JSON:
+.Bd -literal -offset indent
+$ dtl \-O json\-lines shop.db \e
+    \-q \(aqSELECT customer, sum(total) AS total FROM totals GROUP BY customer\(aq
+{"customer":"ADA","total":100}
+{"customer":"GRACE","total":120}
+.Ed
+.Ss Transform much data
+Use all the processors but one:
+.Bd -literal -offset indent
+dtl \-j auto \-f load.dtl \-o clean.jsonl big.jsonl
+.Ed
+.Pp
+Use eight threads, with small batches because each record needs much work:
+.Bd -literal -offset indent
+dtl \-j 8 \-\-batch\-size 50 \-f load.dtl \-o shop.db \-T orders big.csv
+.Ed
+.Ss Work with other commands
+Change the sequence of words:
+.Bd -literal -offset indent
+$ echo \(aqAda Lovelace\(aq | dtl \-e \(aq$2 & ", " & $1\(aq
+Lovelace, Ada
+.Ed
+.Pp
+Read a file with colons:
+.Bd -literal -offset indent
+dtl \-u \-id : \-e \(aq[$1 $7]\(aq /etc/passwd
+.Ed
+.Pp
+Look at a log in JSON while a different program writes it:
+.Bd -literal -offset indent
+tail \-f app.log | dtl \-I json\-lines \-O unix \-e \(aq[$time $level $message]\(aq
+.Ed
+.Ss Use a transform file
+.Bd -literal -offset indent
+$ cat summary.dtl
+{
+    "out": {
+        "count": "(: length($people) :)",
+        "people": "(: map($people \(aqperson\(aq) :)"
+    },
+    "person": {
+        "label": "(: uc($item.name) :)",
+        "born": "(: $item.born :)"
+    }
+}
+$ dtl \-p 2 \-f summary.dtl people.json
+{
+  "count": 2,
+  "people": [
+    {
+      "label": "ADA",
+      "born": 1815
+    },
+    {
+      "label": "GRACE",
+      "born": 1906
+    }
+  ]
+}
+.Ed
+.Pp
+Check the file before you use it in a script:
+.Bd -literal -offset indent
+dtl \-\-validate summary.dtl > /dev/null && echo correct
+.Ed
+.Sh SEE ALSO
+.Xr awk 1 ,
+.Xr dtlr 1 ,
+.Xr sqlite3 1
+.Pp
+.Bl -tag -width "Website" -compact
+.It Website
+.Lk https://getdtl.org
+.It Helpers
+.Lk https://github.com/ionzero/dtl/blob/master/docs/helpers.md
+.El
+.Sh HISTORY
+DTL has been in production since 2013.
+Version 7 is the first that does not use JavaScript.
+It has the same options as the
+.Nm
+of DTL 6, but not
+.Fl Fl init ,
+which loaded JavaScript.
+.Sh AUTHORS
+.An Jay Kuri
+.Sh CAVEATS
+.Bl -bullet
+.It
+The values in CSV and plain text are text.
+A comparison uses the type of the first value, so
+.Ql $price > 100
+compares text, and is true for a price of 9.
+Write
+.Ql num($price) > 100 .
+Calculations always use numbers, and do not have this problem.
+.It
+If only one record gives a result, the JSON output is that result, and not a
+list with one item.
+Thus a CSV file with one row gives an object.
+If a different program reads the output, use
+.Fl O Cm json-lines .
+For CSV, you can also use
+.Fl m Cm all ,
+which always gives a list to the transform.
+.It
+If the full result is undefined, the output is the word
+.Ql undefined ,
+which is not correct JSON.
+With
+.Fl N ,
+it is
+.Ql null .
+.It
+The values for
+.Fl d
+and
+.Fl id
+are used as they are.
+For a tab,
+.Ql \et
+is not correct.
+Use
+.Ql $\(aq\et\(aq
+in
+.Xr bash 1
+and
+.Xr zsh 1 .
+.It
+Do not write to the file that you read.
+.Nm
+can empty it before it has read all of it.
+SQLite does not have this problem.
+.It
+.Nm
+has no limit on time or on the size of data.
+It keeps some formats in memory: refer to
+.Sx RECORDS .
+A transform cannot read files or use the network, but it can use much time and
+memory.
+Only one regex match has a limit, of 100 milliseconds.
+.El
+.Sh BUGS
+Send them to
+.Lk https://github.com/ionzero/dtl/issues

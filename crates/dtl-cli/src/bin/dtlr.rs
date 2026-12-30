@@ -19,13 +19,17 @@ const HELP: &str = "Usage: dtlr [options] [inputfile]
 
  -a                  - Load the file as a list, with rows of CSV as lists
  -I --input-type     - What the file is, if its name does not say: csv,
-                       csv-objects, json, json-lines, yaml or unix
+                       csv-objects, json, json-lines, yaml, unix or sqlite
+ -t --table <name>   - Load only this table of an SQLite file
+ -q --query <sql>    - Load the result of this query on an SQLite file
  -p                  - Print the input at the start
  -s                  - Skip the welcome and the suggestions
+ -H --no-history     - Do not save the lines that you type
  -V --version        - Show the version and exit
  -h --help           - Show this help and exit
 
-Lines are kept in ~/.dtlr_history, or the file that DTLR_HISTORY_FILE names.";
+Lines are saved in ~/.dtlr_history, or the file that DTLR_HISTORY_FILE names.
+If DTLR_HISTORY_FILE is empty, they are not saved.";
 
 #[derive(Default)]
 struct Args {
@@ -34,6 +38,9 @@ struct Args {
     as_list: bool,
     print_input: bool,
     is_quiet: bool,
+    table: Option<String>,
+    query: Option<String>,
+    no_history: bool,
 }
 
 /// Gives a message instead, and whether it is an error, if there is nothing to
@@ -48,11 +55,14 @@ fn read_args() -> Result<Args, (String, bool)> {
             "-a" | "--as-arrays" => args.as_list = true,
             "-p" | "--print-now" => args.print_input = true,
             "-s" | "--skip-suggestions" => args.is_quiet = true,
-            "-I" | "--input-type" => {
-                let value = words.next().ok_or((format!("{word} needs a value"), true))?;
-                // Checked as `dtl` does.
-                dtl_cli::args::parse([word, value.clone()]).map_err(|error| (error, true))?;
-                args.input_type = Some(value);
+            "-H" | "--no-history" => args.no_history = true,
+            "-I" | "--input-type" | "-t" | "--table" | "-q" | "--query" => {
+                // These are the same as in `dtl`.
+                let words = [Some(word), words.next()].into_iter().flatten();
+                let same = dtl_cli::args::parse(words).map_err(|error| (error, true))?;
+                args.input_type = same.input_type.or(args.input_type);
+                args.table = same.table.or(args.table);
+                args.query = same.query.or(args.query);
             }
             "--init" | "--init-file" => {
                 return Err((
@@ -66,6 +76,9 @@ fn read_args() -> Result<Args, (String, bool)> {
             _ if args.file.is_some() => return Err(("only one file can be loaded".into(), true)),
             _ => args.file = Some(word),
         }
+    }
+    if args.file.is_none() && (args.table.is_some() || args.query.is_some()) {
+        return Err(("-t and -q need an SQLite file".into(), true));
     }
     Ok(args)
 }
@@ -91,7 +104,13 @@ fn main() -> ExitCode {
         println!("Type an expression, or .help for help. Tab completes. Ctrl-D leaves.\n");
     }
     if let Some(file) = args.file {
-        let load = Load { file, input_type: args.input_type, as_list: args.as_list };
+        let load = Load {
+            file,
+            input_type: args.input_type,
+            as_list: args.as_list,
+            table: args.table,
+            query: args.query,
+        };
         if let Err(problem) = commands::load(&mut session, &screen, load) {
             eprintln!("dtlr: {problem}");
             return ExitCode::from(2);
@@ -110,7 +129,7 @@ fn main() -> ExitCode {
     // Ctrl-C stops an expression that is running, and not the program.
     let _ = ctrlc::set_handler(|| STOP.store(true, SeqCst));
     if std::io::stdin().is_terminal() {
-        interact(session, &screen)
+        interact(session, &screen, !args.no_history)
     } else {
         follow(&mut session, &screen);
         ExitCode::SUCCESS
@@ -138,13 +157,16 @@ fn follow(session: &mut Session, screen: &Screen) {
     }
 }
 
+/// Where the lines of other sessions are. An empty name means nowhere.
 fn history_file() -> Option<PathBuf> {
-    let named = std::env::var_os("DTLR_HISTORY_FILE").filter(|name| !name.is_empty());
-    let home = || std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"));
-    named.map(PathBuf::from).or_else(|| Some(PathBuf::from(home()?).join(".dtlr_history")))
+    if let Some(named) = std::env::var_os("DTLR_HISTORY_FILE") {
+        return Some(PathBuf::from(named)).filter(|file| !file.as_os_str().is_empty());
+    }
+    let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE"))?;
+    Some(PathBuf::from(home).join(".dtlr_history"))
 }
 
-fn interact(session: Session, screen: &Screen) -> ExitCode {
+fn interact(session: Session, screen: &Screen, saves_history: bool) -> ExitCode {
     let config =
         Config::builder().completion_type(CompletionType::List).auto_add_history(true).build();
     let session = Rc::new(RefCell::new(session));
@@ -176,6 +198,7 @@ fn interact(session: Session, screen: &Screen) -> ExitCode {
             Err(_) => break,
         }
     }
+    let history = history.filter(|_| saves_history);
     if let Some(problem) = history.and_then(|file| editor.save_history(&file).err()) {
         eprintln!("dtlr: cannot save the history: {problem}");
     }

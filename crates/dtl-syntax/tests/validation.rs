@@ -43,3 +43,35 @@ fn a_malformed_regex_is_an_error() {
     assert_eq!(report.errors[0].problem.message, "invalid regex /(/: unclosed");
     assert_eq!(report.errors[0].problem.column, 9);
 }
+
+#[test]
+fn validation_finds_the_old_names_of_index_and_all() {
+    let transforms = serde_json::json!({
+        "out": {
+            "inline": "(: map($rows '(: $index & $item :)') :)",
+            "inner": "(: map($rows \"(: grep($item '(: $all.0 == $item :)') :)\") :)",
+            "named": "(: [map($rows 'row') reduce($rows 'row')] :)",
+            "fields": "(: $index & $all & ($row -> 'other') :)",
+            "new": "(: map($rows '(: @index & length(@all) :)') :)"
+        },
+        "row": {"at": "(: $index :)", "name": "(: $item.name :)"},
+        "other": "(: $index :)"
+    });
+    let checks = dtl_syntax::Checks {
+        is_known_helper: &|name| dtl_syntax::is_builtin(name),
+        regex_problem: &|_, _| None,
+    };
+    let report = dtl_syntax::validate(&transforms, &checks);
+    assert!(report.is_valid());
+    let warnings = report.warnings.iter();
+    let warnings: Vec<_> =
+        warnings.map(|w| (w.path.as_str(), w.expression.trim(), w.problem.as_str())).collect();
+    assert_eq!(
+        warnings,
+        [
+            ("$.out.inline", "$index & $item", "$index is deprecated, use @index"),
+            ("$.out.inner", "$all.0 == $item", "$all is deprecated, use @all"),
+            ("$.row.at", "$index", "$index is deprecated, use @index"),
+        ]
+    );
+}

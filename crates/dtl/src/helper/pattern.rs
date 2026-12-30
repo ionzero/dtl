@@ -170,7 +170,7 @@ impl Context<'_> {
     /// Gives `None` if the value cannot be searched for.
     pub fn search(&self, value: &Value) -> Result<Option<Search>, Error> {
         if let Value::Regex(regex) = value {
-            let compiled = self.run.engine.regex(&regex.pattern, &regex.flags)?;
+            let compiled = self.run.desk.regex(&regex.pattern, &regex.flags)?;
             return Ok(Some(Search::Regex(compiled)));
         }
         if let Value::Array(parts) = value {
@@ -188,7 +188,7 @@ impl Context<'_> {
     }
 
     pub fn pattern(&self, pattern: &str, flags: &str) -> Result<Option<Search>, Error> {
-        match self.run.engine.regex(pattern, flags) {
+        match self.run.desk.regex(pattern, flags) {
             Ok(compiled) => Ok(Some(Search::Regex(compiled))),
             Err(Error::Regex { .. }) => Ok(None),
             Err(other) => Err(other),

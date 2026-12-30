@@ -14,6 +14,9 @@ name = "dtl_cli"
 [dependencies]
 ctrlc = "3"
 dtl = { package = "dtl-rs", version = "7.0.0", path = "../dtl" }
+mimalloc = { version = "0.1", default-features = false }
+# With its own copy of SQLite, so that it is the same everywhere.
+rusqlite = { version = "0.44", features = ["bundled"] }
 rustyline = { version = "19", features = ["derive"] }
 saphyr-parser = "0.4"
 serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }

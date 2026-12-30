@@ -13,6 +13,8 @@ pub enum Format {
     Yaml,
     /// Words on lines, as the usual Unix commands write.
     Unix,
+    /// Rows of a table, as objects.
+    Sqlite,
 }
 
 #[derive(Debug, PartialEq)]
@@ -38,6 +40,35 @@ impl Plan {
     pub fn input_is_one_document(&self) -> bool {
         !matches!(self.input, Format::JsonLines | Format::Unix)
     }
+
+    /// Whether each result becomes text that does not depend on the others.
+    pub fn writes_text_for_each(&self) -> bool {
+        self.write_each && self.output != Format::Sqlite
+    }
+
+    /// Finds options about tables that do not fit the formats.
+    pub fn check_tables(&self, args: &Args) -> Result<(), String> {
+        let wants_input = args.table.is_some() || args.query.is_some();
+        let has_file = |file: &Option<String>, stream: &str| {
+            file.as_deref().is_some_and(|file| file != stream)
+        };
+        let problem = if self.input != Format::Sqlite && wants_input {
+            "-t and -q are for SQLite, and the input is not SQLite"
+        } else if self.input == Format::Sqlite && !has_file(&args.input, "-") {
+            "SQLite can only be read from a file, not from standard input"
+        } else if args.table.is_some() && args.query.is_some() {
+            "use a table (-t) or a query (-q), not both"
+        } else if self.output != Format::Sqlite && args.output_table.is_some() {
+            "-T is for SQLite, and the output is not SQLite"
+        } else if self.output == Format::Sqlite && !has_file(&args.output_file, "stdout") {
+            "SQLite can only be written to a file: name it with -o"
+        } else if self.output == Format::Sqlite && args.output_table.is_none() {
+            "name the table to write to with -T"
+        } else {
+            return Ok(());
+        };
+        Err(problem.to_string())
+    }
 }
 
 fn named(name: &str) -> Option<Format> {
@@ -48,6 +79,7 @@ fn named(name: &str) -> Option<Format> {
         "json-lines" => Format::JsonLines,
         "yaml" => Format::Yaml,
         "unix" => Format::Unix,
+        "sqlite" => Format::Sqlite,
         _ => return None,
     })
 }
@@ -61,6 +93,7 @@ fn by_extension(file: &str) -> Option<(Format, &'static str)> {
         "tsv" => (Format::CsvObjects, "\t"),
         "yaml" | "yml" => (Format::Yaml, ","),
         "unix" => (Format::Unix, " "),
+        "db" | "sqlite" | "sqlite3" => (Format::Sqlite, ","),
         _ => return None,
     })
 }
@@ -90,7 +123,7 @@ pub fn plan(args: &Args, to_terminal: bool) -> Plan {
         None => input == Format::Json,
     };
     let write_each = match output {
-        Format::JsonLines | Format::Unix => true,
+        Format::JsonLines | Format::Unix | Format::Sqlite => true,
         Format::Csv | Format::CsvObjects => args.columns.is_some(),
         Format::Json | Format::Yaml => false,
     };

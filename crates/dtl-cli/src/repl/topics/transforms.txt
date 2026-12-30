@@ -1,9 +1,9 @@
 Some helpers run an expression on every item of a list. It goes in quotes,
-between (: and :). It sees $item, $index and $all.
+between (: and :). It sees $item, @index and @all.
 
 data: {"people": [{"name": "Ada", "age": 36}, {"name": "Alan", "age": 41}]}
 > map($people '(: $item.name :)')
-> map($people '(: $index & `: ` & $item.name :)')
+> map($people '(: @index & `: ` & $item.name :)')
 > grep($people '(: $item.age > 40 :)')
 > reduce($people '(: $memo + $item.age :)' 0)
 

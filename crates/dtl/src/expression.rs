@@ -18,7 +18,7 @@ impl Context<'_> {
             }
             Expr::Text { value } => Value::Text(value.clone()),
             Expr::Regex { pattern, flags } => {
-                self.run.engine.regex(pattern, flags)?;
+                self.run.desk.regex(pattern, flags)?;
                 Value::Regex(Arc::new(Regex { pattern: pattern.clone(), flags: flags.clone() }))
             }
             Expr::Variable { internal: false, path } => {
@@ -203,7 +203,7 @@ impl Context<'_> {
         else {
             return Ok(Value::Undefined);
         };
-        let regex = self.run.engine.regex(&regex.pattern, &regex.flags)?;
+        let regex = self.run.desk.regex(&regex.pattern, &regex.flags)?;
         Ok(regex.is_match(self.run, &text)?.into())
     }
 }

@@ -136,6 +136,28 @@ static void remember(void *data, const char *label, size_t length, const dtl_val
     sprintf(data, "%.*s=%d", (int)length, label, (int)number);
 }
 
+static void remember_advice(void *data, const char *advice, size_t length) {
+    sprintf(data, "%.*s", (int)length, advice);
+}
+
+static void advice_and_threads(void) {
+    dtl_engine *engine = dtl_engine_new();
+    dtl_options *options = dtl_options_new(engine);
+    char seen[100] = "";
+    const char *sum = "(: reduce(map(1..5000 '(: $item * 2 :)') '(: $memo + $item :)' 0) :)";
+
+    dtl_options_set_warn(options, remember_advice, seen);
+    EXPECT(engine, "[5]", "(: map($. '(: $index :)') :)", options, "[0]");
+    CHECK(!strcmp(seen, "$index is deprecated, use @index: (: $index :)"));
+
+    CHECK(dtl_options_set(options, DTL_THREADS, 4) && dtl_options_set(options, DTL_BATCH_SIZE, 10));
+    EXPECT(engine, "1", sum, options, "25005000");
+    CHECK(dtl_engine_set(engine, DTL_THREADS, 2));
+    EXPECT(engine, "1", sum, NULL, "25005000");
+    dtl_options_free(options);
+    dtl_engine_free(engine);
+}
+
 static void running(void) {
     dtl_engine *engine = dtl_engine_new();
     dtl_options *options = dtl_options_new(engine);
@@ -349,6 +371,7 @@ int main(void) {
     values();
     mistakes();
     running();
+    advice_and_threads();
     named_transforms_and_validation();
     helpers();
     stopping();

@@ -59,3 +59,61 @@ fn internal_values_are_there_when_asked_for() {
     let nested = "(: map([[5]] \"(: map($item '(: [@index $item] :)') :)\") :)";
     assert_eq!(run(json!(nested)).unwrap(), json!([[[0, 5]]]));
 }
+
+/// Runs a transform, and gives the warnings too.
+fn run_with_warnings(engine: &Engine, input: Json, transforms: Json) -> (Json, Vec<String>) {
+    let warnings = std::sync::Mutex::new(Vec::new());
+    let warn = |advice: &str| warnings.lock().unwrap().push(advice.to_string());
+    let options = Options { warn: &warn, ..Options::default() };
+    let result = engine.apply(&from_json(input), &from_json(transforms), None, &options).unwrap();
+    (to_json(&result).unwrap_or_default(), warnings.into_inner().unwrap())
+}
+
+#[test]
+fn old_names_work_and_give_a_warning() {
+    let engine = Engine::new();
+    let list = json!(["a", "b"]);
+    let old = json!("(: map($. '(: $index & length($all) & $item :)') :)");
+    let advice =
+        "$index and $all are deprecated, use @index and @all: (: $index & length($all) & $item :)";
+    let expected = (json!(["02a", "12b"]), vec![advice.to_string()]);
+    assert_eq!(run_with_warnings(&engine, list.clone(), old.clone()), expected);
+    // Once is enough.
+    assert_eq!(run_with_warnings(&engine, list.clone(), old).1, Vec::<String>::new());
+
+    // In an object there can be several expressions, and only some use the old names.
+    let template = json!({
+        "out": "(: map($. 'row') :)",
+        "row": {"at": "(: $index :)", "item": "(: $item :)", "new": ["(: @index :)", "(: $all.0 :)"]}
+    });
+    let rows = json!([
+        {"at": 0, "item": "a", "new": [0, "a"]},
+        {"at": 1, "item": "b", "new": [1, "a"]}
+    ]);
+    let advice = [
+        "$index is deprecated, use @index: (: $index :)",
+        "$all is deprecated, use @all: (: $all.0 :)",
+    ];
+    assert_eq!(
+        run_with_warnings(&engine, list, template),
+        (rows, advice.map(String::from).to_vec())
+    );
+}
+
+#[test]
+fn a_field_that_has_an_old_name_gives_no_warning() {
+    let engine = Engine::new();
+    let input = json!({"index": 5, "all": [2, 1], "rows": [{"index": 7}]});
+    for (source, expected) in [
+        ("$index + $all.0", json!(7)),
+        ("map($rows '(: $item.index :)')", json!([7])),
+        ("$rows.0 -> '(: $index :)'", json!(7)),
+        ("sort_by($rows '(: $index :)').0.index", json!(7)),
+        // All of the input has the old names in it, and what uses it is not known.
+        ("map([1] '(: $. :)')", json!([{"index": 0, "all": [1], "item": 1}])),
+        ("map([1] \"(: transform('(: $index :)') :)\")", json!([0])),
+    ] {
+        let result = run_with_warnings(&engine, input.clone(), json!(format!("(: {source} :)")));
+        assert_eq!(result, (expected, vec![]), "{source}");
+    }
+}

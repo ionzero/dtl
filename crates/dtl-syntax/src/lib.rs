@@ -7,11 +7,13 @@ pub mod ast;
 mod builtins;
 mod error;
 mod grammar;
+mod uses;
 mod validate;
 
 pub use ast::Expr;
 pub use builtins::is_builtin;
 pub use error::ParseError;
+pub use uses::{Uses, ITEM_HELPERS};
 pub use validate::{validate, Checks, Problem, Report};
 
 use grammar::dtl;

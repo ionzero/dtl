@@ -1,3 +1,4 @@
+use crate::desk::Desk;
 use crate::{Engine, Error, Options, Settings};
 use dtl_values::host::{Source, Stop};
 use dtl_values::{Coercer, Value};
@@ -9,9 +10,10 @@ use std::time::Instant;
 /// One call to `apply()`.
 pub(crate) struct Run<'e> {
     pub engine: &'e Engine,
+    pub desk: &'e Desk,
     pub options: &'e Options<'e>,
     pub settings: Settings,
-    input_size: usize,
+    pub input_size: usize,
     /// The input, if it stays with the host.
     pub source: Option<Arc<Source>>,
     /// How many transforms are running inside each other.
@@ -42,12 +44,17 @@ pub struct Context<'r> {
 }
 
 impl<'e> Run<'e> {
-    pub fn new(engine: &'e Engine, options: &'e Options<'e>, input: &Value) -> Self {
+    pub fn new(
+        engine: &'e Engine,
+        desk: &'e Desk,
+        options: &'e Options<'e>,
+        input: &Value,
+    ) -> Self {
         let settings = options.settings.unwrap_or(engine.settings);
         let deadline = settings.time_limit.and_then(|limit| Instant::now().checked_add(limit));
         let input_size = input.size();
         let depth = Cell::new(0);
-        Run { engine, options, settings, input_size, source: None, depth, deadline }
+        Run { engine, desk, options, settings, input_size, source: None, depth, deadline }
     }
 
     /// The size of the input, which the limits on size make room for. If it stays
@@ -86,6 +93,13 @@ impl<'e> Run<'e> {
         Error::TimeLimit { limit: self.settings.time_limit.unwrap_or_default() }
     }
 
+    /// Gives the host some advice, if it has not had it already.
+    pub fn warn(&self, advice: &str) {
+        if self.engine.is_new_warning(advice) {
+            (self.options.warn)(advice);
+        }
+    }
+
     /// The time zone the host chose, if it did.
     pub fn timezone(&self) -> Option<&str> {
         self.options.timezone.or(self.engine.timezone.as_deref())
@@ -98,7 +112,8 @@ impl Context<'_> {
         Coercer { tetchy: self.run.settings.tetchy }
     }
 
-    /// The input the current expression sees as `$.`.
+    /// The input the current expression sees as `$.`. In an expression for each item of a
+    /// list, this has only what the expression itself uses.
     pub fn input(&self) -> &Value {
         &self.scope.input
     }

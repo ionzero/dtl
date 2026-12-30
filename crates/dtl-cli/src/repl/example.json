@@ -1,0 +1,15 @@
+{
+    "order": 1042,
+    "date": "2026-11-05",
+    "paid": true,
+    "customer": {
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "address": { "city": "London", "country": "UK" }
+    },
+    "items": [
+        { "name": "Notebook", "price": 4.5, "quantity": 3, "tags": ["paper", "office"] },
+        { "name": "Fountain pen", "price": 32, "quantity": 1, "tags": ["writing", "gift"] },
+        { "name": "Ink", "price": 8.25, "quantity": 2, "tags": ["writing"] }
+    ]
+}

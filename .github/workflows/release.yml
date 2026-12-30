@@ -88,8 +88,9 @@ jobs:
       - run: cargo build --locked --release --package dtl-cli
       - name: Pack the commands
         run: |
+          python crates/dtl-c/notices.py dtl-cli > THIRD-PARTY.txt
           Compress-Archive -DestinationPath "dtl-tools-$($env:GITHUB_REF_NAME.TrimStart('v'))-windows-x86_64.zip" `
-            -Path target/release/dtl.exe, target/release/dtlr.exe, LICENSE
+            -Path target/release/dtl.exe, target/release/dtlr.exe, LICENSE, THIRD-PARTY.txt
       - uses: actions/upload-artifact@v7
         with:
           name: windows

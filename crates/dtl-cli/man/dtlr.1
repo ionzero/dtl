@@ -1,0 +1,379 @@
+.\" The manual of dtlr. Read it with: man ./dtlr.1
+.\"
+.\" Refer to dtl.1 for how to write examples.
+.Dd December 30, 2026
+.Dt DTLR 1
+.Os DTL
+.Sh NAME
+.Nm dtlr
+.Nd look at data and try DTL expressions
+.Sh SYNOPSIS
+.Nm
+.Op Fl aHps
+.Op Fl I Ar format
+.Op Fl t Ar table | Fl q Ar query
+.Op Ar file
+.Nm
+.Fl h | V
+.Sh DESCRIPTION
+.Nm
+loads a file with data, and shows the result of each expression that you type.
+Use it to look at data, to make a transform for
+.Xr dtl 1
+or for a program, and to learn DTL, the Data Transformation Language.
+.Pp
+.Ar file
+can be JSON, JSON lines, YAML, CSV, SQLite or plain text.
+Its name selects the format, as in
+.Xr dtl 1 .
+.Nm
+loads all of the file: CSV becomes a list with an object for each row, and
+plain text becomes a
+list with a list for each line.
+An SQLite database becomes an object with each table as a field, and
+.Fl t
+or
+.Fl q
+selects only a part of it.
+.Pp
+Without a file,
+.Nm
+starts with an example: an order with a customer and a list of items.
+You can thus try expressions immediately.
+.Pp
+A line that starts with a dot and a letter is a command.
+All other lines are expressions, and the tags
+.Ql (:
+and
+.Ql :)
+are not necessary:
+.Bd -literal -offset indent
+DTL> $people.0.name
+"Ada"
+DTL> map($people \(aq(: $item.born :)\(aq)
+[
+    1815,
+    1906
+]
+.Ed
+.Pp
+Expressions do not change the input, and
+.Nm
+does not change the file.
+To put a result in a file, use
+.Ic .save .
+.Sh OPTIONS
+.Bl -tag -width Ds
+.It Fl I Ar format , Fl Fl input-type Ar format
+The format of the file, if its name does not select the correct one:
+.Cm json , json-lines , yaml , csv , csv-objects , unix
+or
+.Cm sqlite .
+Refer to
+.Xr dtl 1 .
+.It Fl t Ar table , Fl Fl table Ar table
+Load only this table of an SQLite database.
+.It Fl q Ar query , Fl Fl query Ar query
+Load the result of this query on an SQLite database.
+The query cannot change the database.
+.It Fl H , Fl Fl no-history
+Do not save the lines that you type.
+Use this if they can contain sensitive data.
+The Up key and Ctrl-R find the lines of this session, and those that were saved
+before.
+.It Fl a , Fl Fl as-arrays
+Load the file as a list.
+Each row of a CSV file is a list, and the first row is data.
+Other data that is not a list goes into a list as its only item.
+.It Fl p , Fl Fl print-now
+Show the input at the start.
+.It Fl s , Fl Fl skip-suggestions
+Do not show the welcome text and the expressions to try.
+.It Fl h , Fl Fl help
+Show a summary of the options.
+.It Fl V , Fl Fl version
+Show the version.
+.El
+.Sh COMMANDS
+.Ss Input
+.Bl -tag -width Ds
+.It Ic .load Ar file
+Load a different file.
+.Ql \(ti/
+at the start is the home directory.
+.It Ic .loada Ar file
+Load a file as a list, as with
+.Fl a .
+.It Ic .reload
+Load the same file again, for example after a change.
+.It Ic .i Op Cm full
+Show the input.
+.Ic .input
+is the same.
+.It Ic .shape Op Ar expression
+Show the fields of the input, with their types and an example of each.
+With an expression, run it and show the shape of its result.
+This is the best way to start with data that you do not know.
+.It Ic .try
+Show some expressions for this input.
+.It Ic .use Op Ar expression
+Make the last result the new input.
+With an expression, run it and use its result.
+To go back, use
+.Ic .reload .
+.El
+.Ss Results
+.Bl -tag -width Ds
+.It Ic .view
+Show the full result in a pager.
+On a terminal,
+.Nm
+shows only the first 100 lines of a result, and
+.Ic .i Cm full
+or
+.Ic .view
+shows all of it.
+.It Ic .save Ar file
+Write the last result to a file.
+The name of the file selects the format:
+.Pa .json , .jsonl , .yaml , .csv , .tsv
+or
+.Pa .unix .
+To write to SQLite, use
+.Xr dtl 1 .
+.Sy If the file is already there, dtlr replaces it and does not ask .
+.El
+.Ss Transforms
+.Bl -tag -width Ds
+.It Ic .t
+Show the current transform: the last expression, or the transforms from
+.Ic .import .
+.It Ic .edit
+Change the current transform in your editor, and run it.
+.It Ic .edit Cm input
+Change the input in your editor.
+The file does not change.
+During the edit, the data is in a temporary file that only you can read.
+.It Ic .import Ar file
+Load a file with transforms, and run it.
+After that, your expressions can use the transforms in it by name, for example
+.Ql map($people \(aqperson\(aq) .
+.It Ic .clear
+Remove the input, the transform and the result.
+.El
+.Ss Help
+.Bl -tag -width Ds
+.It Ic .help
+Show the commands and the subjects.
+.It Ic .help Ar word
+Explain a helper, an operator or a subject, with examples:
+.Ql .help map ,
+.Ql .help && ,
+.Ql .help dates .
+If there is no such subject,
+.Nm
+searches for the word in all of the help.
+.It Ic .helpers
+Show the names of all the helpers.
+.It Ic .exit , .quit
+Leave.
+.El
+.Sh KEYS
+.Bl -tag -width "Ctrl-R"
+.It Tab
+Complete the name of a field, a helper, a command, a subject or a file.
+After
+.Ql $
+or a dot, Tab shows the fields that are there in your data.
+.It Enter
+Run the expression.
+If a bracket or a quotation mark is open, the expression continues on the next
+line.
+An empty line stops that.
+.Pp
+On an empty line, run the current transform again.
+This is useful after
+.Ic .load
+or
+.Ic .use .
+.It Up , Down
+Go through the lines that you typed before.
+.It Ctrl-R
+Search in those lines.
+.It Ctrl-C
+Stop an expression that takes too much time, or remove the line.
+.It Ctrl-D
+Leave.
+.El
+.Pp
+While you type the arguments of a helper,
+.Nm
+shows how to use it.
+.Sh ENVIRONMENT
+.Bl -tag -width Ds
+.It Ev DTLR_HISTORY_FILE
+The file for the lines that you typed.
+The default is
+.Pa \(ti/.dtlr_history .
+.Pp
+.Sy If this is set but empty, dtlr does not save the lines .
+It also does not read the lines of other sessions.
+To set this for all sessions, put this line in the start file of your shell:
+.Bd -literal -offset indent
+export DTLR_HISTORY_FILE=
+.Ed
+.It Ev VISUAL , EDITOR
+The editor for
+.Ic .edit .
+.Nm
+uses
+.Ev VISUAL
+first.
+The value can have options, for example
+.Ql code \-\-wait .
+The default is
+.Xr vi 1 .
+.It Ev PAGER
+The pager for
+.Ic .view .
+The default is
+.Ql less \-R .
+.It Ev NO_COLOR
+If this is there,
+.Nm
+does not use color.
+.It Ev TZ
+The time zone for dates that do not have one, for example
+.Ql America/Denver .
+.El
+.Sh FILES
+.Bl -tag -width Ds
+.It Pa \(ti/.dtlr_history
+The lines that you typed.
+Expressions can contain data, so this file can contain data also.
+Only you can read it.
+Use
+.Fl H
+or an empty
+.Ev DTLR_HISTORY_FILE
+if you do not want it.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width Ds -compact
+.It 0
+You left
+.Nm .
+Errors in expressions do not change this.
+.It 1
+The options are incorrect.
+.It 2
+.Nm
+cannot load the file from the command line.
+.El
+.Sh EXAMPLES
+These examples use this file:
+.Bd -literal -offset indent
+$ cat people.json
+{"people": [
+    {"name": "Ada", "born": 1815, "tags": ["math"]},
+    {"name": "Grace", "born": 1906, "tags": ["navy", "cobol"]}
+]}
+.Ed
+.Ss Explore a file
+.Bd -literal -offset indent
+DTL> .shape
+object
+  people  array of 2
+    name  string  "Ada"
+    born  number  1815
+    tags  array of 1 to 2
+      each: string  "math"
+DTL> .use $people
+Input data: array of 2 items
+DTL> grep($. \(aq(: $item.born > 1900 :)\(aq)
+[
+    {
+        "name": "Grace",
+        "born": 1906,
+        "tags": [
+            "navy",
+            "cobol"
+        ]
+    }
+]
+DTL> .save grace.csv
+Saved in grace.csv
+.Ed
+.Ss Read the help from a shell
+If the input is not a terminal,
+.Nm
+does what each line says, and stops.
+Thus you can read about a helper without a session:
+.Bd -literal -offset indent
+$ echo \(aq.help join\(aq | dtlr \-s
+
+join( $array $separator )
+
+  Joins the items into one text, with the separator between them. The
+  separator is a comma if none is given. Missing items are empty, and an item
+  that cannot be text makes the result undefined.
+
+  Returns: A string containing the elements of the array joined with
+  \(ga$separator\(ga.
+
+  join([\(aqa\(aq \(aqb\(aq \(aqc\(aq] \(aq\-\(aq)                      => "a\-b\-c"
+
+.Ed
+.Pp
+Get a description of a file in the same way:
+.Bd -literal -offset indent
+$ echo \(aq.shape\(aq | dtlr \-s people.json
+Input data: object with 1 fields
+object
+  people  array of 2
+    name  string  "Ada"
+    born  number  1815
+    tags  array of 1 to 2
+      each: string  "math"
+.Ed
+.Sh SEE ALSO
+.Xr dtl 1 ,
+.Xr less 1
+.Pp
+.Bl -tag -width "Website" -compact
+.It Website
+.Lk https://getdtl.org
+.It Helpers
+.Lk https://github.com/ionzero/dtl/blob/master/docs/helpers.md
+.El
+.Sh HISTORY
+DTL has been in production since 2013.
+Version 7 is the first that does not use JavaScript.
+It has all the commands of the
+.Nm
+of DTL 6, and
+.Ic .shape ,
+.Ic .try
+and
+.Ic .view
+are new.
+.Sh AUTHORS
+.An Jay Kuri
+.Sh CAVEATS
+.Nm
+loads the full file into memory, and all the tables of a database if there is no
+.Fl t
+or
+.Fl q .
+For very large files, use
+.Xr dtl 1 .
+.Pp
+In scripts, use
+.Xr dtl 1
+also.
+.Nm
+writes the errors of expressions to standard output, and its exit status does
+not show them.
+.Sh BUGS
+Send them to
+.Lk https://github.com/ionzero/dtl/issues

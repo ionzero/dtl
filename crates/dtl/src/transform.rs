@@ -67,7 +67,7 @@ impl Run<'_> {
         }
     }
 
-    fn find(&self, transforms: &Value, name: Option<&str>) -> Result<Value, Error> {
+    pub fn find(&self, transforms: &Value, name: Option<&str>) -> Result<Value, Error> {
         let Some(name) = name else {
             return Ok(match transforms {
                 Value::Object(named) => named.get("out").unwrap_or_else(|| transforms.clone()),
@@ -85,7 +85,7 @@ impl Run<'_> {
         }
         // The name may be a path into the transforms, such as `parts.header`.
         // Text that cannot be a path names nothing.
-        let Ok(path) = self.engine.parse(&format!("${name}")) else {
+        let Ok(path) = self.desk.parse(&format!("${name}")) else {
             return Ok(Value::Undefined);
         };
         let scope = Scope {
@@ -93,16 +93,16 @@ impl Run<'_> {
             internal: Internal::new(),
             transforms: Value::Undefined,
         };
-        Context { run: self, scope: &scope, given: 0 }.evaluate(&path)
+        Context { run: self, scope: &scope, given: 0 }.evaluate(&path.tree)
     }
 
     /// Copies a transform, replacing each `(: ... :)` with its result.
-    fn fill(&self, scope: &Scope, transform: &Value) -> Result<Value, Error> {
+    pub fn fill(&self, scope: &Scope, transform: &Value) -> Result<Value, Error> {
         match transform {
             Value::Text(text) => match dtl_syntax::extract(text) {
                 Some(source) => {
-                    let expression = self.engine.parse(source)?;
-                    Context { run: self, scope, given: 0 }.evaluate(&expression)
+                    let expression = self.desk.parse(source)?;
+                    Context { run: self, scope, given: 0 }.evaluate(&expression.tree)
                 }
                 None => Ok(transform.clone()),
             },

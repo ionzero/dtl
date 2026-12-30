@@ -41,7 +41,7 @@ fn rows(value: &Value) -> Vec<Value> {
 }
 
 /// A field by its name, or by a path such as `address.city`.
-fn find(row: &Value, column: &str) -> Value {
+pub fn find(row: &Value, column: &str) -> Value {
     let field = |value: &Value, key: &str| match value {
         Value::Object(fields) => fields.get(key),
         Value::Array(items) => key.parse().ok().and_then(|at| items.get(at)),

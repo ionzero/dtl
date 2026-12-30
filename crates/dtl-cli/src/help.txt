@@ -1,5 +1,8 @@
 Usage: dtl [options] inputfile
 
+Converts data between formats, transforms it in bulk, and moves it between
+files and SQLite databases (ETL). See also: man dtl
+
   -e --execute '$.'     - provide transform on command line
   -f --transform-file   - Load transform from file
   -n --transform        - name of transform to use (default to "out")
@@ -28,6 +31,8 @@ Usage: dtl [options] inputfile
      - yaml             - input file is yaml
      - unix             - input data is whitespace separated plaintext
                           like standard unix cli tools
+     - sqlite           - input file is an SQLite database, turn each row
+                          into an object (default for .db, .sqlite, .sqlite3)
 
   -O --output-type     - type of output to produce
      - auto            - default - decide by the name of the output file, and
@@ -40,9 +45,25 @@ Usage: dtl [options] inputfile
      - json-lines      - produce multiple json, one to a line
      - yaml            - produce yaml
      - unix            - produce space separated values
+     - sqlite          - add rows to a table in an SQLite database. Needs -o
+                         and -T
 
   -u --unix            - take unix-style plaintext as input, produce plaintext
                          unix mode is the default if taking input on stdin
+
+  -t --table <name>    - Read this table of an SQLite database. Not needed if
+                         it has only one table
+  -q --query <sql>     - Read the result of this query on an SQLite database
+  -T --output-table <name> - Add the results to this table of the SQLite
+                         database that -o names. Makes the database and the
+                         table if they are not there. Adds all rows, or none
+
+  -j --threads <n>     - Use n threads, or one less than there are processors
+                         with auto (default is 1). They divide the records,
+                         and long lists inside a record. The output stays the
+                         same
+  --batch-size <n>     - How many records or items a thread does at a time
+                         (default is 1000)
 
   -C --csv-columns     - When producing CSV data, use the provided columns and
                          order to produce the CSV. Will output a header with
@@ -51,6 +72,7 @@ Usage: dtl [options] inputfile
                          matching keys in the output objects. If the results
                          are arrays, the columns are assumed to be correct and
                          this serves only to create the header line.
+                         For SQLite, these are the columns to fill.
 
   -S --skipheader      - When outputting CSV, do not output a header line
 

@@ -91,6 +91,7 @@ version. The first two numbers must stay the same as those of DTL.
 | File | Function |
 | --- | --- |
 | `engine.rs` | `Engine`: programs start here |
+| `desk.rs`, `parallel.rs` | The threads: what each of them has, how many there can be, and how they divide a list |
 | `options.rs` | The settings, and all that a host can give to a run |
 | `size.rs` | The limits on size |
 | `transform.rs` | Finds the correct transform, and makes its output |
@@ -159,11 +160,14 @@ version. The first two numbers must stay the same as those of DTL.
 | `bin/dtl.rs`, `bin/dtlr.rs` | The two programs |
 | `failure.rs`, `transform.rs` | The errors, and how to read a transform file |
 | `args.rs`, `help.txt` | The command line |
+| `man/` | The manual pages. `tests/manual.rs` runs their examples, and makes sure that all the options are there |
 | `plan.rs` | Finds the correct formats from the options and the file names |
+| `job.rs` | Transforms one record |
+| `run.rs`, `threads.rs` | Run a job on one thread or on many, and keep the sequence |
 | `stream.rs` | Standard input and output, and output files |
-| `input/` | Readers: lines and JSON in `mod.rs`, then `csv.rs`, `yaml.rs` and `json5.rs` |
-| `output/` | Writers: `json.rs`, `csv.rs`, `unix.rs` and `yaml/` |
-| `repl/session.rs`, `commands.rs` | The data that `dtlr` keeps, and its commands |
+| `input/` | Readers: lines and JSON in `mod.rs`, then `csv.rs`, `yaml.rs`, `json5.rs` and `sqlite.rs`. `source.rs` opens the input |
+| `output/` | Writers: `json.rs`, `csv.rs`, `unix.rs`, `yaml/` and `sqlite.rs` |
+| `repl/session.rs`, `commands.rs` | The data that `dtlr` keeps, and its commands. `example.json` is the first input |
 | `repl/complete.rs`, `place.rs`, `editor.rs` | The Tab key, hints and the input line |
 | `repl/help.rs`, `similar.rs`, `topics.rs`, `topics/` | The help. The text about each helper is in `dtl`, in `helper/docs.json` |
 | `repl/shape.rs`, `suggest.rs`, `show.rs` | Show data, results and expressions to try |

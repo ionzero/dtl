@@ -21,11 +21,12 @@ fn says(args: &[&str], lines: &[&str], expected: &str) {
 
 #[test]
 fn runs_expressions_on_the_data() {
-    says(&[], &["$greeting & ', ' & $recipient"], "\"Hello, world\"");
+    says(&[], &["$customer.name & ', ' & $customer.address.city"], "\"Ada Lovelace, London\"");
+    says(&[], &["reduce($items '(: $memo + $item.price * $item.quantity :)' 0)"], "62");
     says(&["o.json"], &["$b + 1", "$zz"], "Input data: object with 6 fields\n2\nundefined");
     // An empty line runs the last expression again, on the new input.
     let again = ["length($.)", ".load a.json", ""];
-    says(&[], &again, "2\nInput data: array of 2 items\n2");
+    says(&[], &again, "5\nInput data: array of 2 items\n2");
 }
 
 #[test]
@@ -143,4 +144,27 @@ fn the_welcome_suggests_things_that_work() {
         let output = dtlr(&["-s", "a.json"], &[expression]).output;
         assert!(!output.contains("undefined") && !output.contains('^'), "{expression}: {output}");
     }
+}
+
+#[test]
+fn loads_databases() {
+    let folder = std::env::temp_dir().join(format!("dtlr-sqlite-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let file = folder.join("x.db");
+    let connection = rusqlite::Connection::open(&file).unwrap();
+    connection
+        .execute_batch("CREATE TABLE a (n); INSERT INTO a VALUES (1), (2); CREATE TABLE b (t)")
+        .unwrap();
+    let file = file.to_str().unwrap();
+    let all = "Input data: object with 2 fields";
+    says(&[file], &["length($a)", "length($b)"], &format!("{all}\n2\n0"));
+    says(&[], &[&format!(".load {file}"), "$a.1.n"], &format!("{all}\n2"));
+    let two = "Input data: array of 2 items";
+    says(&["-t", "a", file], &["$.1.n"], &format!("{two}\n2"));
+    says(&["-q", "SELECT n * 2 AS m FROM a", file], &["$.1.m"], &format!("{two}\n4"));
+    assert_eq!(dtlr(&["-t", "nope", file], &[]).code, 2);
+    assert_eq!(dtlr(&["-t", "a"], &[]).code, 1);
+    let result = dtlr(&["-s"], &[&format!(".save {file}")]);
+    assert!(result.output.contains("use the dtl command"), "{}", result.output);
+    std::fs::remove_dir_all(folder).unwrap();
 }

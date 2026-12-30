@@ -264,7 +264,7 @@ Parsing and caching happen inside `apply()`.
 
 - A transform is a string, array or object. Values are processed; object keys are copied as they are.
 - Helpers such as `map()` and `grep()` take a transform as an argument: an expression string or the name of another transform.
-- Inside them, `$item`, `$index` and `$all` hold the current item, its index or key, and the whole collection.
+- Inside them, `$item`, `@index` and `@all` hold the current item, its index or key, and the whole collection. The old names `$index` and `$all` still work, but are deprecated: the host gets a warning, and a later version will not have them.
 - `map()` on an object visits keys in code point order. `keys()` returns them in insertion order.
 
 ### Order of work
@@ -273,7 +273,7 @@ A helper that runs a transform on each item, such as `map()`, `grep()`, `group()
 
 - **Errors:** if several items would stop the transform, the error is that of the first one in the list.
 - **`debug()`** may show items in another order.
-- **Threads:** an engine uses one thread for each run, unless the host turns on a setting that allows more. The result is the same either way.
+- **Threads:** an engine uses one thread for each run, unless the host sets `threads`. Then `map()`, `grep()`, `group()` and `sort_by()` divide a list that is longer than `batch_size`. The result, and which error is reported, are the same either way. Only `debug()` can show items in another order.
 
 The short form `$data -> name` applies a transform to a value. The right side can be a transform name or an expression string, and `->` applies to the whole arithmetic expression on its left: a sum is added up first, then transformed.
 
@@ -507,6 +507,7 @@ Most changes remove JavaScript behavior that was never part of the language desi
 | repeat(0 5 ...) | undefined | 5, the input |
 | substr(‘hello’ (0 - 3)) | “hello” | “llo” |
 | join(\[‘a’ \[1\]\] ‘-’) | “a-1” | undefined |
+| `$index` and `$all` in `map()` and similar helpers | Always there | Still there, with a warning. Use `@index` and `@all` |
 | An object in template() | “\[object Object\]” | undefined |
 | sprintf(‘%d’ ‘x’) | “NaN” | undefined |
 | replace($missing ‘a’ ‘b’) | “” | undefined |

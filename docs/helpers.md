@@ -117,7 +117,7 @@ The `map()` helper applies the given $transform to each item in $input_data and 
 | Example | Result |
 | --- | --- |
 | `map([1 2 3] '(: $item * 10 :)')` | `[10,20,30]` |
-| `` map({('a' 1) ('b' 2)} '(: $index & `=` & $item :)') `` | `["a=1","b=2"]` |
+| `` map({('a' 1) ('b' 2)} '(: @index & `=` & $item :)') `` | `["a=1","b=2"]` |
 
 ### grep
 

@@ -17,6 +17,8 @@ A transform cannot change these settings. Set them for the engine, or for one ru
 | `depth` | 50 | How many transforms can be in each other |
 | `host_cache_size` | 16 MB | How much DTL keeps of the data that stays with the host |
 | `timezone` | The time zone of the system | The time zone for dates that do not have one |
+| `threads` | 1 | How many threads the engine can use, together with those that call it |
+| `batch_size` | 1000 | How many items a thread does at a time |
 | `tetchy` | Off | Gives an error when DTL cannot use a value |
 
 **If you do not know who wrote a transform, set `time_limit`.** Many short steps together
@@ -26,6 +28,36 @@ DTL calculates a size as the bytes of the text, and 16 bytes for each value. If 
 is larger than a limit, the lists in the run can be as large as the input. The result
 cannot. These limits stop data that grows out of control. They are not an exact limit on
 memory. In tests, DTL stopped such transforms at between 14 MB and 1.1 GB.
+
+## Threads
+
+The core and the C library can use more than one thread for one run. Set `threads` to more
+than 1. The other packages do not have this setting now.
+
+- `map()`, `grep()`, `group()` and `sort_by()` divide a list if it is longer than `batch_size`.
+- The result is the same as with one thread. If there is an error, that is the same also.
+- The number is for the full engine. Lists in other lists, and runs at the same time, share
+  the threads. If your program calls the engine on many threads, DTL adds no more.
+- DTL then calls the helpers and functions of your program on several threads at the same time.
+  They must be safe for that.
+- A transform that uses `@all` works, but can be slower with threads.
+
+Your program can also call one engine from many threads. This is always possible.
+
+## Warnings
+
+DTL can tell your program about a transform that works, but uses something that a later version
+will not have. Now these are `$index` and `$all`, the old names of `@index` and `@all`. The
+message contains the expression, and an engine gives each message one time.
+
+| Language | Where the warnings go |
+| --- | --- |
+| `dtl` command | Standard error |
+| JavaScript | `console.warn()`, or the option `warn` |
+| Python | A `DeprecationWarning`, or the option `warn` |
+| Go | The function that you give to `WithWarn` |
+| C | The function that you give to `dtl_options_set_warn()` |
+| Rust | `Options::warn` |
 
 ## Data that stays with the host
 

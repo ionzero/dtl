@@ -1,5 +1,6 @@
 //! Handing text to other programs: an editor, or a pager.
 
+use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
@@ -9,7 +10,7 @@ pub fn edit(text: &str) -> Result<String, String> {
     let named = |name| std::env::var(name).ok().filter(|value: &String| !value.is_empty());
     let editor = named("VISUAL").or_else(|| named("EDITOR")).unwrap_or("vi".to_string());
     let file = temporary_file();
-    let edited = std::fs::write(&file, format!("{text}\n"))
+    let edited = write_private(&file, &format!("{text}\n"))
         .and_then(|()| run(&editor, &file))
         .and_then(|()| std::fs::read_to_string(&file));
     let _ = std::fs::remove_file(&file);
@@ -28,6 +29,15 @@ fn run(editor: &str, file: &PathBuf) -> std::io::Result<()> {
     } else {
         Err(std::io::Error::other("it reported a failure"))
     }
+}
+
+/// Makes a file that only this person can read, because there can be data in it.
+fn write_private(file: &PathBuf, text: &str) -> std::io::Result<()> {
+    let mut options = OpenOptions::new();
+    options.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    options.open(file)?.write_all(text.as_bytes())
 }
 
 fn temporary_file() -> PathBuf {

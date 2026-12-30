@@ -256,7 +256,7 @@
     "description": "The `map()` helper applies the given $transform to each item in $input_data and returns the result. The $transform argument may be an inline transform in DTL tags, such as `(: $item :)` or may be the quoted name of another transform in the transform object currently being processed. The transform is provided the current item, the current index from the input data, and the complete input_data as $item, @index and @all respectively. The $extra data, if provided, is also available in the transform as $extra. The result of map is an array containing the result of applying the transform to each item in the input.",
     "examples": [
       "map([1 2 3] '(: $item * 10 :)')",
-      "map({('a' 1) ('b' 2)} '(: $index & `=` & $item :)')"
+      "map({('a' 1) ('b' 2)} '(: @index & `=` & $item :)')"
     ]
   },
   "match": {

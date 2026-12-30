@@ -20,7 +20,7 @@ const fn command(name: &'static str, argument: &'static str, description: &'stat
 
 /// In the order that `.help` shows them.
 pub const COMMANDS: [Command; 18] = [
-    command("load", "file", "Load input: JSON, CSV, YAML, JSON lines or text"),
+    command("load", "file", "Load input: JSON, CSV, YAML, JSON lines, text or SQLite"),
     command("loada", "file", "Load input as a list, with rows of CSV as lists"),
     command("reload", "", "Load the same file again"),
     command("i", "[full]", "Show the input"),
@@ -101,7 +101,8 @@ fn command_named(
         "load" | "loada" => {
             let input_type = session.loaded.as_ref().and_then(|load| load.input_type.clone());
             let file = path(needed(argument, "the name of a file")?);
-            load(session, screen, Load { file, input_type, as_list: name == "loada" })?;
+            let as_list = name == "loada";
+            load(session, screen, Load { file, input_type, as_list, ..Load::default() })?;
         }
         "reload" => {
             let again = session.loaded.clone().ok_or("no file has been loaded")?;

@@ -2,6 +2,8 @@
 
 mod csv;
 mod json5;
+pub mod source;
+pub mod sqlite;
 mod yaml;
 
 use crate::plan::{Format, Plan};
@@ -11,48 +13,67 @@ use std::io::{BufRead, Read};
 
 pub use yaml::is_word as is_yaml_word;
 
-pub type Records = Box<dyn Iterator<Item = Result<Value, String>>>;
+pub type Records = Box<dyn Iterator<Item = Record>>;
+
+/// One record. The formats with a record on each line leave it as text at first, so that
+/// another thread can do the rest.
+pub enum Record {
+    Ready(Result<Value, String>),
+    Line { number: usize, text: String },
+}
+
+impl Record {
+    pub fn read(self, plan: &Plan) -> Result<Value, String> {
+        match self {
+            Record::Ready(value) => value,
+            Record::Line { text, .. } if plan.input == Format::Unix => {
+                Ok(words(&text, plan.input_delimiter.as_deref()).into())
+            }
+            Record::Line { number, text } => {
+                strict(&text).map_err(|error| format!("line {number}: {error}"))
+            }
+        }
+    }
+}
 
 /// The records in some input. Lines and CSV rows are read as they are needed, so
 /// the input can be larger than memory, or never end.
 pub fn records(reader: impl BufRead + 'static, plan: &Plan, strict_json: bool) -> Records {
-    let delimiter = plan.input_delimiter.clone();
-    let records: Records = match plan.input {
-        Format::Unix => Box::new(
-            Lines { reader }
-                .map(move |line| line.map(|line| Value::from(words(&line, delimiter.as_deref())))),
-        ),
-        Format::JsonLines => {
-            Box::new(Lines { reader }.enumerate().filter_map(|(at, line)| match line {
-                Ok(line) if line.trim().is_empty() => None,
-                Ok(line) => Some(strict(&line).map_err(|e| format!("line {}: {e}", at + 1))),
-                Err(error) => Some(Err(error)),
+    match plan.input {
+        Format::Unix | Format::JsonLines => {
+            let is_json = plan.input == Format::JsonLines;
+            let lines = Lines { reader }.enumerate();
+            Box::new(lines.filter_map(move |(at, line)| match line {
+                Ok(line) if is_json && line.trim().is_empty() => None,
+                Ok(text) => Some(Record::Line { number: at + 1, text }),
+                Err(error) => Some(Record::Ready(Err(error))),
             }))
         }
         Format::Csv | Format::CsvObjects => {
-            let delimiter = delimiter.unwrap_or_default();
-            Box::new(csv::Rows::new(reader, &delimiter, plan.input == Format::CsvObjects))
+            let delimiter = plan.input_delimiter.clone().unwrap_or_default();
+            let rows = csv::Rows::new(reader, &delimiter, plan.input == Format::CsvObjects);
+            if plan.read_all {
+                let all = move || Ok(Value::Array(rows.collect::<Result<_, _>>()?));
+                Box::new(std::iter::once_with(move || Record::Ready(all())))
+            } else {
+                Box::new(rows.map(Record::Ready))
+            }
         }
         // A list in JSON can be read as one record for each item.
         Format::Json => {
             match (whole(reader).and_then(|text| json(&text, strict_json)), plan.read_all) {
                 (Ok(Value::Array(items)), false) => {
-                    Box::new(items.iter().map(Ok).collect::<Vec<_>>().into_iter())
+                    let items: Vec<_> = items.iter().map(|item| Record::Ready(Ok(item))).collect();
+                    Box::new(items.into_iter())
                 }
-                (document, _) => Box::new(std::iter::once(document)),
+                (document, _) => Box::new(std::iter::once(Record::Ready(document))),
             }
         }
         Format::Yaml => {
-            Box::new(std::iter::once(whole(reader).and_then(|text| yaml::parse(&text))))
+            let document = whole(reader).and_then(|text| yaml::parse(&text));
+            Box::new(std::iter::once(Record::Ready(document)))
         }
-    };
-    match plan.input {
-        Format::Csv | Format::CsvObjects if plan.read_all => {
-            Box::new(std::iter::once_with(move || {
-                Ok(Value::Array(records.collect::<Result<_, _>>()?))
-            }))
-        }
-        _ => records,
+        Format::Sqlite => unreachable!("SQLite reads its files itself: see source.rs"),
     }
 }
 

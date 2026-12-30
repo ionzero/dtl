@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use std::time::Duration;
 
 type Debug = unsafe extern "C" fn(*mut c_void, *const u8, usize, *const Value);
+type Warn = unsafe extern "C" fn(*mut c_void, *const u8, usize);
 type Clock = unsafe extern "C" fn(*mut c_void) -> i64;
 type Random = unsafe extern "C" fn(*mut c_void, *mut u8, usize);
 
@@ -14,8 +15,8 @@ type Random = unsafe extern "C" fn(*mut c_void, *mut u8, usize);
 #[derive(Clone, Copy)]
 pub(crate) struct HostPointer(pub *mut c_void);
 
-// The core asks for this. A run uses only the thread that it was started on, as
-// dtl.h promises, so nothing is shared.
+// The core asks for this. A run uses only the thread that it was started on, unless the host
+// sets DTL_THREADS. Then dtl.h says that its functions must be safe to call from several.
 unsafe impl Sync for HostPointer {}
 
 /// A `dtl_options`.
@@ -25,6 +26,7 @@ pub struct HostOptions {
     stop: AtomicBool,
     data: HostPointer,
     debug: Option<(Debug, HostPointer)>,
+    warn: Option<(Warn, HostPointer)>,
     clock: Option<(Clock, HostPointer)>,
     random: Option<(Random, HostPointer)>,
 }
@@ -41,6 +43,8 @@ pub(crate) fn set(settings: &mut Settings, setting: i32, value: u64) -> bool {
         5 => settings.max_value_size = size,
         6 => settings.max_total_size = size,
         7 => settings.host_cache_size = usize::try_from(value).unwrap_or(usize::MAX),
+        8 => settings.threads = usize::try_from(value).unwrap_or(usize::MAX),
+        9 => settings.batch_size = usize::try_from(value).unwrap_or(usize::MAX),
         _ => return false,
     }
     true
@@ -53,6 +57,11 @@ impl HostOptions {
         let debug = |label: &str, value: &Value| {
             if let Some((debug, HostPointer(data))) = self.debug {
                 unsafe { debug(data, label.as_ptr(), label.len(), value) }
+            }
+        };
+        let warn = |advice: &str| {
+            if let Some((warn, HostPointer(data))) = self.warn {
+                unsafe { warn(data, advice.as_ptr(), advice.len()) }
             }
         };
         let clock = || match self.clock {
@@ -71,6 +80,7 @@ impl HostOptions {
             stop: &|| self.stop.load(Relaxed),
             data: Some(&self.data),
             debug: &debug,
+            warn: &warn,
             clock: &clock,
             random: &random,
         })
@@ -86,6 +96,7 @@ pub unsafe extern "C" fn dtl_options_new(engine: *const Engine) -> *mut HostOpti
         stop: AtomicBool::new(false),
         data: HostPointer(std::ptr::null_mut()),
         debug: None,
+        warn: None,
         clock: None,
         random: None,
     })
@@ -139,6 +150,17 @@ pub unsafe extern "C" fn dtl_options_set_debug(
 ) {
     if let Some(options) = options.as_mut() {
         options.debug = debug.map(|debug| (debug, HostPointer(data)));
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dtl_options_set_warn(
+    options: *mut HostOptions,
+    warn: Option<Warn>,
+    data: *mut c_void,
+) {
+    if let Some(options) = options.as_mut() {
+        options.warn = warn.map(|warn| (warn, HostPointer(data)));
     }
 }
 

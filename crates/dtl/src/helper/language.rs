@@ -119,7 +119,7 @@ fn regex(context: &Context, args: &[Value]) -> Result<Value, Error> {
         Some(Value::Text(flags)) => flags.to_string(),
         _ => String::new(),
     };
-    match context.run.engine.regex(&pattern, &flags) {
+    match context.run.desk.regex(&pattern, &flags) {
         Ok(_) => Ok(Value::Regex(Arc::new(Regex { pattern, flags }))),
         Err(Error::Regex { .. }) => Ok(Value::Undefined),
         Err(other) => Err(other),

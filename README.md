@@ -53,7 +53,7 @@ DTL looks like JSON and has a very familiar syntax:
 
 ## The commands
 
-`dtl` transforms files. `dtlr` is an interactive tool that lets you look at data and try
+`dtl` converts and transforms data. `dtlr` is an interactive tool that lets you look at data and try
 expressions.
 
 ### Install the commands
@@ -62,7 +62,11 @@ expressions.
    [Releases page](https://github.com/ionzero/dtl/releases).
 2. Extract the archive.
 3. Move `dtl` and `dtlr` to a folder that is in your `PATH`.
-4. Type `dtl --version` to make sure that the installation is correct.
+4. Move `man/man1/dtl.1` and `man/man1/dtlr.1` to a folder for manual pages, for example
+   `/usr/local/share/man/man1`.
+5. Type `dtl --version` to make sure that the installation is correct.
+
+You can also put the full folder in your `PATH`, and not move the files.
 
 You can also build the commands from the source. You must have Rust and a C compiler:
 
@@ -70,9 +74,13 @@ You can also build the commands from the source. You must have Rust and a C comp
 PCRE2_SYS_STATIC=1 cargo install dtl-cli
 ```
 
+This does not install the manual pages. They are in
+[crates/dtl-cli/man](crates/dtl-cli/man).
+
 ### Transform files with dtl
 
-`dtl` reads and writes JSON, JSON lines, YAML, CSV and plain text.
+`dtl` reads and writes JSON, JSON lines, YAML, CSV, SQLite and plain text. Use it to convert
+formats, to transform large quantities of data, and for ETL.
 
 ```sh
 # Convert movies.json to YAML
@@ -90,12 +98,22 @@ dtl -f transform.dtl input.csv
 # Write three fields of each record as CSV
 dtl -O csv -C first_name,last_name,primary_email input.json
 
+# Transform a CSV file, and add the results to a table in SQLite
+dtl -f transform.dtl -o sales.db -T orders orders.csv
+
+# Get data out of SQLite with a query
+dtl -q 'SELECT * FROM orders WHERE total > 100' -O csv sales.db
+
+# Use all the processors but one for a large file
+dtl -j auto -f transform.dtl -o clean.jsonl big.jsonl
+
 # Find the mistakes in a transform
 dtl --validate transform.dtl
 ```
 
-`dtl --help` shows all the options. [The dtl and dtlr commands](docs/commands.md) has more
-details, and the differences from DTL 6.
+`dtl --help` shows all the options, and `man dtl` explains them with examples.
+[The dtl and dtlr commands](docs/commands.md) has more details, and the differences from
+DTL 6.
 
 ### Look at data with dtlr
 
@@ -111,7 +129,8 @@ Some expressions to try with this data:
 ```
 
 Type an expression, and `dtlr` shows its result. The Tab key completes field names and
-helper names. `.help` starts the built-in help, which is also a good way to learn DTL.
+helper names. Without a file, `dtlr` starts with an example order that you can try
+expressions on. `.help` starts the built-in help, which is also a good way to learn DTL.
 
 ## Learn DTL in ten minutes
 
@@ -182,7 +201,7 @@ or object. `0` is not empty. `fne()` gives the first value that is not empty:
 ### 8. Lists
 
 Some helpers use an expression for each item of a list. Put that expression in quotation
-marks, with its own tags. In it, `$item` is the item, `$index` is its position, and `$all`
+marks, with its own tags. In it, `$item` is the item, `@index` is its position, and `@all`
 is the full list.
 
 | Expression | Result |

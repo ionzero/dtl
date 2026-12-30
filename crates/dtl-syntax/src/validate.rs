@@ -1,6 +1,7 @@
 //! Checks a stored transform without running it.
 
 use crate::ast::Expr;
+use crate::uses::{Uses, ITEM_HELPERS};
 use crate::{extract, parse, ParseError};
 use serde::Serialize;
 use serde_json::Value;
@@ -13,7 +14,8 @@ const MAX_NESTED_TEXT: usize = 50;
 pub struct Report {
     /// Expressions and regexes that are malformed. Any entry makes the transform invalid.
     pub errors: Vec<Problem<ParseError>>,
-    /// Things that depend on what the host provides at run time.
+    /// Things that work, but will go away, and things that depend on what the host provides
+    /// at run time.
     pub warnings: Vec<Problem<String>>,
     /// Every helper the transform calls.
     pub helpers: BTreeSet<String>,
@@ -44,13 +46,15 @@ pub struct Checks<'a> {
 /// Checks every expression in `transform`, including those inside strings that
 /// are passed to helpers.
 pub fn validate(transform: &Value, checks: &Checks) -> Report {
-    let mut validator = Validator { checks, report: Report::default() };
+    let mut validator = Validator { checks, transforms: transform, report: Report::default() };
     validator.value(transform, "$");
     validator.report
 }
 
 struct Validator<'a> {
     checks: &'a Checks<'a>,
+    /// All of the transforms, to find one by its name.
+    transforms: &'a Value,
     report: Report,
 }
 
@@ -93,10 +97,63 @@ impl Validator<'_> {
                     self.error(path, source, ParseError::at(source, offset, message));
                 }
             }
-            Expr::Call { name, .. } => self.helper(name, source, path),
+            Expr::Call { name, args } => {
+                self.helper(name, source, path);
+                self.item_transforms(name, args, path);
+            }
             _ => {}
         }
         expr.for_each_child(&mut |child| self.expression(child, source, path, level));
+    }
+
+    /// Looks for `$index` and `$all` in the transforms that `map()` and similar helpers get.
+    /// Elsewhere these can be fields of the data. A transform that is not known before it
+    /// runs is not checked.
+    fn item_transforms(&mut self, name: &str, args: &[Expr], path: &str) {
+        let Some((_, positions)) = ITEM_HELPERS.iter().find(|(helper, _)| *helper == name) else {
+            return;
+        };
+        for position in *positions {
+            let Some(Expr::Text { value: text }) = args.get(*position) else { continue };
+            if extract(text).is_some() {
+                self.old_names(&Value::String(text.to_string()), path);
+                continue;
+            }
+            let transform_name = text.strip_prefix('$').unwrap_or(text);
+            if let Some(named) = self.transforms.get(transform_name) {
+                self.old_names(named, &format!("$.{transform_name}"));
+            }
+        }
+    }
+
+    fn old_names(&mut self, transform: &Value, path: &str) {
+        match transform {
+            Value::String(text) => {
+                let Some(source) = extract(text) else { return };
+                // A mistake in it is reported elsewhere.
+                let Ok(expression) = parse(source) else { return };
+                let Some(advice) = Uses::of(&expression).advice() else { return };
+                // Several helpers can use the same transform.
+                let mut warnings = self.report.warnings.iter();
+                let is_known = |known: &Problem<String>| {
+                    known.path == path && known.expression == source && known.problem == advice
+                };
+                if !warnings.any(is_known) {
+                    self.warn(path, source, advice.to_string());
+                }
+            }
+            Value::Array(items) => {
+                for (index, item) in items.iter().enumerate() {
+                    self.old_names(item, &format!("{path}[{index}]"));
+                }
+            }
+            Value::Object(fields) => {
+                for (name, field) in fields {
+                    self.old_names(field, &format!("{path}.{name}"));
+                }
+            }
+            _ => {}
+        }
     }
 
     /// Warns the first time an unknown helper is seen, not for every call.

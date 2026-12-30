@@ -11,6 +11,10 @@ pub static STOP: AtomicBool = AtomicBool::new(false);
 /// How long finding suggestions for the Tab key may take.
 const QUICKLY: Duration = Duration::from_millis(100);
 
+/// The input before a file is loaded: an order, with something in it for every kind of
+/// expression.
+const EXAMPLE: &str = include_str!("example.json");
+
 /// Everything that `dtlr` remembers.
 pub struct Session {
     pub engine: Engine,
@@ -40,9 +44,7 @@ impl Default for Session {
             result: Value::Undefined,
         };
         session.clear();
-        let greeting = [("greeting", "Hello"), ("recipient", "world")];
-        let greeting = greeting.map(|(key, word)| (key.into(), Value::text(word)));
-        session.input = Value::Object(greeting.into_iter().collect());
+        session.input = crate::input::json(EXAMPLE, true).expect("the example is JSON");
         session
     }
 }
@@ -66,8 +68,12 @@ impl Session {
 
     /// Runs the current transform on the input.
     pub fn run(&mut self) -> Result<Value, Error> {
-        let options =
-            Options { stop: &|| STOP.load(SeqCst), debug: &show_debug, ..Options::default() };
+        let options = Options {
+            stop: &|| STOP.load(SeqCst),
+            debug: &show_debug,
+            warn: &show_warning,
+            ..Options::default()
+        };
         STOP.store(false, SeqCst);
         let result = self.apply(&self.input, &self.transform, &options)?;
         self.result = result.clone();
@@ -108,4 +114,8 @@ impl Session {
 fn show_debug(label: &str, value: &Value) {
     let shown = dtl::values::to_json(value).map_or("undefined".into(), |json| json.to_string());
     println!("{label}: {shown}");
+}
+
+fn show_warning(advice: &str) {
+    println!("warning: {advice}");
 }

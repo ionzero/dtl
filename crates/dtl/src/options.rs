@@ -32,6 +32,16 @@ pub struct Settings {
     /// How many bytes to remember of input that stays with the host. When this
     /// is full, what was used least lately is dropped, and read again if needed.
     pub host_cache_size: usize,
+    /// How many threads can work at the same time. With more than one, helpers that run a
+    /// transform on each item divide long lists. The result is the same.
+    ///
+    /// This is for the engine as a whole. A thread that calls the engine counts too, so if
+    /// enough of those are busy, none are added.
+    ///
+    /// The helpers and functions of the host are then called on several threads at once.
+    pub threads: usize,
+    /// How many items a thread does at a time. A list that is not longer is not divided.
+    pub batch_size: usize,
 }
 
 const MEGABYTE: usize = 1_000_000;
@@ -46,14 +56,16 @@ impl Default for Settings {
             max_value_size: Some(50 * MEGABYTE),
             max_total_size: Some(250 * MEGABYTE),
             host_cache_size: 16 * MEGABYTE,
+            threads: 1,
+            batch_size: 1_000,
         }
     }
 }
 
 /// What a host provides for one call to `apply()`.
 ///
-/// The functions must be safe to call from several threads at once, even though a run
-/// uses only one thread now. That leaves room for a setting that uses more.
+/// The functions must be safe to call from several threads at once. That only happens if
+/// [`Settings::threads`] is more than 1.
 #[derive(Clone, Copy)]
 pub struct Options<'a> {
     /// By default these are the engine's.
@@ -69,6 +81,9 @@ pub struct Options<'a> {
     pub data: Option<&'a (dyn Any + Sync)>,
     /// Receives the label and value given to `debug()`.
     pub debug: &'a (dyn Fn(&str, &Value) + Sync),
+    /// Receives advice about a transform that works, but uses something that will go away.
+    /// An engine gives each piece of advice only once.
+    pub warn: &'a (dyn Fn(&str) + Sync),
     /// Gives the time, in milliseconds since 1970.
     pub clock: &'a (dyn Fn() -> i64 + Sync),
     /// Fills a buffer with random bytes, good enough for secrets.
@@ -83,6 +98,7 @@ impl Default for Options<'_> {
             stop: &|| false,
             data: None,
             debug: &|_, _| {},
+            warn: &|_| {},
             clock: &system_time,
             random: &|bytes| getrandom::fill(bytes).expect("the system provides random bytes"),
         }
