@@ -36,7 +36,7 @@
   "capitalize": {
     "syntax": "capitalize( $string )",
     "returns": "A new string consisting of the characters in the passed string, with the first character converted to uppercase.",
-    "description": "The `capitalize()` helper returns a new string containing the characters from the provided `$string` with the first character converted to it's uppercase equivalent.",
+    "description": "The `capitalize()` helper returns a new string containing the characters from the provided `$string` with the first character converted to its uppercase equivalent.",
     "examples": [
       "capitalize('hello world')"
     ]
@@ -67,8 +67,8 @@
   },
   "difference": {
     "syntax": "difference( $list_a $list_b)",
-    "returns": "A new list containing the items in $list_b that are not on $list_a",
-    "description": "The `difference()` helper examines $list_a and $list_b and returns the set difference, or a new list containing all the items in $list_b that are not in $list_a. Currently only works on simple data types such as strings or numbers.",
+    "returns": "A new list containing the items in $list_a that are not in $list_b",
+    "description": "The `difference()` helper examines $list_a and $list_b and returns the set difference, or a new list containing all the items in $list_a that are not in $list_b. Currently only works on simple data types such as strings or numbers.",
     "examples": [
       "difference([1 2 3] [2])"
     ]
@@ -85,7 +85,7 @@
   },
   "escape": {
     "syntax": "escape( $string [ $characters ] )",
-    "returns": "The $string provided, with any occurances of special characters prefixed with a \\",
+    "returns": "The $string provided, with any occurrences of special characters prefixed with a \\",
     "description": "Puts a backslash before special characters, so that a key containing them can be used in a path. The special character is '.' unless $characters lists others, as text or as a regex.",
     "examples": [
       "escape('a.b')"
@@ -269,8 +269,8 @@
   },
   "math.E": {
     "syntax": "math.E()",
-    "returns": "Eulers number, e, the base of natural logarithms",
-    "description": "Returns Eulers number, e, the base of natural logarithms"
+    "returns": "Euler's number, e, the base of natural logarithms",
+    "description": "Returns Euler's number, e, the base of natural logarithms"
   },
   "math.LN10": {
     "syntax": "math.LN10()",
@@ -313,7 +313,7 @@
   "math.abs": {
     "syntax": "math.abs($number)",
     "returns": "The absolute value of the number provided.",
-    "description": "Returns the the absolute value of the number provided.",
+    "description": "Returns the absolute value of the number provided.",
     "examples": [
       "math.abs(-4)"
     ]
@@ -321,7 +321,7 @@
   "math.acos": {
     "syntax": "math.acos($number)",
     "returns": "The inverse cosine (in radians) of the provided number",
-    "description": "Returns The inverse cosine (in radians) of the provided number."
+    "description": "Returns the inverse cosine (in radians) of the provided number."
   },
   "math.acosh": {
     "syntax": "math.acosh($number)",
@@ -350,8 +350,8 @@
   },
   "math.atanh": {
     "syntax": "math.atanh($number)",
-    "returns": "The inverse hyberbolic tangent (in radians) of the provided number.",
-    "description": "Returns the inverse hyberbolic tangent (in radians) of the provided number."
+    "returns": "The inverse hyperbolic tangent (in radians) of the provided number.",
+    "description": "Returns the inverse hyperbolic tangent (in radians) of the provided number."
   },
   "math.cbrt": {
     "syntax": "math.cbrt($number)",
@@ -480,8 +480,8 @@
   },
   "math.sqrt": {
     "syntax": "math.sqrt($number)",
-    "returns": "The square root of the the provided number",
-    "description": "Returns the square root of the the provided number",
+    "returns": "The square root of the provided number",
+    "description": "Returns the square root of the provided number",
     "examples": [
       "math.sqrt(2)"
     ]
@@ -510,7 +510,7 @@
     ]
   },
   "now": {
-    "syntax": "now( $seconds_only )",
+    "syntax": "now( [ $seconds_only ] )",
     "returns": "The current time in milliseconds since epoch",
     "description": "now() returns the current time in milliseconds since epoch. If $seconds_only is passed and is true, the return value will be seconds since epoch and any milliseconds will be discarded.",
     "examples": [
@@ -585,7 +585,7 @@
     ]
   },
   "remap": {
-    "syntax": "remap( $string_or_array $alphabet_or_transform ] )",
+    "syntax": "remap( $string_or_array $alphabet_or_transform )",
     "returns": "A list, or text if $input is text",
     "description": "Replaces each item by looking it up in $alphabet, which can be a list, an object, text whose characters are the replacements, or a transform. Text and bytes are looked up one byte at a time.",
     "examples": [
@@ -602,7 +602,7 @@
   },
   "replace": {
     "syntax": "replace( $string $search $replacement )",
-    "returns": "The $string provided, with occurances of $search replaced with $replacement",
+    "returns": "The $string provided, with occurrences of $search replaced with $replacement",
     "description": "The replace() helper searches in $string for any occurrences of $search. The $search can be a string or a regex. To use a regex, use slashes around the search term. If a string is provided, only the first occurrance of the string will be replaced. If you wish to replace all occurrances of a string, use the regex form, providing the `g` flag. For example, to replace all occurrances of `a`, use `/a/g` as the search parameter.",
     "examples": [
       "replace('a-b-c' '-' '+')",
@@ -706,7 +706,7 @@
   },
   "tail": {
     "syntax": "tail( $array $n )",
-    "returns": "An array containing the the last $n items in the given array.",
+    "returns": "An array containing the last $n items in the given array.",
     "description": "The `tail()` helper returns the last $n items in the given array",
     "examples": [
       "tail([1 2 3 4] 2)"

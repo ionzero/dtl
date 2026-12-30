@@ -1,283 +1,248 @@
 # DTL
 
-The native implementation of DTL, the Data Transformation Language. It follows
-[the specification](docs/specification.md), and the transforms in
-[`conformance/`](conformance/README.md) check that.
+[Website](https://getdtl.org) | [Helpers](docs/helpers.md) |
+[Specification](docs/specification.md) | [Bug reports](https://github.com/ionzero/dtl/issues) |
+[Live help (Discord)](https://discord.gg/ECA4H3PuAE)
 
-## What works now
+DTL, short for Data Transformation Language, is a language for one job: to turn data
+into other data. You describe the output that you want, and DTL makes it from the input.
+It is ideal for structured data from databases, APIs and files, whether you need simple
+**JSON templating**, **format conversion**, or **intricate data restructuring**.
 
-| Crate | Job |
-| --- | --- |
-| `dtl-syntax` | Turns expression text into a syntax tree, and checks stored transforms |
-| `dtl` (published as `dtl-rs`) | Runs transforms: operators, paths, helper calls and `apply()` |
-| `dtl-values` | DTL's types, numbers, truth, coercion, equality, order and JSON |
-| `dtl-c` | The C interface, for other languages |
-| `dtl-cli` | The `dtl` and `dtlr` commands |
+This repository is the home of the language. It has the DTL core, the `dtl` and `dtlr`
+commands, a C library, and the specification. All the packages for other languages use
+this same core. **A transform gives the same result everywhere.**
 
-All 6.0 helpers exist, and `tz_offset()`. Input can be copied in, or stay with the
-host and be read when it is needed. Other
-languages have packages of their own, which contain this one; see [Names](#names).
+## What DTL looks like
 
-```sh
-cargo install --path crates/dtl-cli                       # install dtl and dtlr
-dtl -e '$price * 2' data.json
-dtlr data.json                                            # explore the data
-cargo run --bin dtl-parse -- '$price * 2'                 # print a syntax tree
-cargo test
-./test-languages.sh                                       # the packages next to this one
+DTL looks like JSON and has a very familiar syntax:
+
+```json
+{
+    "out": {
+        "name": "(: $first_name & ' ' & $last_name :)",
+        "order_total": "(: $order_subtotal + $tax_amt :)",
+        "origin": "Import from legacy database",
+        "large_items": "(: grep($items '(: $item.price > 100 :)') :)",
+        "address": "(: $. -> address :)"
+    },
+    "address": {
+        "street": "(: $address1 :)",
+        "city": "(: $addr_city :)"
+    }
+}
 ```
 
-## Names
+- `name` puts two fields together, with a space between them.
+- `order_total` is the sum of two fields.
+- `origin` is not in happy tags, `(:` and `:)`. Thus DTL copies it as it is.
+- `large_items` has only the items with a price of more than 100.
+- `address` sends the data to a second transform.
 
-The package for a language is called `dtl` if that is free where the language keeps
-its packages. Where names belong to an owner it is `ionzero/dtl`, and otherwise it is
-`dtl-xx`. This repository is `ionzero/dtl`.
+## Get DTL
 
-| Language | Package | In a program | Repository |
+| To use DTL in | Get | Start here |
+| --- | --- | --- |
+| A terminal | The `dtl` and `dtlr` commands | [The next section](#the-commands) |
+| JavaScript | `npm install dtl-js` | [dtl-js](https://github.com/ionzero/dtl-js) |
+| Python | `pip install dtl-py` | [dtl-py](https://github.com/ionzero/dtl-py) |
+| Go | `go get ionzero.com/dtl/v7` | [dtl-go](https://github.com/ionzero/dtl-go) |
+| C and C++ | The `libdtl` archive | [libdtl](crates/dtl-c/README.md) |
+| Rust | `cargo add dtl-rs` | [Use DTL in Rust](docs/running-transforms.md#use-dtl-in-rust) |
+| Your editor | Colors and snippets | [dtl-editors](https://github.com/ionzero/dtl-editors) |
+
+## The commands
+
+`dtl` transforms files. `dtlr` is an interactive tool that lets you look at data and try
+expressions.
+
+### Install the commands
+
+1. Download the `dtl-tools` archive for your computer from the
+   [Releases page](https://github.com/ionzero/dtl/releases).
+2. Extract the archive.
+3. Move `dtl` and `dtlr` to a folder that is in your `PATH`.
+4. Type `dtl --version` to make sure that the installation is correct.
+
+You can also build the commands from the source. You must have Rust and a C compiler:
+
+```sh
+PCRE2_SYS_STATIC=1 cargo install dtl-cli
+```
+
+### Transform files with dtl
+
+`dtl` reads and writes JSON, JSON lines, YAML, CSV and plain text.
+
+```sh
+# Convert movies.json to YAML
+dtl -o movies.yaml movies.json
+
+# How many movies are there?
+dtl -e 'length($.)' movies.json
+
+# Get all the movies that have Bill Murray in the cast
+dtl -e 'grep($. "(: member($item.cast `Bill Murray`) :)")' movies.json
+
+# Use the transform in transform.dtl on a CSV file
+dtl -f transform.dtl input.csv
+
+# Write three fields of each record as CSV
+dtl -O csv -C first_name,last_name,primary_email input.json
+
+# Find the mistakes in a transform
+dtl --validate transform.dtl
+```
+
+`dtl --help` shows all the options. [The dtl and dtlr commands](docs/commands.md) has more
+details, and the differences from DTL 6.
+
+### Look at data with dtlr
+
+```
+$ dtlr movies.json
+Input data: array of 3 items
+
+Some expressions to try with this data:
+
+  length($.)
+  map($. "(: $item.title :)")
+  grep($. "(: $item.year >= 1984 :)")
+```
+
+Type an expression, and `dtlr` shows its result. The Tab key completes field names and
+helper names. `.help` starts the built-in help, which is also a good way to learn DTL.
+
+## Learn DTL in ten minutes
+
+### 1. Happy tags
+
+A DTL expression is always between happy tags: `(:` and `:)`. They are called that because
+they look like happy faces. DTL copies all other text without a change.
+
+The tags must be the first and the last characters of the text. `"Total: (: $total :)"` is
+ordinary text. Write `"(: 'Total: ' & $total :)"`.
+
+### 2. Get data
+
+`$name` is a field of the input, and `$.` is all of the input. Use dots to go into the
+data: `$user.address.street`. For lists, use a number: `$items.0`, or `$items[-1]` for the
+last item.
+
+And here's a bit of good news: data that is not there does not stop DTL. The result is
+`undefined`. No drama, no crash.
+
+### 3. No commas
+
+In DTL, a comma is the same as a space. `math.max($a $b)` and `math.max($a, $b)` are the same.
+
+### 4. Operators
+
+| To | Use | Example | Result |
 | --- | --- | --- | --- |
-| C and C++ | `libdtl` | `#include <dtl.h>`, `-ldtl` | This one |
-| Go | `ionzero.com/dtl/v7` | `import "ionzero.com/dtl/v7"` | `ionzero/dtl-go` |
-| JavaScript | `dtl-js` | `import DTL from 'dtl-js'` | `ionzero/dtl-js` |
-| Python | `dtl-py` | `import dtl` | `ionzero/dtl-py` |
-| Rust | `dtl-rs` | `use dtl` | This one |
+| Calculate | `+ - * / % ^` | `(2 + 3) * 4` | `20` |
+| Put text, lists or objects together | `&` | `'item ' & 3` | `item 3` |
+| Compare | `== != < > <= >=` | `$age >= 18` | `true` or `false` |
+| Combine conditions | <code>&& &#124;&#124; !</code> | `$paid && !$sent` | One of the two values |
+| Make a list of numbers | `..` | `1..4` | `[1 2 3 4]` |
+| Find a pattern | `=~` | `$name =~ /^A/` | `true` or `false` |
 
-`dtl` itself is another project's on npm, PyPI and crates.io.
+**Put a space on each side of an operator.** A field name can have almost all
+characters in it. Thus `$price*2` is the field with the name `price*2`, and the usual result is
+`undefined`. `$price * 2` is a calculation.
 
-A Rust program that uses `dtl-rs` should be built with `PCRE2_SYS_STATIC=1`, as
-`.cargo/config.toml` does here. Otherwise it uses the PCRE2 of the system, if there is
-one, and a regex could mean something else on another machine.
+**`+` always adds numbers, and `&` always puts values together.** `'a' + 'b'` is
+`undefined`, and `'a' & 'b'` is `ab`.
 
-## Releases
+### 5. The first value controls the type
 
-All packages have the version of the DTL inside them, and are released together. The
-workflows in `.github/workflows` do most of it:
+DTL changes the other values to the type of the first value. `"5" + 5` is `10`, because
+`+` always uses numbers.
 
-1. Change the version in `crates/*/Cargo.toml` and `crates/dtl-c/include/dtl.h`, and tag
-   the commit, such as `v7.0.0`. After a while there is a draft on the Releases page, with
-   `libdtl` and the commands for each platform.
-2. Look at the draft and publish it. This also puts the Rust packages on crates.io, where
-   a version stays for good.
-3. In `dtl-go`, start *Update DTL* on the Actions page, merge its pull request, and tag it.
-4. In `dtl-py`, change the versions in `Cargo.toml`, and tag it.
-5. In `dtl-js`, do the same as its README says.
+This is important when you compare text from a form or a CSV file. `"9" >= 18` compares
+text, and the result is `true`. Use `num()` to compare numbers: `num($age) >= 18`.
 
-If only one package needs a fix, the last number of its version goes up by itself,
-and the first two numbers stay those of DTL.
+### 6. Helpers
 
-Every change is tested with the packages for Go, Python and JavaScript too. To do that
-here, put `dtl-go`, `dtl-py` and `dtl-js` next to this repository, and run `./test-languages.sh`.
+DTL has more than 100 helpers: `uc($name)`, `math.round($number)`, `split($text ',')`.
+[The list of helpers](docs/helpers.md) shows all of them.
 
-[Plans](docs/plans.md) has what is decided for later versions.
+### 7. Conditions
 
-## The dtl command
+`?($condition $value_if_true $value_if_false)` selects one of two values:
 
-It takes the same options as the `dtl` of dtl-js (`dtl --help` lists them), and
-gives the same output, except for these:
+```
+(: ?(empty($address) 'no address' $address.city) :)
+```
 
-| Case | dtl-js 6.0 | Here |
-| --- | --- | --- |
-| Large and precise numbers | Rounded to about 16 digits | Exact; division keeps 20 decimal places |
-| Object keys that are whole numbers | Moved to the front | Stay where they were |
-| `true` and `false` in CSV | `1` and nothing | `true` and `false` |
-| `-C` with a list of objects | One row of JSON | A row for each object |
-| `-O` when reading standard input without `-I` | Ignored | Followed |
-| `-p file.json` | Takes the file name as the size | 4 spaces, and reads the file |
-| CSV with a blank line | Stops, and prints nothing | The line is skipped |
-| CSV with a byte order mark | It becomes part of the first name | Removed |
-| A list or object inside a line of plain text | `2,3` or `[object Object]` | JSON |
-| Unknown options, and errors in the input | Often ignored, with exit code 0 | An error |
-| YAML on a terminal | A colored summary | YAML |
-| `--init` | Loads JavaScript | Not available |
+`empty()` tells you if a value has no content: `undefined`, `null`, or an empty text, list
+or object. `0` is not empty. `fne()` gives the first value that is not empty:
+`fne($nickname $first_name 'friend')`.
 
-The limits on size are off for this command, because large files are what it is
-for. The limit of 100 ms on one regex match still applies.
+### 8. Lists
 
-`dtl --validate FILE` checks a transform without running it. It exits with 0 if the
-transform is valid and 1 if it is not.
+Some helpers use an expression for each item of a list. Put that expression in quotation
+marks, with its own tags. In it, `$item` is the item, `$index` is its position, and `$all`
+is the full list.
 
-## The dtlr command
-
-`dtlr data.json` loads data to explore, runs the expressions you type on it, and
-explains DTL.
-
-- **Explore:** Tab completes the fields of your data, also for `$item` inside
-  `map()` and similar helpers. `.shape` shows the fields, their types and an example
-  of each. `.use` makes a result the new input. It reads every file type `dtl` does.
-- **Try:** a mistake is pointed at. An open bracket or quote continues on the next
-  line. Ctrl-C stops an expression without losing the session. `.import` loads named
-  transforms, which every later expression can use.
-- **Learn:** `.help map` explains a helper, `.help paths` a topic, and `.help json`
-  finds everything that mentions a word. The syntax of a helper appears as you type
-  its name. The examples in the help are run when they are shown.
-
-`.help` lists the commands. Those of the JavaScript `dtlr` all work. New are
-`.shape`, `.try` and `.view`.
-
-## Settings
-
-A transform cannot change these. Set them on the engine (`engine.settings`), or
-for one run (`Options`).
-
-| Setting | Default | What it does |
-| --- | --- | --- |
-| `regex_time_limit` | 100 ms | Stops one regex match that runs away |
-| `time_limit` | None | Stops a run that takes too long in all |
-| `max_value_size` | 50 MB | The largest text or bytes value |
-| `max_total_size` | 250 MB | The largest result, and the largest list or object on the way |
-| `host_cache_size` | 16 MB | How much to remember of input that stays with the host |
-| `depth` | 50 | How deeply transforms may call each other |
-| `tetchy` | Off | Stops when a value cannot be used |
-
-**Set `time_limit` if transforms come from people you do not trust.** Many quick
-steps can add up to a very long run, and the regex limit is only for one match.
-
-Sizes count the bytes of text, and 16 for each value. If the input is larger than
-a limit, values and lists on the way may be as large as the input; the result may
-not. The limits stop growth that runs away, and are not an exact limit on memory:
-in tests, runaway transforms were stopped at between 14 MB and 1.1 GB.
-
-## Input that stays with the host
-
-`apply()` takes a copy of the input. `apply_host()` (`dtl_apply_host()` in C) asks
-the host for each part when it is needed, and gives the same result. The host
-answers two questions about a path: what is there, and what the keys of an object
-are. It can answer with a value, with "a list of this length" or "an object", or
-with a whole record at once.
-
-A million rows of four fields, held by a C program:
-
-| Transform | Copied in | Read as needed |
-| --- | --- | --- |
-| One field of the last row | 1.5 s, 933 MB | 0.002 s, 2 MB |
-| Test one field of every row | 3.9 s, 933 MB | 2.8 s, 50 MB |
-| Use every field of every row | 4.5 s, 1,055 MB | 8.8 s, 179 MB |
-
-So copy small input, and input that is mostly used if there is memory for it.
-
-## The C interface
-
-It is a library called `libdtl`, and `crates/dtl-c/include/dtl.h` describes it.
-`crates/dtl-c/install.sh` installs it for `pkg-config` and CMake, and `package.sh` makes
-an archive for others to download. `crates/dtl-c/README.md` is for its users. `dtl_options_stop()` stops a run from another
-thread, and `dtl_options_set_data()` gives something to the helpers of one run. `crates/dtl-c/tests/interface.c` shows every
-part in use.
-
-## Building
-
-Regexes use PCRE2, which is C, so building needs a C compiler.
-`.cargo/config.toml` sets `PCRE2_SYS_STATIC=1`, which builds the PCRE2 that comes
-with the `pcre2-sys` crate and ignores any on the system. A project that uses
-these crates should set it too, so that a regex means the same everywhere.
-
-Time zones come from the files of the operating system. On Windows, which has
-none, they are built in.
-
-## Source files in dtl
-
-| File | Job |
+| Expression | Result |
 | --- | --- |
-| `engine.rs` | `Engine`: the way in |
-| `options.rs` | The settings, and what a host can provide for a run |
-| `size.rs` | The limits on size |
-| `transform.rs` | Finds the transform to run and fills in its output |
-| `expression.rs` | Evaluates syntax trees: operators, paths, ranges and objects |
-| `helper/mod.rs` | A helper: its names, and a function for each type of first argument |
-| `helper/registry.rs` | Finds a helper and chooses which of its functions to run |
-| `helper/docs.json` | Syntax, result and description of every built-in helper |
-| `helper/args.rs` | Reading arguments, shared by the helpers |
-| `helper/language.rs` | The helpers the language itself depends on |
-| `helper/iterate.rs` | `map`, `grep`, `reduce`, `sort` and others that run a transform on each item |
-| `helper/lists.rs`, `objects.rs`, `tree.rs` | Lists, objects, `flatten` and `inject` |
-| `helper/text.rs`, `pattern.rs`, `sprintf.rs` | Text, regex and formatting |
-| `helper/dates.rs`, `calendar.rs` | `now`, `strftime`, `tz_offset`, and the calendar beneath them |
-| `helper/math.rs`, `random.rs`, `crypto.rs` | Numbers, chance, hashes and keys |
-| `helper/data.rs`, `json.rs` | Encodings, bits and JSON |
-| `regex/mod.rs` | Compiles patterns, finds matches and limits their time |
-| `regex/pcre.rs` | A safe layer over PCRE2, with all of the unsafe code |
-| `run.rs` | What an expression or helper can see and do |
-| `cache.rs` | Remembers parsed expressions and regexes |
-| `error.rs` | Everything that can stop a transform |
+| `map($people '(: $item.name :)')` | The name of each person |
+| `grep($people '(: $item.age >= 18 :)')` | Only the adults |
+| `sort_by($people '(: $name :)')` | The people in the sequence of their names |
+| `reduce($orders '(: $memo + $item.total :)' 0)` | The sum of all totals |
 
-`tests/compatibility.rs` replays 951 transforms recorded from the DTL 6.0 test
-suite. Results must match, or be listed in `tests/corpus/changed.json` with a
-reason. `tests/formatting.rs` compares helpers with answers from Python and
-Node.js. `tests/always_runs.rs` gives every helper awkward values and checks
-that none stops the transform. `tests/limits.rs` runs patterns that would never
-finish, and `tests/sizes.rs` transforms that would never stop growing.
-`tests/host_control.rs` runs the recorded transforms again with the input left at
-the host, and makes the reads fail one by one. `tests/zones.rs` compares time zones with Python. `tests/regex.rs` lists
-where PCRE2 differs from JavaScript. `tests/builtins.rs` covers the places where a
-helper deliberately differs from 6.0.
+### 9. More than one transform
 
-## Source files in dtl-c
+A file can have many transforms. DTL starts with the transform that has the name `out`.
+`->` sends data to a different transform: `$customer -> person`. In helpers, use the name:
+`map($customers 'person')`.
 
-| File | Job |
-| --- | --- |
-| `include/dtl.h` | The interface, with its documentation |
-| `value.rs` | Making and reading values |
-| `engine.rs`, `options.rs` | Running transforms, and the settings |
-| `helper.rs` | Helpers written in the host's language |
-| `host.rs` | Input that stays with the host |
-| `error.rs` | Error codes and messages |
-| `install.sh`, `cmake/` | Installing it for `pkg-config` and CMake |
-| `hide.sh` | Hides PCRE2 and the Rust library inside the static library |
-| `notices.py` | Collects the licenses of what is inside |
-| `package.sh`, `tests/installed.sh` | Making and testing an archive |
+A transform can see only the data that you send to it. That is a good thing. It makes each
+transform easy to understand and to test.
 
-## Source files in dtl-cli
+### 10. DTL math is real math
 
-| File | Job |
-| --- | --- |
-| `bin/dtl.rs`, `bin/dtlr.rs` | The two programs |
-| `failure.rs`, `transform.rs` | Errors, and reading transforms |
-| `args.rs`, `help.txt` | The command line |
-| `plan.rs` | Works out the formats and modes from the options and file names |
-| `stream.rs` | Standard input and output, and output files |
-| `input/` | Readers: lines and JSON in `mod.rs`, then `csv.rs`, `yaml.rs` and `json5.rs` |
-| `output/` | Writers: `json.rs`, `csv.rs`, `unix.rs` and `yaml/` |
-| `repl/session.rs`, `commands.rs` | What `dtlr` remembers, and its commands |
-| `repl/complete.rs`, `place.rs`, `editor.rs` | Tab completion, hints and line editing |
-| `repl/help.rs`, `similar.rs`, `topics.rs`, `topics/` | The help. The text about each helper is in `dtl`, in `helper/docs.json` |
-| `repl/shape.rs`, `suggest.rs`, `show.rs` | Describing data, suggesting expressions, and printing |
-| `repl/load.rs`, `external.rs` | Files, editors and pagers |
+In many languages, `0.1 + 0.2` is `0.30000000000000004` (seriously, try it). In DTL, it is
+`0.3`. Addition, subtraction and multiplication are always exact.
 
-`tests/explorer.rs` tests `dtlr`. `tests/js_tool.rs` replays 71 command lines and 777 random files recorded from
-the JavaScript tool and its libraries. `tests/command.rs` covers the differences.
+## Why use DTL?
 
-## Source files in dtl-syntax
+- **It is clear.** DTL does data transformation and nothing else. The transform looks like
+  the output.
+- **It is portable.** A transform is data. You can keep it in a file or a database, and
+  use it from each language that has a DTL package.
+- **It is safe.** A transform cannot read files, use the network or change its input. If
+  you do not know who wrote a transform, also set a
+  [time limit](docs/running-transforms.md#settings).
+- **It is stable.** DTL has been in production since 2013, and does many millions of
+  transformations each day.
+- **It is easy to test.** The same input always gives the same output.
 
-| File | Job |
-| --- | --- |
-| `ast.rs` | The syntax tree |
-| `grammar.rs` | The PEG grammar, and how it builds the tree and limits nesting |
-| `validate.rs` | Checks every expression in a transform |
-| `builtins.rs` | Names of the built-in helpers |
-| `error.rs` | Parse errors and their location |
-| `main.rs` | The `dtl-parse` command |
+## Where did DTL come from?
 
-## Source files in dtl-values
+Truth be told, DTL was not originally intended to be its own thing. It began as an
+expression language inside a meta-programming engine that
+[Jay Kuri](https://github.com/ionzero) built at Ionzero. One of the first applications of
+that engine linked other systems together, and it needed a way to say how the data of one
+system maps to another, without hard-coded custom code.
 
-| File | Job |
-| --- | --- |
-| `value.rs` | The `Value` type, and which values are true |
-| `collections/` | Arrays and objects, whose contents can be here or with the host |
-| `host/mod.rs` | What a host must do to keep the input: the `Host` trait |
-| `host/source.rs`, `cache.rs` | Reading from the host during a run, and remembering it |
-| `number/` | Exact decimal numbers: `text.rs`, `divide.rs` and `power.rs` |
-| `coerce.rs` | Every rule for turning one type into another, and tetchy mode |
-| `compare.rs` | `==`, `<=>` and the default order for `sort()` |
-| `bytes.rs` | Text encodings for `to_bytes()` and `from_bytes()` |
-| `json.rs` | Reading and writing JSON |
+It turned out that DTL was useful for far more than that. So it became a self-contained
+module, and then an open source project, in the hope that others find it as useful and as
+powerful as we have.
 
-`tests/corpus/arithmetic.jsonl` holds 3,700 calculations with answers worked out
-separately in Python.
+For ten years, the JavaScript implementation *was* DTL. Version 7 is a new, native core
+that all languages share. [What changed from DTL 6](docs/specification.md#changes-from-dtl-60)
+has the full list of differences.
 
-## Compatibility with DTL 6.0
+## Get help
 
-`tests/compatibility.rs` compares each tree with the one DTL 6.0 produced:
+- `dtlr` has built-in help. Type `.help`.
+- Ask a question on the [DTL Discord](https://discord.gg/ECA4H3PuAE).
+- Did you find a bug, or do you have an idea? Please open an
+  [issue](https://github.com/ionzero/dtl/issues).
+- Do you want to work on DTL? Read [Development](docs/development.md).
 
-- `dtl6-suite.jsonl`: the 1,026 expressions parsed by the 6.0 test suite.
-- `dtl6-mutated.jsonl`: 20,000 distinct random edits of those.
+## License
 
-A difference must be a change of precedence or match a rule in
-`tests/support/differences.rs`. Anything else fails the test.
+LGPL 2.1 or later. See [LICENSE](LICENSE).

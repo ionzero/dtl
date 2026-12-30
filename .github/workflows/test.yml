@@ -19,6 +19,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --check
       - run: cargo clippy --locked --all-targets -- --deny warnings
+      # Fails if someone changed the documentation of a helper, and not the page.
+      - run: cargo build --locked --bin dtl && python3 docs/make-helpers.py --check
 
   core:
     name: core on ${{ matrix.os }}
