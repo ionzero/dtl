@@ -1,0 +1,3 @@
+# Git on Windows changes the ends of lines, unless it is told not to. The files are then
+# the same on every platform, and a test that reads dtl.h needs that.
+* text=auto eol=lf
