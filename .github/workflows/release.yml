@@ -44,9 +44,7 @@ jobs:
         run: |
           curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
-      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
-        with:
-          tool: cargo-c
+      - run: .github/install-cargo-c.sh "$HOME/.cargo/bin"
       - run: ./build-release.sh release
       - uses: actions/upload-artifact@v7
         with:
@@ -67,9 +65,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: brew install pkgconf
-      - uses: taiki-e/install-action@72c3ce8c13229c05980c8b8d810f42bc12148908 # v2.91.12
-        with:
-          tool: cargo-c
+      - run: .github/install-cargo-c.sh "$HOME/.cargo/bin"
       - run: ./build-release.sh release
       - uses: actions/upload-artifact@v7
         with:
