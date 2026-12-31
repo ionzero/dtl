@@ -23,3 +23,7 @@ pub use helper::Helper;
 pub use options::{Options, Settings};
 pub use run::Context;
 pub use transform::MAX_DATA_DEPTH;
+
+/// The version of this crate. A package for another language has its own version, and can
+/// show this one too.
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");

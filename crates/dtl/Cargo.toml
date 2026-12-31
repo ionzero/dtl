@@ -19,8 +19,8 @@ default = ["zone-data"]
 zone-data = ["jiff/tzdb-bundle-platform"]
 
 [dependencies]
-dtl-syntax = { version = "7.0.0-rc1", path = "../dtl-syntax" }
-dtl-values = { version = "7.0.0-rc1", path = "../dtl-values" }
+dtl-syntax = { version = "=7.0.0-rc1", path = "../dtl-syntax" }
+dtl-values = { version = "=7.0.0-rc1", path = "../dtl-values" }
 getrandom = "0.3"
 indexmap = "2"
 libm = "0.2"

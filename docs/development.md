@@ -58,57 +58,44 @@ npm, PyPI and crates.io.
 
 ## Release a version
 
-All packages have the version of the DTL that is in them. Release them together.
+This repository does not use the repositories of the other languages, and its releases do not
+wait for them. They use a version of DTL that is published, and get a new one when they are
+ready.
 
-GitHub builds and tests the packages, but it cannot publish them. It has no password, token or
-permission for npm, PyPI or crates.io. Do not add one. A person must publish each version.
+The first two numbers of a version tell which DTL it is. For example, all `7.1` packages have
+the language and the interface of DTL 7.1. Each repository increases the last number when it
+makes a release. Thus `dtl-js` 7.1.4 can have DTL 7.1.2 in it.
+
+GitHub builds and tests DTL, but it cannot publish it. It has no password, token or permission
+for crates.io. Do not add one. A person must publish each version.
 
 ### Build
 
-1. Put `dtl-js`, `dtl-py` and `dtl-go` in the same folder as this repository.
-2. Change the version: `./set-version.py 7.0.0 ../dtl-js ../dtl-py`, with the correct version.
-3. If the dependencies of this repository changed, update the lock files of `dtl-js` and
-   `dtl-py`. Refer to their `docs/development.md`.
-4. Commit the changes in the three repositories, and push them.
-5. Tag the commit in this repository, for example `v7.0.0`, and push the tag. Then do the same
-   in `dtl-js` and `dtl-py`. Their builds use the tag in this repository.
-6. Wait until each of the three repositories has a draft on its Releases page.
+1. Change the version: `./set-version.py 7.0.1`, with the correct version.
+2. If you want to know the effect on the other languages, run `./test-languages.sh`.
+3. Commit the changes and push them.
+4. Tag the commit, for example `v7.0.1`, and push the tag.
+5. Wait until there is a draft on the Releases page.
 
 Only tags such as `v7.0.0` and `v7.0.0-rc1` start a build. You can push other tags, and they
-start nothing. To build the files without a draft, start *Release* with *Run workflow* on the Actions page.
+start nothing. To build the files without a draft, start *Release* with *Run workflow* on the
+Actions page.
 
 ### Publish
 
-Install [`gh`](https://cli.github.com) and `twine`. Log in to GitHub with `gh auth login`, to
-npm with `npm login`, and to crates.io with `cargo login`. `twine` asks for a token of PyPI.
+Install [`gh`](https://cli.github.com). Log in to GitHub with `gh auth login`, and to crates.io
+with `cargo login`.
 
-1. Examine the drafts.
-2. Run `./publish.sh --dry-run 7.0.0`. It does all the checks, and shows the commands.
-3. Run `./publish.sh 7.0.0`. It asks before it publishes each package. You cannot replace a
-   version on a registry.
-4. The first time, the script starts *Update DTL* in `dtl-go`, which makes a pull request with
-   the libraries. Examine it and merge it. Then run `./publish.sh 7.0.0 go`.
+1. Examine the draft.
+2. Run `./publish.sh --dry-run 7.0.1`. It does all the checks, and shows the commands.
+3. Run `./publish.sh 7.0.1`. It asks before it publishes. You cannot replace a version on
+   crates.io.
 
-If there is an error, correct it and give only the languages that remain, for example
-`./publish.sh 7.0.0 js python`.
-
-The script uses the usual command of each registry:
-
-| Language | Command |
-| --- | --- |
-| Rust | `cargo publish --locked --workspace --exclude dtl-c` |
-| JavaScript | `npm publish dtl-js-7.0.0.tgz` |
-| Python | `twine upload *.whl` |
-| Go | `git tag v7.0.0` and `git push origin v7.0.0`, in `dtl-go` |
-
-For crates.io and PyPI, make a new token for each release, and give it only the permissions
-that it must have. Remove it when you are done.
+Make a new token of crates.io for each release, and give it only the permissions that it must
+have. Remove it when you are done.
 
 A version with a hyphen, for example `7.0.0-rc1`, is a release candidate. Users get it only if
 they ask for it.
-
-If only one package has a problem, release only that package. Increase the last number of its
-version. The first two numbers must stay the same as those of DTL.
 
 [Plans](plans.md) shows what we will add in subsequent versions.
 

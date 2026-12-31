@@ -13,7 +13,7 @@ name = "dtl_cli"
 
 [dependencies]
 ctrlc = "3"
-dtl = { package = "dtl-rs", version = "7.0.0-rc1", path = "../dtl" }
+dtl = { package = "dtl-rs", version = "=7.0.0-rc1", path = "../dtl" }
 mimalloc = { version = "0.1", default-features = false }
 # With its own copy of SQLite, so that it is the same everywhere.
 rusqlite = { version = "0.44", features = ["bundled"] }

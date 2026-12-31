@@ -18,7 +18,7 @@ doc = false
 capi = []
 
 [dependencies]
-dtl = { package = "dtl-rs", version = "7.0.0-rc1", path = "../dtl" }
+dtl = { package = "dtl-rs", version = "=7.0.0-rc1", path = "../dtl" }
 serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
 
 # How `cargo cinstall` installs this. The version of the shared library follows
