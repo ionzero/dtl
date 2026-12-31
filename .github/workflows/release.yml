@@ -1,8 +1,9 @@
-# Prepares a release when a version is tagged, such as v7.0.0.
+# Prepares a release when a version is tagged, such as v7.0.0 or v7.0.0-rc1. This
+# publishes nothing.
 #
 # The result is a draft on the Releases page, with the C library and the commands
-# for each platform. Nobody else sees it until somebody presses Publish, which
-# also starts publish.yml.
+# for each platform. Nobody else sees it until somebody runs publish.sh, which also puts
+# the Rust packages on crates.io. GitHub has no password or permission for that.
 #
 # "Run workflow" on the Actions page is a rehearsal: it builds and tests the same files,
 # which are then below the summary of the run, and makes no draft.
@@ -10,7 +11,11 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    # v7.0.0 and v7.0.0-rc1. A push of another tag starts nothing. This is not a regex: here
+    # a dot is only a dot.
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+-rc[0-9]+'
   workflow_dispatch:
 
 permissions:
@@ -20,16 +25,8 @@ jobs:
   test:
     uses: ./.github/workflows/test.yml
 
-  version:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Check that the tag is the version in the source
-        if: github.ref_type == 'tag'
-        run: ./check-version.sh "$GITHUB_REF_NAME"
-
   linux:
-    needs: [test, version]
+    needs: test
     strategy:
       # One platform that fails should not hide what happens on the others.
       fail-fast: false
@@ -57,7 +54,7 @@ jobs:
           path: release/*
 
   macos:
-    needs: [test, version]
+    needs: test
     strategy:
       # One platform that fails should not hide what happens on the others.
       fail-fast: false
@@ -81,7 +78,7 @@ jobs:
 
   # Only the commands. The scripts for the C library do not know Windows yet.
   windows:
-    needs: [test, version]
+    needs: test
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
@@ -89,7 +86,8 @@ jobs:
       - name: Pack the commands
         run: |
           python crates/dtl-c/notices.py dtl-cli > THIRD-PARTY.txt
-          Compress-Archive -DestinationPath "dtl-tools-$($env:GITHUB_REF_NAME.TrimStart('v'))-windows-x86_64.zip" `
+          $version = target/release/dtl.exe --version
+          Compress-Archive -DestinationPath "dtl-tools-$version-windows-x86_64.zip" `
             -Path target/release/dtl.exe, target/release/dtlr.exe, LICENSE, THIRD-PARTY.txt
       - uses: actions/upload-artifact@v7
         with:
@@ -103,6 +101,11 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v7
+      - name: Compare the tag with the version in the source
+        run: |
+          ./check-version.sh "$GITHUB_REF_NAME" ||
+              echo "::warning::This draft can be tried, but publish.sh will refuse to publish it."
       - uses: actions/download-artifact@v8
         with:
           path: release
@@ -110,7 +113,20 @@ jobs:
       - name: Make the draft
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
+          # publish.sh compares this with the tag.
+          echo "$GITHUB_SHA" > release/COMMIT
           (cd release && sha256sum -- * > SHA256SUMS)
-          gh release create "$GITHUB_REF_NAME" release/* --draft --generate-notes \
-            --title "DTL ${GITHUB_REF_NAME#v}" --repo "$GITHUB_REPOSITORY"
+          # A tag that was moved can have a draft from before.
+          if [ "$(gh release view "$GITHUB_REF_NAME" --json isDraft --jq .isDraft)" = true ]; then
+              gh release delete "$GITHUB_REF_NAME" --yes
+          fi
+          # A version with a hyphen, such as v7.0.0-rc1, is not finished. This keeps GitHub
+          # from showing it as the latest one.
+          case "$GITHUB_REF_NAME" in
+              *-*) kind=--prerelease ;;
+              *) kind= ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" release/* --draft $kind --generate-notes \
+            --title "DTL ${GITHUB_REF_NAME#v}"

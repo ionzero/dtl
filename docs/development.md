@@ -58,18 +58,54 @@ npm, PyPI and crates.io.
 
 ## Release a version
 
-All packages have the version of the DTL that is in them. Release them together:
+All packages have the version of the DTL that is in them. Release them together.
 
-1. Change the version in `crates/*/Cargo.toml` and in `crates/dtl-c/include/dtl.h`.
-2. Commit the change, and push it. Then start *Release* with *Run workflow* on the Actions
-   page. This is a rehearsal: it builds and tests all the files, and does not make a release.
-3. If the rehearsal has no errors, tag the commit, for example `v7.0.0`.
-4. Wait until there is a draft on the Releases page. It has the C library and the commands
-   for each platform.
-5. Examine the draft, and publish it. This also puts the Rust packages on crates.io. You
-   cannot replace a version there.
-6. In `dtl-go`, start *Update DTL* on the Actions page. Merge its pull request, and tag it.
-7. In `dtl-py` and `dtl-js`, obey the instructions in `docs/development.md`.
+GitHub builds and tests the packages, but it cannot publish them. It has no password, token or
+permission for npm, PyPI or crates.io. Do not add one. A person must publish each version.
+
+### Build
+
+1. Put `dtl-js`, `dtl-py` and `dtl-go` in the same folder as this repository.
+2. Change the version: `./set-version.py 7.0.0 ../dtl-js ../dtl-py`, with the correct version.
+3. If the dependencies of this repository changed, update the lock files of `dtl-js` and
+   `dtl-py`. Refer to their `docs/development.md`.
+4. Commit the changes in the three repositories, and push them.
+5. Tag the commit in this repository, for example `v7.0.0`, and push the tag. Then do the same
+   in `dtl-js` and `dtl-py`. Their builds use the tag in this repository.
+6. Wait until each of the three repositories has a draft on its Releases page.
+
+Only tags such as `v7.0.0` and `v7.0.0-rc1` start a build. You can push other tags, and they
+start nothing. To build the files without a draft, start *Release* with *Run workflow* on the Actions page.
+
+### Publish
+
+Install [`gh`](https://cli.github.com) and `twine`. Log in to GitHub with `gh auth login`, to
+npm with `npm login`, and to crates.io with `cargo login`. `twine` asks for a token of PyPI.
+
+1. Examine the drafts.
+2. Run `./publish.sh --dry-run 7.0.0`. It does all the checks, and shows the commands.
+3. Run `./publish.sh 7.0.0`. It asks before it publishes each package. You cannot replace a
+   version on a registry.
+4. The first time, the script starts *Update DTL* in `dtl-go`, which makes a pull request with
+   the libraries. Examine it and merge it. Then run `./publish.sh 7.0.0 go`.
+
+If there is an error, correct it and give only the languages that remain, for example
+`./publish.sh 7.0.0 js python`.
+
+The script uses the usual command of each registry:
+
+| Language | Command |
+| --- | --- |
+| Rust | `cargo publish --locked --workspace --exclude dtl-c` |
+| JavaScript | `npm publish dtl-js-7.0.0.tgz` |
+| Python | `twine upload *.whl` |
+| Go | `git tag v7.0.0` and `git push origin v7.0.0`, in `dtl-go` |
+
+For crates.io and PyPI, make a new token for each release, and give it only the permissions
+that it must have. Remove it when you are done.
+
+A version with a hyphen, for example `7.0.0-rc1`, is a release candidate. Users get it only if
+they ask for it.
 
 If only one package has a problem, release only that package. Increase the last number of its
 version. The first two numbers must stay the same as those of DTL.

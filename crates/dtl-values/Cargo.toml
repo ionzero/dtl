@@ -1,6 +1,6 @@
 [package]
 name = "dtl-values"
-version = "7.0.0"
+version = "7.0.0-rc1"
 edition = "2021"
 description = "DTL's types, numbers, coercion and comparison"
 license = "LGPL-2.1-or-later"

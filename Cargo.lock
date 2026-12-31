@@ -168,7 +168,7 @@ dependencies = [
 
 [[package]]
 name = "dtl-c"
-version = "7.0.0"
+version = "7.0.0-rc1"
 dependencies = [
  "dtl-rs",
  "serde_json",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "dtl-cli"
-version = "7.0.0"
+version = "7.0.0-rc1"
 dependencies = [
  "ctrlc",
  "dtl-rs",
@@ -189,7 +189,7 @@ dependencies = [
 
 [[package]]
 name = "dtl-rs"
-version = "7.0.0"
+version = "7.0.0-rc1"
 dependencies = [
  "dtl-syntax",
  "dtl-values",
@@ -208,7 +208,7 @@ dependencies = [
 
 [[package]]
 name = "dtl-syntax"
-version = "7.0.0"
+version = "7.0.0-rc1"
 dependencies = [
  "peg",
  "serde",
@@ -217,7 +217,7 @@ dependencies = [
 
 [[package]]
 name = "dtl-values"
-version = "7.0.0"
+version = "7.0.0-rc1"
 dependencies = [
  "base64",
  "dashu-float",

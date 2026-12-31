@@ -28,7 +28,7 @@
 #define DTL_VERSION_MAJOR 7
 #define DTL_VERSION_MINOR 0
 #define DTL_VERSION_PATCH 0
-#define DTL_VERSION "7.0.0"
+#define DTL_VERSION "7.0.0-rc1"
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -194,9 +194,9 @@ void dtl_options_set_debug(dtl_options *options,
                            void (*debug)(void *data, const char *label, size_t label_length,
                                          const dtl_value *value),
                            void *data);
-/* Receives advice about a transform that works, but uses something that a later version
- * will not have, such as $index. It has the expression in it. An engine gives each
- * advice once. The text is borrowed. Without this, there is no advice. */
+/* Receives advice about a transform from dtl-core. It has the expression in it.
+ * An engine gives each advice once. The text is borrowed. Without this, there is
+ * no advice. */
 void dtl_options_set_warn(dtl_options *options,
                           void (*warn)(void *data, const char *advice, size_t length),
                           void *data);
