@@ -38,11 +38,12 @@ trap 'rm -rf "$work"' EXIT
 curl --fail --silent --show-error --location --output "$work/$name" \
     "https://github.com/lu-zero/cargo-c/releases/download/v$version/$name"
 
-# macOS and Linux have different commands for this.
-if command -v sha256sum > /dev/null; then
-    echo "$checksum  $work/$name" | sha256sum --check
-else
+# The Linux image can be without shasum. macOS has both, but its sha256sum is another
+# program than the one on Linux, and does not know --check.
+if command -v shasum > /dev/null; then
     echo "$checksum  $work/$name" | shasum -a 256 --check
+else
+    echo "$checksum  $work/$name" | sha256sum --check
 fi
 
 case "$name" in
